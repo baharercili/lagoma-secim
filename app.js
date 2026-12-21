@@ -25,7 +25,7 @@ function choices(code){
 }
 function syncStatus(){
  const n=[...records.values()].filter(x=>x.dirty).length;
- $('status').textContent=!storage?'Geçici oturum · Seçimlerini indir':n?(sending?'Kaydediliyor…':'Bekleyen kayıt · '+n):offline?'Bağlantı bekleniyor':'Ortak kayıt · '+person;
+ $('status').textContent=n?(sending?'Kaydediliyor…':'Bekleyen kayıt · '+n):offline?'Bağlantı bekleniyor':(storage?'Ortak kayıt · ':'Geçici oturum · ')+person;
  $('alert').hidden=!offline&&!failed;
  $('failure').textContent=failed?'Bazı seçimler ortak kayda ulaşmadı. Sayfayı kapatmadan tekrar dene.':'Ortak kayıt güncellenemedi. Bağlantını kontrol et.';
 }
@@ -119,7 +119,7 @@ function noteCaption(el,code){
   if(!title)continue;const s=document.createElement('span');s.className=cls;s.textContent=title;el.append(s)
  }
  const t=document.createElement('span');t.textContent=mine(code).note?'Notumu düzenle':'Hata notu ekle';el.append(t);
- el.setAttribute('aria-label',code+' · '+(k+g)+' karar · '+notes+' not · '+t.textContent)
+ el.setAttribute('aria-label',code+' · '+k+' Kalsın · '+g+' Gitsin · '+notes+' not · '+t.textContent)
 }
 function draw(){
  const q=fold($('q').value),f=$('family').value;
@@ -131,7 +131,6 @@ function draw(){
   $(k).textContent=({pending:'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar'})[k]+' '+lists[k].length
  }
  $('undo').disabled=!historyStack.length;
- $('download').disabled=$('share').disabled=![...records.values()].some(x=>x.note||x.choice);
  const cards=document.createDocumentFragment();
  for(const code in buttons)delete buttons[code];
  for(const x of view.slice(0,shown)){
@@ -201,19 +200,6 @@ $('undo').onclick=()=>{const prev=historyStack.pop();if(!prev)return;save(prev.c
 const reset=()=>{shown=48;draw();window.scrollTo(0,0)};
 for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
 $('family').onchange=reset;$('q').oninput=reset;$('more').onclick=()=>{shown+=48;draw()};
-function report(){
- const safe=v=>{let s=String(v);if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const lines=[['Katılımcı','Kod','Ürün','Ayrıntı','Karar','Hata notu']];
- for(const x of data){
-  const r=mine(x.code);if(r.choice||r.note)lines.push([person,x.code,x.title,x.desc,label(r.choice),r.note])
- }
- return new File(['\uFEFF'+lines.map(row=>row.map(safe).join(';')).join('\r\n')],'Lagoma-'+person+'.csv',{type:'text/csv;charset=utf-8'})
-}
-$('download').onclick=()=>{
- const link=document.createElement('a'),file=report();link.href=URL.createObjectURL(file);link.download=file.name;
- document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
-};
-$('share').onclick=async()=>{try{await navigator.share({files:[report()],title:'Lagoma · Görsel seçimlerim'})}catch(e){if(e.name!=='AbortError')$('download').click()}};
 function retry(){refresh();send()}
 $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
@@ -230,8 +216,7 @@ async function start(){
  for(const x of data){x.search=fold(x.title+' '+x.desc+' '+x.code+' '+x.family.join(' '));loadRecord(x.code)}
  for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
  $('summary').textContent=data.length+' mekân fotoğrafı · Seçimlerin otomatik kaydedilir.';
- for(const id of ['action','tools','modes','undo'])$(id).hidden=false;
- try{$('share').hidden=!navigator.canShare?.({files:[report()]})}catch{}
+ for(const id of ['tools','modes','undo'])$(id).hidden=false;
  draw();retry();setInterval(()=>{if(!document.hidden)retry()},20000)
 }
 start().catch(()=>{$('status').textContent='Liste yüklenemedi';$('alert').hidden=false;$('failure').textContent='Fotoğraflar açılamadı.'});

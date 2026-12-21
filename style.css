@@ -5,16 +5,15 @@ button,select,input{font:inherit;color:inherit;border-radius:9px;border:1px soli
 button,select{cursor:pointer}button{font-weight:550}button:disabled{cursor:default;opacity:.48}
 :focus-visible{outline:3px solid #7b4334;outline-offset:2px}[hidden]{display:none!important}
 .wrap{width:min(1570px,94%);margin:auto}
-.top,.title,.controls,.nav,.pair,.caption,.action{display:flex;align-items:center;gap:10px}
-.top,.title,.nav,.caption{justify-content:space-between}
+.top,.controls,.nav,.pair,.caption{display:flex;align-items:center;gap:10px}
+.top,.nav,.caption{justify-content:space-between}
 .top{padding:19px 0;border-bottom:1px solid var(--rule)}
 .brand{font-weight:790;letter-spacing:.2em;font-size:16px}
 #status{font-size:13px;color:var(--forest);text-align:right}
 #status.error,.error{color:var(--red)}
-.title{padding:20px 0 15px;flex-wrap:wrap}
+.title{padding:20px 0 15px}
 h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.05em;margin:0;line-height:1.13}
 p{margin:5px 0;color:var(--muted);font-size:14px}
-.action{flex-wrap:wrap}
 .main,.confirm{color:white;background:var(--forest);border-color:var(--forest)}
 header{background:var(--bg);position:sticky;top:0;z-index:3;box-shadow:0 1px var(--rule)}
 .controls{padding:11px 0;flex-wrap:wrap}
@@ -46,12 +45,12 @@ dialog button{min-height:44px;min-width:44px}
 #big{width:100%;height:min(66vh,calc(100vh - 245px));height:min(66dvh,calc(100dvh - 245px));min-height:104px;border-radius:10px;display:block;margin:10px auto;touch-action:pan-y pinch-zoom;background:#f0ece5}
 @media(max-width:760px){
 .controls{gap:7px}.pair{flex:1 0 auto}.pair button{flex:1;padding:5px 6px;white-space:nowrap}.controls input,.controls select{order:3;max-width:none;flex:1 1 42%;font-size:16px}
-#undo{padding-inline:4px}.top{padding:14px 0}.title{padding:16px 0 6px}.title button{font-size:14px}#status{max-width:63%;font-size:12px}
+#undo{padding-inline:4px}.top{padding:14px 0}.title{padding:16px 0 6px}#status{max-width:63%;font-size:12px}
 #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin:16px 0}.name{font-size:15px}.pick button{font-size:14px;padding:6px 3px}.caption{font-size:12px}.expand{top:7px;right:7px;width:29px;height:29px}.expand svg{width:15px;height:15px}dialog{padding:12px}
 }
 @media(max-width:355px){#grid{grid-template-columns:1fr}.pair button,#undo{font-size:13px}}
 .title p{line-height:1.3}
-#all,#notes,#undo,.action button{font-size:14px}
+#all,#notes,#undo{font-size:14px}
 #all[aria-pressed=true],#notes[aria-pressed=true]{background:var(--ink);color:white}
 #alert,.noteBar{display:flex;gap:10px;align-items:center;justify-content:space-between}
 #alert{font-size:14px;padding:10px;color:var(--red);background:#fff3ea;border-radius:8px;margin-top:12px}
@@ -74,7 +73,6 @@ dialog{overscroll-behavior:contain}body:has(dialog[open]){overflow:hidden}
 dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index:2}
 @media(max-width:960px){.controls input,.controls select{order:3;flex:1 1 40%;max-width:none}}
 @media(max-width:760px){
- .title .action{width:100%}.action button{flex:1;padding-inline:8px}
  #undo,#all,#notes{padding:6px 7px}.pair{flex:1 1 auto}.pair button{padding-inline:5px}
  #status{max-width:67%}.title p{font-size:13px;margin:3px 0}.controls{gap:5px;padding-block:8px}
  #grid{gap:14px 12px}dialog .nav{top:-12px}.write{min-height:46px;flex-direction:column;gap:3px}
