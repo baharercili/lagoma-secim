@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css">
-<script src="./app.js" defer></script>
+<link rel="stylesheet" href="./style.css?v=2">
+<script src="./app.js?v=2" defer></script>
 </head>
 <body>
 <div id="app">
@@ -31,6 +31,12 @@
  <dialog id="zoom" aria-labelledby="label">
   <div class="nav"><button id="prev" aria-label="Önceki">←</button><span id="pos"></span><button id="next" aria-label="Sonraki">→</button><button id="close" aria-label="Kapat">✕</button></div>
   <img id="big" alt=""><strong id="label"></strong><p id="details"></p><div id="pick" class="pick"></div>
+  <div class="annotate">
+   <label for="note">Hata notu</label>
+   <textarea id="note" rows="2" maxlength="600" placeholder="Örn. Sağ ön ayak kısa görünüyor."></textarea>
+   <div class="noteBar"><span id="hint" role="status">Notun herkes tarafından görülebilir.</span><button id="saveNote" class="main">Notu kaydet</button></div>
+  </div>
+  <div id="others"></div>
  </dialog>
 </div>
 <template id="card"><article>
