@@ -1,11 +1,53 @@
 'use strict';
 const api='https://lagoma-fotograf-notlari.createandgotr.chatgpt.site/api/';
-const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes'];
+const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes','rated'];
 const fold=s=>s.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const key='lagoma-secim:1:', records=new Map(), shared=new Map(), historyStack=[];
 const label=c=>c==='k'?'Kalsın':c==='g'?'Gitsin':'Karar yok';
 let data=[],view=[],mode='pending',shown=48,current,token,person,storage=true,loading=false,sending=false,offline=false,failed=false,cursor={updated:0,id:0};
-const buttons={};
+const buttons={}, ratings={};
+const criteria=['Ürüne uygunluk','Gerçekçilik','Satın alma isteği'];
+const grades=r=>r?.scores||[0,0,0];
+const rated=r=>grades(r).some(Boolean);
+const complete=r=>grades(r).every(Boolean);
+const average=rows=>rows.reduce((sum,r)=>sum+grades(r).reduce((a,b)=>a+b,0),0)/(3*rows.length);
+const pretty=n=>n.toFixed(1).replace('.',',');
+function stats(x){
+ const all=choices(x.code),rows=all.filter(complete);
+ return {votes:rows.length,mean:rows.length?average(rows):0,blocked:all.some(r=>r.choice==='g')}
+}
+function rateCaption(el,x){
+ const r=mine(x.code),s=stats(x);
+ const label=complete(r)?'Puanım '+pretty(average([r])):rated(r)?'Puanı tamamla':'Puan ver';
+ el.textContent='★ '+label+(s.votes?' · Ort. '+pretty(s.mean):'');
+ el.setAttribute('aria-label',x.code+' · '+el.textContent)
+}
+function setGrade(i,n){
+ const code=current.code,me=mine(code),next=[...grades(me)];
+ next[i]=next[i]===n?0:n;
+ save(code,me.choice,me.note,true,next);
+ draw();paintScores();
+}
+function paintScores(){
+ const me=mine(current.code),s=stats(current);
+ $('avg').textContent=s.votes?'Ortalama '+pretty(s.mean)+'/5 · '+s.votes+' kişi':'Henüz ortalama yok';
+ const grade=$('grade');
+ if(!grade.children.length)criteria.forEach((name,i)=>{
+  const group=document.createElement('div'),title=document.createElement('span');
+  group.setAttribute('role','group');group.setAttribute('aria-label',name);
+  title.textContent=name;group.append(title);
+  for(let n=1;n<=5;n++){
+   const b=document.createElement('button');b.textContent=n;
+   b.setAttribute('aria-label',name+' · '+n+' / 5');
+   b.onclick=()=>setGrade(i,n);group.append(b)
+  }
+  grade.append(group)
+ });
+ Array.from(grade.children).forEach((g,i)=>Array.from(g.children).slice(1).forEach((b,j)=>b.setAttribute('aria-pressed',String(grades(me)[i]===j+1))));
+ const progress=complete(me)?'Puanın '+pretty(average([me]))+'/5.':rated(me)?'Ortalamaya katılmak için üç alanı da puanla.':'1 en düşük, 5 en yüksek puan.';
+ const info=current.review?'Dikme çapı kontrol ediliyor.':!current.cover?'Yalnızca değerlendirme.':s.blocked?'Gitsin oyu olduğu için kapak adayı değil.':'En yüksek ortalama bu seçeneğin kapağını belirler.';
+ $('scoreInfo').textContent=progress+' '+info
+}
 function persist(k,v){
  try{localStorage.setItem(key+k,JSON.stringify(v))}catch{storage=false}
 }
@@ -20,7 +62,7 @@ const mine=code=>records.get(code)||{choice:'',note:'',version:0};
 const others=code=>[...(shared.get(code)?.values()||[])].filter(r=>r.person!==person);
 function choices(code){
  const me=mine(code),rows=others(code);
- if(me.choice||me.note)rows.unshift({...me,person});
+ if(me.choice||me.note||rated(me))rows.unshift({...me,person});
  return rows
 }
 function syncStatus(){
@@ -32,7 +74,7 @@ function syncStatus(){
 function storeRow(row){
  if(!shared.has(row.code))shared.set(row.code,new Map());
  const m=shared.get(row.code);
- if(row.choice||row.note)m.set(row.person,row);else m.delete(row.person)
+ if(row.choice||row.note||rated(row))m.set(row.person,row);else m.delete(row.person)
 }
 async function refresh(){
  if(loading||document.hidden||!data.length)return;
@@ -50,8 +92,8 @@ async function refresh(){
   offline=false;
   if(changed){
    if(!dlg.open)draw();
-   else for(const [code,b] of Object.entries(buttons))noteCaption(b,code);
-   if(dlg.open)showOthers()
+   else for(const [code,b] of Object.entries(buttons)){noteCaption(b,code);rateCaption(ratings[code],{code})}
+   if(dlg.open){showOthers();paintScores()}
   }
  }catch{offline=true}
  finally{loading=false;syncStatus()}
@@ -66,7 +108,7 @@ async function send(){
    const results=await Promise.allSettled(batch.map(async([code,row])=>{
     const {choice,note,version}=row;
     const res=await fetch(api+'secim',{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},
-     body:JSON.stringify({token,code,choice,note,version}),keepalive:true,signal:AbortSignal.timeout(16000)});
+     body:JSON.stringify({token,code,choice,note,version,scores:row.scores}),keepalive:true,signal:AbortSignal.timeout(16000)});
     if(!res.ok)throw Error();
     const out=await res.json();
     if(!out.saved||out.version!==version||out.code!==code)throw Error();
@@ -87,11 +129,11 @@ function noteStatus(){
  $('hint').textContent=r.dirty?(failed?'Gönderilemedi. Yeniden dene.':'Kaydediliyor…'):r.note?'Ortak kayıtta görünüyor.':'Notunu herkes görebilir. Kişisel bilgi yazma.';
  $('hint').classList.toggle('error',r.dirty&&failed)
 }
-function save(code,choice,note,remember=true){
+function save(code,choice,note,remember=true,scores=grades(mine(code))){
  const before=mine(code);
- if(before.choice===choice&&before.note===note)return;
- if(remember)historyStack.push({code,choice:before.choice,note:before.note});
- const row={choice,note,version:Math.max(Date.now(),before.version+1),dirty:true};
+ if(before.choice===choice&&before.note===note&&grades(before).every((v,i)=>scores[i]===v))return;
+ if(remember)historyStack.push({code,choice:before.choice,note:before.note,scores:grades(before)});
+ const row={choice,note,scores,version:Math.max(Date.now(),before.version+1),dirty:true};
  records.set(code,row);persist(code,row);syncStatus();send()
 }
 function choose(x,choice){
@@ -124,20 +166,23 @@ function noteCaption(el,code){
 function draw(){
  const q=fold($('q').value),f=$('family').value;
  const all=data.filter(x=>(!f||x.family.includes(f))&&(!q||x.search.includes(q)));
- const lists={all,pending:all.filter(x=>!mine(x.code).choice),keep:all.filter(x=>mine(x.code).choice==='k'),notes:all.filter(x=>choices(x.code).some(r=>r.note))};
+ const sorted=all.map(x=>({x,...stats(x)})).filter(x=>x.votes)
+  .sort((a,b)=>b.mean-a.mean||b.votes-a.votes||a.x.code.localeCompare(b.x.code));
+ const lists={all,rated:sorted.map(v=>v.x),pending:all.filter(x=>!mine(x.code).choice),keep:all.filter(x=>mine(x.code).choice==='k'),notes:all.filter(x=>choices(x.code).some(r=>r.note))};
  view=lists[mode];
  for(const k of modes){
   $(k).setAttribute('aria-pressed',String(k===mode));
-  $(k).textContent=({pending:'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar'})[k]+' '+lists[k].length
+  $(k).textContent=({pending:'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar',rated:'Puanlar'})[k]+' '+lists[k].length
  }
  $('undo').disabled=!historyStack.length;
  const cards=document.createDocumentFragment();
- for(const code in buttons)delete buttons[code];
+ for(const code in buttons){delete buttons[code];delete ratings[code]}
  for(const x of view.slice(0,shown)){
   const el=$('card').content.firstElementChild.cloneNode(true),getPart=s=>el.querySelector(s),img=getPart('img');
   img.src=x.src;img.alt=x.title;
   const photo=getPart('.photo');photo.onclick=()=>zoom(x);photo.setAttribute('aria-label',x.title+' · '+x.code+' · Büyüt');
   getPart('.name').textContent=x.title;getPart('.caption span').textContent=x.desc;getPart('.caption span:last-child').textContent=x.code;
+  const rate=ratings[x.code]=getPart('.rate');rateCaption(rate,x);rate.onclick=()=>zoom(x,false,true);
   pick(getPart('.pick'),x);
   const btn=buttons[x.code]=getPart('.write');noteCaption(btn,x.code);btn.onclick=()=>zoom(x,true);
   cards.append(el)
@@ -150,16 +195,22 @@ function showOthers(){
  const rows=others(current.code);
  for(const r of rows){
   const p=document.createElement('p'),s=document.createElement('b');
-  s.textContent='Katılımcı '+r.person+' · '+label(r.choice);p.append(s,document.createTextNode(r.note));box.append(p)
+  s.textContent='Katılımcı '+r.person+' · '+label(r.choice);p.append(s,document.createTextNode(r.note));
+  if(rated(r)){
+   const line=document.createElement('span');line.className='peer';
+   line.textContent=criteria.map((c,i)=>c+' '+(grades(r)[i]||'–')).join(' · ');p.append(line)
+  }
+  box.append(p)
  }
 }
-function zoom(x,focus=false){
+function zoom(x,focus=false,rate=false){
  current=x;$('pos').textContent=(view.indexOf(x)+1)+' / '+view.length;
  $('big').src=x.src;$('big').alt=x.title;$('label').textContent=x.title;
  $('details').textContent=[x.desc,x.code].filter(Boolean).join(' · ');$('note').value=mine(x.code).note;
- pick($('pick'),x);noteStatus();showOthers();
+ pick($('pick'),x);noteStatus();showOthers();paintScores();
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0;
+ if(rate)$('grade').scrollIntoView({block:'nearest'});
  if(focus){$('note').focus();$('note').scrollIntoView({block:'center'})}
 }
 function saveNote(){
@@ -196,7 +247,7 @@ $('big').ontouchend=e=>{
  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx>0?-1:1);
  touchStart=null
 };
-$('undo').onclick=()=>{const prev=historyStack.pop();if(!prev)return;save(prev.code,prev.choice,prev.note,false);draw()};
+$('undo').onclick=()=>{const prev=historyStack.pop();if(!prev)return;save(prev.code,prev.choice,prev.note,false,prev.scores);draw()};
 const reset=()=>{shown=48;draw();window.scrollTo(0,0)};
 for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
 $('family').onchange=reset;$('q').oninput=reset;$('more').onclick=()=>{shown+=48;draw()};
@@ -206,7 +257,7 @@ window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
 window.addEventListener('storage',e=>{if(!e.key?.startsWith(key))return;const code=e.key.slice(key.length);if(/^L\d+$/.test(code)){loadRecord(code);if(!dlg.open)draw()}});
 async function start(){
- const res=await fetch('./fotograflar.json');
+ const res=await fetch('./fotograflar.json?v=4');
  if(!res.ok)throw Error();
  data=await res.json();
  const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');

@@ -86,3 +86,31 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .write{flex-direction:row;column-gap:8px}
  .write span:last-child{flex-basis:100%;font-size:14px}
 }
+
+.rate{border:0;border-radius:0;background:none;text-align:left;font-size:14px;color:#80531c;font-weight:600;padding:3px 0;min-height:38px;line-height:1.35}
+.rate+.pick{margin-top:2px}
+#rated{font-size:14px}
+#rated[aria-pressed=true],#grade button[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}
+.scores{margin:14px 0;border-top:1px solid var(--rule);padding-top:12px}
+.scoreTop,#grade>div{display:flex;align-items:center;gap:6px}
+.scoreTop{justify-content:space-between;margin-bottom:8px}
+#avg,#scoreInfo,.peer{font-size:14px;color:var(--muted);line-height:1.4}
+#grade>div{margin:5px 0}
+#grade span{flex:1;font-size:15px;font-weight:550}
+#grade button{width:44px;min-width:0;min-height:40px;padding:0}
+#scoreInfo,.peer{display:block;margin-top:8px}
+@media(max-width:760px){
+ .controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #family,#q{grid-column:span 2}
+ #rated,#all,#notes,#undo{grid-column:span 1;min-height:38px;padding:4px 1px;font-size:14px}
+ #grade>div{gap:4px}
+ #grade button{width:clamp(32px,9.4vw,43px)}
+ #grade span{font-size:14px}
+ .rate{font-size:14px}
+ #big{height:clamp(180px,40dvh,400px)}
+}
+@media(max-width:349px){
+ #grade>div{display:grid;grid-template-columns:repeat(5,1fr)}
+ #grade span{grid-column:1/-1}
+ #grade button{width:100%}
+}

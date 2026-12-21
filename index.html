@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=3">
-<script src="./app.js?v=3" defer></script>
+<link rel="stylesheet" href="./style.css?v=4">
+<script src="./app.js?v=4" defer></script>
 </head>
 <body>
 <div id="app">
@@ -18,20 +18,25 @@
   <div class="title">
    <h1>Styling seçimi</h1>
    <p id="summary">Mekân fotoğrafları</p>
-   <p>Bağlantıyı açan herkes kararları ve notları görebilir.</p>
+   <p>Kararlar, puanlar ve notlar bağlantıyı açan herkese görünür.</p>
   </div>
  </div>
  <header hidden id="tools"><div class="wrap controls">
   <div id="modes" class="pair" hidden><button id="pending" aria-pressed="true">Bekleyen</button><button id="keep" aria-pressed="false">Kalsın</button></div>
   <select id="family" aria-label="Koleksiyon"><option value="">Tüm koleksiyonlar</option></select>
   <input type="search" id="q" placeholder="Ürün, renk veya kod" aria-label="Ürün, renk veya kod">
-  <button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
+  <button id="rated" aria-pressed="false">Puanlar</button><button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
  </div></header>
  <main class="wrap"><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
  <footer><button id="more" hidden>Daha fazla göster</button></footer>
  <dialog id="zoom" aria-labelledby="label">
   <div class="nav"><button id="prev" aria-label="Önceki">←</button><span id="pos"></span><button id="next" aria-label="Sonraki">→</button><button id="close" aria-label="Kapat">✕</button></div>
   <img id="big" alt=""><strong id="label"></strong><p id="details"></p><div id="pick" class="pick"></div>
+  <section class="scores" aria-label="Puanlama">
+   <div class="scoreTop"><b>Puanın</b><span id="avg"></span></div>
+   <div id="grade"></div>
+   <div id="scoreInfo"></div>
+  </section>
   <div class="annotate">
    <label for="note">Hata notu</label>
    <textarea id="note" rows="2" maxlength="600" placeholder="Örn. Sağ ön ayak kısa görünüyor."></textarea>
@@ -42,7 +47,7 @@
 </div>
 <template id="card"><article>
  <button class="photo"><img loading="lazy" decoding="async" alt=""><span class="expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span></button>
- <div class="name"></div><div class="caption"><span></span><span></span></div><div class="pick"></div><button class="write"></button>
+ <div class="name"></div><div class="caption"><span></span><span></span></div><button class="rate"></button><div class="pick"></div><button class="write"></button>
 </article></template>
 <noscript>Görselleri açmak için JavaScript’i etkinleştir.</noscript>
 </body></html>
