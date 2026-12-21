@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=5">
-<script src="./app.js?v=5" defer></script>
+<link rel="stylesheet" href="./style.css?v=6">
+<script src="./app.js?v=6" defer></script>
 </head>
 <body>
 <div id="app">
@@ -17,8 +17,9 @@
   <div class="top"><b class="brand">LAGOMA</b><span id="status" role="status">Görseller hazırlanıyor…</span></div>
   <div class="title">
    <nav aria-label="Görsel listeleri" class="lists">
-    <a id="normalList" href="./?v=5">Styling seçimi</a>
-    <a id="reviewList" href="./?v=5&amp;kontrol=harmonia">Harmonia kontrol · 89</a>
+    <a id="normalList" href="./?v=6">Styling seçimi</a>
+    <a id="reviewList" href="./?v=6&amp;kontrol=harmonia">Harmonia kontrol · 89</a>
+    <a id="luceaList" href="./?v=6&amp;sekme=lucea">Lucea · 12 renk</a>
    </nav>
    <h1 id="pageTitle">Styling seçimi</h1>
    <p id="summary">Mekân fotoğrafları</p>
@@ -28,6 +29,7 @@
  <header hidden id="tools"><div class="wrap controls">
   <div id="modes" class="pair" hidden><button id="pending" aria-pressed="true">Bekleyen</button><button id="keep" aria-pressed="false">Kalsın</button></div>
   <select id="family" aria-label="Koleksiyon"><option value="">Tüm koleksiyonlar</option></select>
+  <select id="model" aria-label="Lucea modeli" hidden><option value="">Tüm modeller</option></select>
   <input type="search" id="q" placeholder="Ürün, renk veya kod" aria-label="Ürün, renk veya kod">
   <button id="rated" aria-pressed="false">Puanlar</button><button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
  </div></header>

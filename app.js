@@ -1,5 +1,7 @@
 'use strict';
 const api='https://lagoma-fotograf-notlari.createandgotr.chatgpt.site/api/';
+const params=new URLSearchParams(location.search);
+const review=params.get('kontrol')==='harmonia',lucea=!review&&params.get('sekme')==='lucea';
 const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes','rated'];
 const fold=s=>s.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const key='lagoma-secim:1:', records=new Map(), shared=new Map(), historyStack=[];
@@ -164,8 +166,8 @@ function noteCaption(el,code){
  el.setAttribute('aria-label',code+' · '+k+' Kalsın · '+g+' Gitsin · '+notes+' not · '+t.textContent)
 }
 function draw(){
- const q=fold($('q').value),f=$('family').value;
- const all=data.filter(x=>(!f||x.family.includes(f))&&(!q||x.search.includes(q)));
+ const q=fold($('q').value),f=$('family').value,model=$('model').value;
+ const all=data.filter(x=>(!f||(lucea?x.desc===f:x.family.includes(f)))&&(!model||x.model===model)&&(!q||x.search.includes(q)));
  const sorted=all.map(x=>({x,...stats(x)})).filter(x=>x.votes)
   .sort((a,b)=>b.mean-a.mean||b.votes-a.votes||a.x.code.localeCompare(b.x.code));
  const lists={all,rated:sorted.map(v=>v.x),pending:all.filter(x=>!mine(x.code).choice),keep:all.filter(x=>mine(x.code).choice==='k'),notes:all.filter(x=>choices(x.code).some(r=>r.note))};
@@ -179,9 +181,15 @@ function draw(){
  for(const code in buttons){delete buttons[code];delete ratings[code]}
  for(const x of view.slice(0,shown)){
   const el=$('card').content.firstElementChild.cloneNode(true),getPart=s=>el.querySelector(s),img=getPart('img');
-  img.src=x.src;img.alt=x.title;
-  const photo=getPart('.photo');photo.onclick=()=>zoom(x);photo.setAttribute('aria-label',x.title+' · '+x.code+' · Büyüt');
+  img.src=x.src;img.alt=lucea?x.title+' · '+x.desc:x.title;
+  const photo=getPart('.photo');photo.onclick=()=>zoom(x);photo.setAttribute('aria-label',img.alt+' · '+x.code+' · Büyüt');
   getPart('.name').textContent=x.title;getPart('.caption span').textContent=x.desc;getPart('.caption span:last-child').textContent=x.code;
+  if(lucea){
+   getPart('.name').textContent=x.model;
+   if(x.cover){
+    const tag=document.createElement('span');tag.className='original';tag.textContent='Orijinal renk';photo.append(tag)
+   }
+  }
   const rate=ratings[x.code]=getPart('.rate');rateCaption(rate,x);rate.onclick=()=>zoom(x,false,true);
   pick(getPart('.pick'),x);
   const btn=buttons[x.code]=getPart('.write');noteCaption(btn,x.code);btn.onclick=()=>zoom(x,true);
@@ -205,7 +213,7 @@ function showOthers(){
 }
 function zoom(x,focus=false,rate=false){
  current=x;$('pos').textContent=(view.indexOf(x)+1)+' / '+view.length;
- $('big').src=x.src;$('big').alt=x.title;$('label').textContent=x.title;
+ $('big').src=x.full||x.src;$('big').alt=lucea?x.title+' · '+x.desc:x.title;$('label').textContent=x.title;
  $('details').textContent=[x.desc,x.code].filter(Boolean).join(' · ');$('note').value=mine(x.code).note;
  pick($('pick'),x);noteStatus();showOthers();paintScores();
  if(!dlg.open)dlg.showModal();
@@ -250,22 +258,21 @@ $('big').ontouchend=e=>{
 $('undo').onclick=()=>{const prev=historyStack.pop();if(!prev)return;save(prev.code,prev.choice,prev.note,false,prev.scores);draw()};
 const reset=()=>{shown=48;draw();window.scrollTo(0,0)};
 for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
-$('family').onchange=reset;$('q').oninput=reset;$('more').onclick=()=>{shown+=48;draw()};
+$('family').onchange=reset;$('model').onchange=reset;$('q').oninput=reset;$('more').onclick=()=>{shown+=48;draw()};
 function retry(){refresh();send()}
 $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
 window.addEventListener('storage',e=>{if(!e.key?.startsWith(key))return;const code=e.key.slice(key.length);if(/^L\d+$/.test(code)){loadRecord(code);if(!dlg.open)draw()}});
 async function start(){
- const params=new URLSearchParams(location.search);
- const review=params.get('kontrol')==='harmonia';
- $(review?'reviewList':'normalList').setAttribute('aria-current','page');
- if(review){
-  $('pageTitle').textContent='Harmonia kontrol';
-  document.title='Lagoma · Harmonia kontrol';
+ $(review?'reviewList':lucea?'luceaList':'normalList').setAttribute('aria-current','page');
+ if(review||lucea){
+  $('pageTitle').textContent=review?'Harmonia kontrol':'Lucea · 12 renk';
+  document.title='Lagoma · '+$('pageTitle').textContent;
   mode='all'
  }
- const res=await fetch(review?'./harmonia-kontrol.json?v=5':'./fotograflar.json?v=5',{cache:'no-cache'});
+ const file=review?'harmonia-kontrol':lucea?'lucea':'fotograflar';
+ const res=await fetch('./'+file+'.json?v=6',{cache:'no-cache'});
  if(!res.ok)throw Error();
  data=await res.json();
  const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');
@@ -273,10 +280,18 @@ async function start(){
  if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)){token=hex(crypto.getRandomValues(new Uint8Array(32)));persist('visitor',token)}
  person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
  for(const x of data){x.search=fold(x.title+' '+x.desc+' '+x.code+' '+x.family.join(' '));loadRecord(x.code)}
- for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
+ if(lucea){
+  $('app').classList.add('lucea');
+  $('family').setAttribute('aria-label','Lucea rengi');
+  $('family').replaceChildren(new Option('Tüm renkler',''));
+  for(const f of new Set(data.map(x=>x.desc)))$('family').add(new Option(f,f));
+  for(const m of new Set(data.map(x=>x.model)))$('model').add(new Option(m,m));
+  $('model').hidden=false;
+ }else for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
  const code=(params.get('kod')||'').toUpperCase();
  if(/^L[0-9]{4}$/.test(code)&&data.some(x=>x.code===code)){$('q').value=code;mode='all'}
  $('summary').textContent=review ? data.length+' eski mekân fotoğrafı · Ø16 mm dikme kontrolü. Bu kareler ana elemeden ve kapak seçiminden ayrıldı.' : data.length+' mekân fotoğrafı · Seçimlerin otomatik kaydedilir.';
+ if(lucea)$('summary').textContent='3 model · '+data.length+' fotoğraf. Yalnızca orijinal renkler mağaza kapağı seçiminde yer alır.';
  for(const id of ['tools','modes','undo'])$(id).hidden=false;
  draw();retry();setInterval(()=>{if(!document.hidden)retry()},20000)
 }

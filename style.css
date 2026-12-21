@@ -118,3 +118,22 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 .lists{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px;border-bottom:1px solid var(--rule)}
 .lists a{display:inline-flex;align-items:center;min-height:42px;font-size:14px;font-weight:550;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent}
 .lists a[aria-current],.lists a:hover{color:var(--red);border-color:currentColor}
+.original{position:absolute;bottom:10px;left:10px;border-radius:20px;padding:5px 10px;background:#fffdf6f2;color:var(--forest);font-size:12px;font-weight:600}
+.lucea .wrap{max-width:1250px}
+.lucea .caption span:first-child{font-size:15px;color:var(--red);font-weight:550}
+@media(min-width:761px){
+ .lucea #grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
+ .lucea .controls select{flex:0 1 154px}
+ .lucea .controls input{flex:1 1 142px}
+}
+@media(max-width:760px){
+ .lucea #model{grid-column:span 2;min-height:40px;height:40px;width:100%}
+ .lucea #q{grid-column:1/-1}
+ .lucea .caption span:first-child{font-size:13px}
+ .lucea .caption{gap:4px}
+ .original{left:7px;bottom:7px;padding:4px 8px;font-size:11px}
+}
+@media(max-width:500px){
+ .lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .lists a{font-size:13px;line-height:1.25;text-align:center;justify-content:center;text-wrap:balance;padding:5px 0}
+}
