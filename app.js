@@ -45,7 +45,7 @@ function paintScores(){
  });
  Array.from(grade.children).forEach((g,i)=>Array.from(g.children).slice(1).forEach((b,j)=>b.setAttribute('aria-pressed',String(grades(me)[i]===j+1))));
  const progress=complete(me)?'Puanın '+pretty(average([me]))+'/5.':rated(me)?'Ortalamaya katılmak için üç alanı da puanla.':'1 en düşük, 5 en yüksek puan.';
- const info=current.review?'Dikme çapı kontrol ediliyor.':!current.cover?'Yalnızca değerlendirme.':s.blocked?'Gitsin oyu olduğu için kapak adayı değil.':'En yüksek ortalama bu seçeneğin kapağını belirler.';
+ const info=current.review?'Dikme kontrolü için ayrıldı. Kapak seçimine katılmaz.':!current.cover?'Yalnızca değerlendirme.':s.blocked?'Gitsin oyu olduğu için kapak adayı değil.':'En yüksek ortalama bu seçeneğin kapağını belirler.';
  $('scoreInfo').textContent=progress+' '+info
 }
 function persist(k,v){
@@ -257,7 +257,15 @@ window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
 window.addEventListener('storage',e=>{if(!e.key?.startsWith(key))return;const code=e.key.slice(key.length);if(/^L\d+$/.test(code)){loadRecord(code);if(!dlg.open)draw()}});
 async function start(){
- const res=await fetch('./fotograflar.json?v=4');
+ const params=new URLSearchParams(location.search);
+ const review=params.get('kontrol')==='harmonia';
+ $(review?'reviewList':'normalList').setAttribute('aria-current','page');
+ if(review){
+  $('pageTitle').textContent='Harmonia kontrol';
+  document.title='Lagoma · Harmonia kontrol';
+  mode='all'
+ }
+ const res=await fetch(review?'./harmonia-kontrol.json?v=5':'./fotograflar.json?v=5',{cache:'no-cache'});
  if(!res.ok)throw Error();
  data=await res.json();
  const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');
@@ -266,7 +274,9 @@ async function start(){
  person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
  for(const x of data){x.search=fold(x.title+' '+x.desc+' '+x.code+' '+x.family.join(' '));loadRecord(x.code)}
  for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
- $('summary').textContent=data.length+' mekân fotoğrafı · Seçimlerin otomatik kaydedilir.';
+ const code=(params.get('kod')||'').toUpperCase();
+ if(/^L[0-9]{4}$/.test(code)&&data.some(x=>x.code===code)){$('q').value=code;mode='all'}
+ $('summary').textContent=review ? data.length+' eski mekân fotoğrafı · Ø16 mm dikme kontrolü. Bu kareler ana elemeden ve kapak seçiminden ayrıldı.' : data.length+' mekân fotoğrafı · Seçimlerin otomatik kaydedilir.';
  for(const id of ['tools','modes','undo'])$(id).hidden=false;
  draw();retry();setInterval(()=>{if(!document.hidden)retry()},20000)
 }

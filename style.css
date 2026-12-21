@@ -114,3 +114,7 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  #grade span{grid-column:1/-1}
  #grade button{width:100%}
 }
+
+.lists{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px;border-bottom:1px solid var(--rule)}
+.lists a{display:inline-flex;align-items:center;min-height:42px;font-size:14px;font-weight:550;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent}
+.lists a[aria-current],.lists a:hover{color:var(--red);border-color:currentColor}
