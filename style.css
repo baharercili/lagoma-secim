@@ -147,3 +147,40 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  .lists a{font-size:13px;line-height:1.25;text-align:center;justify-content:center;text-wrap:balance;padding:5px 0}
 }
+
+/* WOW seçkisi */
+#wowList, .wow { color:#744409; gap:5px; font-weight:700 }
+#wowList[aria-current], #wowList:hover { color:#864d08 }
+#wowIntro strong, #wowInfo { color:#794809 }
+.frame { position:relative }
+.wow { display:inline-flex; align-items:center; justify-content:center; padding:6px 12px; min-height:40px; background:#fffdf6f5; border:1px solid #e4d8bd; border-radius:24px; font-size:14px; line-height:1.1; letter-spacing:.02em }
+.wow span:first-child, #wowList span { font-size:18px; line-height:1 }
+.frame .wow { position:absolute; top:9px; left:9px; box-shadow:0 1px 6px #4931171c; border-color:transparent }
+.wowCount:empty { display:none }
+.wowCount { font-variant-numeric:tabular-nums; padding-left:6px; border-left:1px solid currentColor; font-size:13px }
+.wow.popular { border-color:#c38c32; background:#fff2ce }
+.wow[aria-pressed=true], #reviewWow[aria-pressed=true] { color:#442803; background:#ffcf60; border-color:#e0a53b }
+@media(hover:hover){ .wow:hover { border-color:#95590f; box-shadow:0 2px 8px #49311729 } }
+#wowInfo:empty { display:none }
+#wowInfo { font-size:14px; margin:4px 0 }
+#zoom .wow { min-height:44px }
+.wowPage #empty { max-width:440px; line-height:1.6; font-size:16px; margin:56px auto }
+@media(max-width:760px) {
+ .frame .wow { top:6px; left:6px; min-height:36px; padding:6px 9px; gap:4px }
+ .frame .wow::before { content:""; position:absolute; inset:-4px }
+ .nav { gap:5px }
+ #zoom .nav button { padding:6px 8px }
+ .nav #pos { font-size:14px; font-variant-numeric:tabular-nums }
+}
+@media(max-width:500px){
+ .lists { grid-template-columns:1.12fr 1.35fr .76fr .8fr; gap:4px }
+ .lists a { font-size:14px; min-height:48px }
+}
+@media(max-width:360px) {
+ .lists { grid-template-columns:1fr 1fr }
+ .lists a { min-height:39px }
+ #zoom .nav { flex-wrap:wrap }
+ #zoom .nav #pos { font-size:13px; min-width:54px }
+ #wowZoom { gap:3px; font-size:13px }
+ #wowZoom span:first-child { display:none }
+}
