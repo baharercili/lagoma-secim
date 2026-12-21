@@ -1,0 +1,237 @@
+'use strict';
+const api='https://lagoma-fotograf-notlari.createandgotr.chatgpt.site/api/';
+const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes'];
+const fold=s=>s.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const key='lagoma-secim:1:', records=new Map(), shared=new Map(), historyStack=[];
+const label=c=>c==='k'?'Kalsın':c==='g'?'Gitsin':'Karar yok';
+let data=[],view=[],mode='pending',shown=48,current,token,person,storage=true,loading=false,sending=false,offline=false,failed=false,cursor={updated:0,id:0};
+const buttons={};
+function persist(k,v){
+ try{localStorage.setItem(key+k,JSON.stringify(v))}catch{storage=false}
+}
+function get(k){
+ try{return JSON.parse(localStorage.getItem(key+k))}catch{storage=false;return null}
+}
+function loadRecord(code){
+ const r=get(code);
+ if(r&&['','k','g'].includes(r.choice)&&typeof r.note==='string'&&Number.isSafeInteger(r.version))records.set(code,r)
+}
+const mine=code=>records.get(code)||{choice:'',note:'',version:0};
+const others=code=>[...(shared.get(code)?.values()||[])].filter(r=>r.person!==person);
+function choices(code){
+ const me=mine(code),rows=others(code);
+ if(me.choice||me.note)rows.unshift({...me,person});
+ return rows
+}
+function syncStatus(){
+ const n=[...records.values()].filter(x=>x.dirty).length;
+ $('status').textContent=!storage?'Geçici oturum · Seçimlerini indir':n?(sending?'Kaydediliyor…':'Bekleyen kayıt · '+n):offline?'Bağlantı bekleniyor':'Ortak kayıt · '+person;
+ $('alert').hidden=!offline&&!failed;
+ $('failure').textContent=failed?'Bazı seçimler ortak kayda ulaşmadı. Sayfayı kapatmadan tekrar dene.':'Ortak kayıt güncellenemedi. Bağlantını kontrol et.';
+}
+function storeRow(row){
+ if(!shared.has(row.code))shared.set(row.code,new Map());
+ const m=shared.get(row.code);
+ if(row.choice||row.note)m.set(row.person,row);else m.delete(row.person)
+}
+async function refresh(){
+ if(loading||document.hidden||!data.length)return;
+ loading=true;
+ try{
+  let more=true,changed=false;
+  while(more){
+   const res=await fetch(api+'ortak?since='+cursor.updated+'&id='+cursor.id,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(14000)});
+   if(!res.ok)throw Error();
+   const page=await res.json();
+   if(!Array.isArray(page.rows))throw Error();
+   for(const row of page.rows){storeRow(row);cursor=row;changed=true}
+   more=page.more&&page.rows.length>0
+  }
+  offline=false;
+  if(changed){
+   if(!dlg.open)draw();
+   else for(const [code,b] of Object.entries(buttons))noteCaption(b,code);
+   if(dlg.open)showOthers()
+  }
+ }catch{offline=true}
+ finally{loading=false;syncStatus()}
+}
+async function send(){
+ if(sending)return;
+ sending=true;syncStatus();
+ try{
+  for(;;){
+   const batch=[...records].filter(([,r])=>r.dirty).slice(0,4);
+   if(!batch.length)break;
+   const results=await Promise.allSettled(batch.map(async([code,row])=>{
+    const {choice,note,version}=row;
+    const res=await fetch(api+'secim',{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},
+     body:JSON.stringify({token,code,choice,note,version}),keepalive:true,signal:AbortSignal.timeout(16000)});
+    if(!res.ok)throw Error();
+    const out=await res.json();
+    if(!out.saved||out.version!==version||out.code!==code)throw Error();
+    if(mine(code).version===version){
+     row.dirty=false;
+     const latest=get(code);
+     if(!latest||latest.version<=version)persist(code,row)
+    }
+   }));
+   if(results.some(r=>r.status==='rejected'))throw Error()
+  }
+  failed=false
+ }catch{failed=true}
+ finally{sending=false;syncStatus();if(dlg.open&&current&&$('note').value.trim()===mine(current.code).note)noteStatus()}
+}
+function noteStatus(){
+ const r=mine(current.code);
+ $('hint').textContent=r.dirty?(failed?'Gönderilemedi. Yeniden dene.':'Kaydediliyor…'):r.note?'Ortak kayıtta görünüyor.':'Notunu herkes görebilir. Kişisel bilgi yazma.';
+ $('hint').classList.toggle('error',r.dirty&&failed)
+}
+function save(code,choice,note,remember=true){
+ const before=mine(code);
+ if(before.choice===choice&&before.note===note)return;
+ if(remember)historyStack.push({code,choice:before.choice,note:before.note});
+ const row={choice,note,version:Math.max(Date.now(),before.version+1),dirty:true};
+ records.set(code,row);persist(code,row);syncStatus();send()
+}
+function choose(x,choice){
+ const i=view.indexOf(x),me=mine(x.code);
+ const note=dlg.open?$('note').value.trim():me.note;
+ save(x.code,choice,note);
+ draw();
+ if(dlg.open){
+  if(!view.length)dlg.close();
+  else zoom(view.includes(x)?x:view[Math.min(Math.max(i,0),view.length-1)])
+ }
+}
+function pick(el,x){
+ el.replaceChildren();
+ for(const v of ['k','g']){
+  const b=document.createElement('button');b.className=v;b.textContent=(v==='k'?'✓ ':'✕ ')+label(v);
+  const active=mine(x.code).choice===v;b.setAttribute('aria-pressed',String(active));b.disabled=active;
+  b.onclick=()=>choose(x,v);el.append(b)
+ }
+}
+function noteCaption(el,code){
+ el.replaceChildren();
+ const rows=choices(code),k=rows.filter(x=>x.choice==='k').length,g=rows.filter(x=>x.choice==='g').length,notes=rows.filter(x=>x.note).length;
+ for(const [cls,title] of [['yes',k?'✓ '+k:''],['no',g?'✕ '+g:''],['count',notes?notes+' not':'']]){
+  if(!title)continue;const s=document.createElement('span');s.className=cls;s.textContent=title;el.append(s)
+ }
+ const t=document.createElement('span');t.textContent=mine(code).note?'Notumu düzenle':'Hata notu ekle';el.append(t);
+ el.setAttribute('aria-label',code+' · '+(k+g)+' karar · '+notes+' not · '+t.textContent)
+}
+function draw(){
+ const q=fold($('q').value),f=$('family').value;
+ const all=data.filter(x=>(!f||x.family.includes(f))&&(!q||x.search.includes(q)));
+ const lists={all,pending:all.filter(x=>!mine(x.code).choice),keep:all.filter(x=>mine(x.code).choice==='k'),notes:all.filter(x=>choices(x.code).some(r=>r.note))};
+ view=lists[mode];
+ for(const k of modes){
+  $(k).setAttribute('aria-pressed',String(k===mode));
+  $(k).textContent=({pending:'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar'})[k]+' '+lists[k].length
+ }
+ $('undo').disabled=!historyStack.length;
+ $('download').disabled=$('share').disabled=![...records.values()].some(x=>x.note||x.choice);
+ const cards=document.createDocumentFragment();
+ for(const code in buttons)delete buttons[code];
+ for(const x of view.slice(0,shown)){
+  const el=$('card').content.firstElementChild.cloneNode(true),getPart=s=>el.querySelector(s),img=getPart('img');
+  img.src=x.src;img.alt=x.title;
+  const photo=getPart('.photo');photo.onclick=()=>zoom(x);photo.setAttribute('aria-label',x.title+' · '+x.code+' · Büyüt');
+  getPart('.name').textContent=x.title;getPart('.caption span').textContent=x.desc;getPart('.caption span:last-child').textContent=x.code;
+  pick(getPart('.pick'),x);
+  const btn=buttons[x.code]=getPart('.write');noteCaption(btn,x.code);btn.onclick=()=>zoom(x,true);
+  cards.append(el)
+ }
+ $('grid').replaceChildren(cards);
+ $('empty').hidden=view.length>0;$('more').hidden=view.length<=shown
+}
+function showOthers(){
+ const box=$('others');box.replaceChildren();
+ const rows=others(current.code);
+ for(const r of rows){
+  const p=document.createElement('p'),s=document.createElement('b');
+  s.textContent='Katılımcı '+r.person+' · '+label(r.choice);p.append(s,document.createTextNode(r.note));box.append(p)
+ }
+}
+function zoom(x,focus=false){
+ current=x;$('pos').textContent=(view.indexOf(x)+1)+' / '+view.length;
+ $('big').src=x.src;$('big').alt=x.title;$('label').textContent=x.title;
+ $('details').textContent=[x.desc,x.code].filter(Boolean).join(' · ');$('note').value=mine(x.code).note;
+ pick($('pick'),x);noteStatus();showOthers();
+ if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0;
+ if(focus){$('note').focus();$('note').scrollIntoView({block:'center'})}
+}
+function saveNote(){
+ const {code}=current;save(code,mine(code).choice,$('note').value.trim());
+ $('note').value=mine(code).note;noteStatus();draw();showOthers();
+ if(view.includes(current))$('pos').textContent=(view.indexOf(current)+1)+' / '+view.length;
+ else dlg.close()
+}
+function step(n){
+ if(!view.length)return;
+ const idx=view.indexOf(current);
+ if($('note').value.trim()!==mine(current.code).note&&!window.confirm('Kaydetmediğin notu silip diğer görsele geçmek istiyor musun?'))return;
+ if(view.length)zoom(view[(idx+n+view.length)%view.length])
+}
+$('note').oninput=()=>{$('hint').textContent='Kaydettiğinde veya karar verdiğinde notun herkese görünür.'};
+$('saveNote').onclick=saveNote;
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+function closeCheck(){return !current||$('note').value.trim()===mine(current.code).note||window.confirm('Kaydetmediğin notu silip kapatmak istiyor musun?')}
+$('close').onclick=()=>{if(closeCheck())dlg.close()};
+dlg.oncancel=e=>{if(!closeCheck())e.preventDefault()};
+dlg.onclose=()=>{
+ current=null;draw()
+};
+dlg.onkeydown=e=>{
+ if(e.target===$('note')||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);
+ if(!e.repeat&&['g','k'].includes(e.key))choose(current,e.key)
+};
+let touchStart;
+$('big').ontouchstart=e=>{touchStart=e.touches.length===1?e.touches[0]:null};
+$('big').ontouchend=e=>{
+ if(!touchStart||e.touches.length)return;
+ const dx=e.changedTouches[0].clientX-touchStart.clientX,dy=e.changedTouches[0].clientY-touchStart.clientY;
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx>0?-1:1);
+ touchStart=null
+};
+$('undo').onclick=()=>{const prev=historyStack.pop();if(!prev)return;save(prev.code,prev.choice,prev.note,false);draw()};
+const reset=()=>{shown=48;draw();window.scrollTo(0,0)};
+for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
+$('family').onchange=reset;$('q').oninput=reset;$('more').onclick=()=>{shown+=48;draw()};
+function report(){
+ const safe=v=>{let s=String(v);if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const lines=[['Katılımcı','Kod','Ürün','Ayrıntı','Karar','Hata notu']];
+ for(const x of data){
+  const r=mine(x.code);if(r.choice||r.note)lines.push([person,x.code,x.title,x.desc,label(r.choice),r.note])
+ }
+ return new File(['\uFEFF'+lines.map(row=>row.map(safe).join(';')).join('\r\n')],'Lagoma-'+person+'.csv',{type:'text/csv;charset=utf-8'})
+}
+$('download').onclick=()=>{
+ const link=document.createElement('a'),file=report();link.href=URL.createObjectURL(file);link.download=file.name;
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+};
+$('share').onclick=async()=>{try{await navigator.share({files:[report()],title:'Lagoma · Görsel seçimlerim'})}catch(e){if(e.name!=='AbortError')$('download').click()}};
+function retry(){refresh();send()}
+$('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
+window.addEventListener('online',retry);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
+window.addEventListener('storage',e=>{if(!e.key?.startsWith(key))return;const code=e.key.slice(key.length);if(/^L\d+$/.test(code)){loadRecord(code);if(!dlg.open)draw()}});
+async function start(){
+ const res=await fetch('./fotograflar.json');
+ if(!res.ok)throw Error();
+ data=await res.json();
+ const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');
+ token=get('visitor');
+ if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)){token=hex(crypto.getRandomValues(new Uint8Array(32)));persist('visitor',token)}
+ person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
+ for(const x of data){x.search=fold(x.title+' '+x.desc+' '+x.code+' '+x.family.join(' '));loadRecord(x.code)}
+ for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
+ $('summary').textContent=data.length+' mekân fotoğrafı · Seçimlerin otomatik kaydedilir.';
+ for(const id of ['action','tools','modes','undo'])$(id).hidden=false;
+ try{$('share').hidden=!navigator.canShare?.({files:[report()]})}catch{}
+ draw();retry();setInterval(()=>{if(!document.hidden)retry()},20000)
+}
+start().catch(()=>{$('status').textContent='Liste yüklenemedi';$('alert').hidden=false;$('failure').textContent='Fotoğraflar açılamadı.'});
