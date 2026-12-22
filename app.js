@@ -324,7 +324,7 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=22',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=23',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
