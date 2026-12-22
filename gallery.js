@@ -15,7 +15,7 @@ const album=(()=>{
   const pool=new Map();
   for(const x of styling)pool.set(x.code,{...x,fromStyle:true,kind:'photo'});
   for(const x of images){
-   if(x.kind!==(inspiration?'ref':'photo'))continue;
+   if(!revisionPage&&x.kind!==(inspiration?'ref':'photo'))continue;
    const first=pool.get(x.code),info=groups.details[x.code];
    pool.set(x.code,{...x,...first,fromPrompt:true,info,
     family:[...new Set([...x.family,...(first?.family||[])])]})
@@ -31,6 +31,7 @@ const album=(()=>{
  const accepted=x=>choices(x.code).some(r=>r.choice==='k');
  function visible(x){
   if(stats(x).blocked)return false;
+  if(revisionPage)return revisions.get(x).requested;
   return inspiration||x.fromStyle||!x.fromPrompt||accepted(x)
  }
  function group(items){
@@ -112,7 +113,7 @@ const album=(()=>{
   el.dataset.code=x.code;
   const row=strip(x,list,false);
   if(row.childElementCount)el.querySelector('.frame').after(row);
-  if(!inspiration)el.querySelector('.pick').after(siteActions(x))
+  if(x.kind!=='ref')el.querySelector('.pick').after(siteActions(x))
  }
  function modal(x){
   const list=view.filter(y=>groupId(y)===groupId(x));
@@ -126,7 +127,7 @@ const album=(()=>{
    }
   }
   $('modalStatus').replaceChildren();
-  if(!inspiration){
+  if(x.kind!=='ref'){
    const msg=node('p','warning',saveError||syncError);
    msg.setAttribute('role','status');
    $('modalStatus').append(siteActions(x),msg)

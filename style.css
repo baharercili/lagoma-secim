@@ -187,7 +187,6 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 @media(max-width:760px){
  .lists{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 5px}
  .lists a{grid-column:span 2;min-height:42px;justify-content:center;text-align:center;line-height:1.25;font-size:14px}
- .lists a:nth-child(n+4){grid-column:span 3}
  .library .controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
  .library .controls button{font-size:14px;padding-inline:3px}
  .library .controls select{font-size:16px;width:100%}
@@ -302,3 +301,37 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 #zoomFile button{min-height:44px;padding:7px 15px;background:var(--forest);color:white;font-size:15px}
 #big[aria-busy]{opacity:.55}
 @media(max-width:375px){#zoomFile{font-size:12px}#zoomFile button{font-size:14px;padding-inline:10px}}
+
+/* Fotoğraf üzerindeki işaretler önizlemeye aittir. */
+.revTools{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.revTools button{min-height:40px;font-size:14px;padding:6px 3px;line-height:1.2;background:transparent;color:#63432f;border-color:#d9c9b8}
+.revTools button:hover{background:#f3ede5}
+.revTools .revFlag[aria-pressed=true],.revTools .markArea[aria-pressed=true]{background:#854426;color:white;border-color:#854426;opacity:1}
+.revTools .markArea::before{content:"";display:inline-block;width:11px;height:11px;border:1.5px dashed;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.revPreview{background:#f3ede5;text-align:left;color:#543626;border:none;margin-top:7px;padding:9px 12px;overflow-wrap:anywhere;line-height:1.4;font-size:14px;font-weight:450;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.write .conflict{border-radius:5px;color:#784617;background:#f9ecd1;padding:3px 6px}
+.revisionPage #empty{max-width:38ch;line-height:1.55;font-size:16px}
+#revAlert:not(:empty){background:#ffefe1;padding:10px;border-radius:8px}
+#canvasBox{position:relative;isolation:isolate;margin:8px auto}
+#canvasBox #big{margin:0}
+#regions{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;overflow:hidden}
+#regions.drawing{pointer-events:auto;touch-action:none;cursor:crosshair;outline:2px dashed #854426;outline-offset:2px}
+#regions .region{pointer-events:auto;position:absolute;min-height:0;min-width:0;margin:0;padding:0;box-sizing:border-box;border:2px solid #fff;border-radius:3px;background:#ff88121a;box-shadow:0 0 0 2px #923d13,inset 0 0 0 1px #923d13;opacity:1}
+#regions .region span{position:absolute;top:0;left:0;min-width:21px;line-height:21px;border-radius:0 0 6px 0;background:#923d13;font-weight:650;color:white;font-size:13px}
+#regions .region.selected,#regions .region:focus-visible,#regions .region.draft{outline:3px solid #f5ae32;outline-offset:0;background:#ffca4124;z-index:1}
+#regions .region:disabled,#regions .draft{pointer-events:none}
+#regions .draft{border-style:dashed}
+#revisionBox{margin:0 0 12px}
+#drawHint,#editor{background:#f1ede6;border-radius:9px;margin-top:8px;padding:10px 12px;font-size:14px;color:#513622}
+#editor label{font-weight:600}
+.editButtons{display:flex;gap:7px;justify-content:flex-end;margin-top:8px}
+.editButtons button,#markList button{font-size:14px;min-height:38px}
+.markRow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:5px;padding:4px 6px;border-radius:9px;background:#f2eee8}
+.markRow.selected{background:#ffedcf;box-shadow:inset 3px 0 #923d13}
+.markRow button{padding:6px 9px;border:0;background:transparent}
+.markRow button:hover{text-decoration:underline}
+.markRow .markText{display:flex;flex:1 1 128px;align-items:flex-start;gap:8px;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:450;opacity:1}
+.markText b{background:#923d13;border-radius:50%;color:white;text-align:center;line-height:21px;flex:0 0 21px;font-size:13px}
+.markRow .removeMark{color:var(--red)}
+@media(max-width:760px){.revTools button{min-height:44px}.lucea article .revTools{grid-template-columns:1fr}.lists a{overflow-wrap:anywhere}}
+@media(max-width:360px){.lists a{font-size:13px}.revTools button{font-size:13px}.editButtons button{padding-inline:8px}}

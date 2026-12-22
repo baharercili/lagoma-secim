@@ -10,13 +10,13 @@ async function openLibrary(){
  function init(){
   $('app').classList.add('library');
   const title=inspiration?'İlham görselleri':'Styling seçimi';
-  if(!wowPage){
+  if(!wowPage&&!revisionPage){
    document.title='Lagoma · '+title;
    $('pageTitle').textContent=title;
    $('wowIntro').textContent=inspiration?'Beğendiğin ilhamları ✦ WOW ile işaretleyebilirsin.':'Sitedeki durumu her kare için işaretleyebilirsin. Eklensin, fotoğrafı ekleme listesine alır.';
   }
-  $('reviewWow').hidden=wowPage;
-  $('q').placeholder=inspiration?'İlham ara':'Ürün veya kod';
+  $('reviewWow').hidden=wowPage||revisionPage;
+  $('q').placeholder=revisionPage?'Ürün, kod veya not':inspiration?'İlham ara':'Ürün veya kod';
   $('q').setAttribute('aria-label',$('q').placeholder);
   $('family').hidden=inspiration;
   $('family').options[0].textContent='Koleksiyon';

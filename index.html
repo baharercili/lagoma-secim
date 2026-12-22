@@ -8,12 +8,13 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://lagoma.com https://cdn.shopify.com; connect-src 'self' https://lagoma.com https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=20">
-<script src="./library.js?v=20" defer></script>
-<script src="./eksik.js?v=20" defer></script>
-<script src="./gallery.js?v=20" defer></script>
-<script src="./download.js?v=20" defer></script>
-<script src="./app.js?v=20" defer></script>
+<link rel="stylesheet" href="./style.css?v=21">
+<script src="./library.js?v=21" defer></script>
+<script src="./eksik.js?v=21" defer></script>
+<script src="./gallery.js?v=21" defer></script>
+<script src="./download.js?v=21" defer></script>
+<script src="./revision.js?v=21" defer></script>
+<script src="./app.js?v=21" defer></script>
 </head>
 <body>
 <div id="app">
@@ -21,17 +22,18 @@
   <div class="top"><b class="brand">LAGOMA</b><span id="status" role="status">Görseller hazırlanıyor…</span></div>
   <div class="title">
    <nav aria-label="Görsel listeleri" class="lists">
-    <a id="normalList" href="./?v=20">Styling seçimi</a>
-    <a id="inspirationList" href="./?v=20&amp;sekme=ilham">İlham görselleri</a>
-    <a id="missingList" href="./?v=20&amp;sekme=eksik">Styling eksikleri</a>
-    <a id="luceaList" href="./?v=20&amp;sekme=lucea">Lucea</a>
-    <a id="wowList" href="./?v=20&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
+    <a id="normalList" href="./?v=21">Styling seçimi</a>
+    <a id="inspirationList" href="./?v=21&amp;sekme=ilham">İlham görselleri</a>
+    <a id="missingList" href="./?v=21&amp;sekme=eksik">Styling eksikleri</a>
+    <a id="luceaList" href="./?v=21&amp;sekme=lucea">Lucea</a>
+    <a id="wowList" href="./?v=21&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
+    <a id="revisionList" href="./?v=21&amp;sekme=revize">Revize edilecek</a>
    </nav>
    <h1 id="pageTitle">Styling seçimi</h1>
    <nav id="luceaGalleries" aria-label="Lucea galerileri" hidden>
-    <a id="renk" href="./?v=20&amp;sekme=lucea">Renkler <span>31</span></a>
-    <a id="katalog" href="./?v=20&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
-    <a id="takimlar" href="./?v=20&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
+    <a id="renk" href="./?v=21&amp;sekme=lucea">Renkler <span>31</span></a>
+    <a id="katalog" href="./?v=21&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
+    <a id="takimlar" href="./?v=21&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
    </nav>
    <p id="summary">Mekân fotoğrafları</p>
    <p id="wowIntro">Instagram, ana sayfa ve blog için öne çıkan kareleri <strong>✦ WOW</strong> ile işaretle.</p>
@@ -52,12 +54,27 @@
   <button id="withText" aria-pressed="false" hidden>Promptlu</button>
   <button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
  </div></header>
- <main class="wrap"><p hidden id="syncPlace" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
+ <main class="wrap"><p hidden id="syncPlace" role="status"></p><p class="warning" id="revAlert" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
  <footer><button id="more" hidden>Daha fazla göster</button></footer>
  <dialog id="zoom" aria-labelledby="label">
   <div class="nav"><button id="prev" aria-label="Önceki">←</button><span id="pos"></span><button id="next" aria-label="Sonraki">→</button><button class="wow" id="wowZoom" aria-pressed="false" aria-keyshortcuts="W"><span aria-hidden="true">✦</span> WOW <span class="wowCount"></span></button><button id="close" aria-label="Kapat">✕</button></div>
 
-  <img id="big" alt=""><div id="zoomFile" class="download"></div>
+  <div id="canvasBox">
+   <img id="big" alt="" draggable="false">
+   <div id="regions" hidden role="group" aria-label="İşaretli bölgeler" aria-describedby="drawHint"></div>
+  </div>
+  <section id="revisionBox" aria-label="Revize ve bölge notları">
+   <div class="revTools"><button class="revFlag"></button><button class="markArea" aria-pressed="false">Bölge işaretle</button></div>
+   <p id="drawHint" role="status" hidden>Hatalı yere dokun veya sürükleyerek çevresini çiz.</p>
+   <div id="editor" hidden>
+    <label for="regionNote">Bölge notu</label>
+    <textarea id="regionNote" rows="2" maxlength="600" placeholder="Bu bölgede ne değişmeli?"></textarea>
+    <div class="editButtons"><button id="discardMark">Vazgeç</button><button id="saveMark" class="main">Bölgeyi kaydet</button></div>
+   </div>
+   <p class="warning" id="revError" role="status"></p>
+   <div id="markList"></div>
+  </section>
+  <div id="zoomFile" class="download"></div>
   <strong id="label"></strong><p id="details"></p><div id="angles"></div><div id="modalStatus"></div><p id="wowInfo" role="status"></p><div id="pick" class="pick"></div>
   <section id="promptBox" hidden aria-label="Prompt">
 
@@ -80,7 +97,9 @@
  <button class="photo"><img loading="lazy" decoding="async" alt=""><span class="expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span></button>
  <button class="wow" aria-pressed="false"><span aria-hidden="true">✦</span> WOW <span class="wowCount"></span></button>
  </div>
- <div class="name"></div><div class="caption"><span></span><span></span></div><div class="download"></div><div class="pick"></div><button class="write"></button>
+ <div class="name"></div><div class="caption"><span></span><span></span></div><div class="download"></div><div class="pick"></div>
+ <div class="revTools"><button class="revFlag"></button><button class="markArea"></button></div>
+ <button class="write"></button>
 </article></template>
 <noscript>Görselleri açmak için JavaScript’i etkinleştir.</noscript>
 </body></html>
