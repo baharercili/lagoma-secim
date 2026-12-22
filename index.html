@@ -6,13 +6,14 @@
 <meta name="referrer" content="strict-origin">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="theme-color" content="#faf9f6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://lagoma.com https://cdn.shopify.com; connect-src 'self' https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://lagoma.com https://cdn.shopify.com; connect-src 'self' https://lagoma.com https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=19">
-<script src="./library.js?v=19" defer></script>
-<script src="./eksik.js?v=19" defer></script>
-<script src="./gallery.js?v=19" defer></script>
-<script src="./app.js?v=19" defer></script>
+<link rel="stylesheet" href="./style.css?v=20">
+<script src="./library.js?v=20" defer></script>
+<script src="./eksik.js?v=20" defer></script>
+<script src="./gallery.js?v=20" defer></script>
+<script src="./download.js?v=20" defer></script>
+<script src="./app.js?v=20" defer></script>
 </head>
 <body>
 <div id="app">
@@ -20,21 +21,21 @@
   <div class="top"><b class="brand">LAGOMA</b><span id="status" role="status">Görseller hazırlanıyor…</span></div>
   <div class="title">
    <nav aria-label="Görsel listeleri" class="lists">
-    <a id="normalList" href="./?v=19">Styling seçimi</a>
-    <a id="inspirationList" href="./?v=19&amp;sekme=ilham">İlham görselleri</a>
-    <a id="missingList" href="./?v=19&amp;sekme=eksik">Styling eksikleri</a>
-    <a id="luceaList" href="./?v=19&amp;sekme=lucea">Lucea</a>
-    <a id="wowList" href="./?v=19&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
+    <a id="normalList" href="./?v=20">Styling seçimi</a>
+    <a id="inspirationList" href="./?v=20&amp;sekme=ilham">İlham görselleri</a>
+    <a id="missingList" href="./?v=20&amp;sekme=eksik">Styling eksikleri</a>
+    <a id="luceaList" href="./?v=20&amp;sekme=lucea">Lucea</a>
+    <a id="wowList" href="./?v=20&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
    </nav>
    <h1 id="pageTitle">Styling seçimi</h1>
    <nav id="luceaGalleries" aria-label="Lucea galerileri" hidden>
-    <a id="renk" href="./?v=19&amp;sekme=lucea">Renkler <span>31</span></a>
-    <a id="katalog" href="./?v=19&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
-    <a id="takimlar" href="./?v=19&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
+    <a id="renk" href="./?v=20&amp;sekme=lucea">Renkler <span>31</span></a>
+    <a id="katalog" href="./?v=20&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
+    <a id="takimlar" href="./?v=20&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
    </nav>
    <p id="summary">Mekân fotoğrafları</p>
    <p id="wowIntro">Instagram, ana sayfa ve blog için öne çıkan kareleri <strong>✦ WOW</strong> ile işaretle.</p>
-   <p>Kararlar, WOW işaretleri, puanlar ve notlar bağlantıyı açan herkese görünür.</p>
+   <p>Kararlar, WOW işaretleri ve notlar bağlantıyı açan herkese görünür.</p>
   </div>
  </div>
  <header hidden id="tools"><div class="wrap controls">
@@ -49,14 +50,15 @@
    <option value="">Site durumu</option><option value="var">Sitede var</option><option value="yok">Sitede yok</option><option value="add">Eklensin</option><option value="none">İşaretlenmemiş</option>
   </select>
   <button id="withText" aria-pressed="false" hidden>Promptlu</button>
-  <button id="rated" aria-pressed="false">Puanlar</button><button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
+  <button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
  </div></header>
  <main class="wrap"><p hidden id="syncPlace" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
  <footer><button id="more" hidden>Daha fazla göster</button></footer>
  <dialog id="zoom" aria-labelledby="label">
   <div class="nav"><button id="prev" aria-label="Önceki">←</button><span id="pos"></span><button id="next" aria-label="Sonraki">→</button><button class="wow" id="wowZoom" aria-pressed="false" aria-keyshortcuts="W"><span aria-hidden="true">✦</span> WOW <span class="wowCount"></span></button><button id="close" aria-label="Kapat">✕</button></div>
 
-  <img id="big" alt=""><strong id="label"></strong><p id="details"></p><div id="angles"></div><div id="modalStatus"></div><p id="wowInfo" role="status"></p><div id="pick" class="pick"></div>
+  <img id="big" alt=""><div id="zoomFile" class="download"></div>
+  <strong id="label"></strong><p id="details"></p><div id="angles"></div><div id="modalStatus"></div><p id="wowInfo" role="status"></p><div id="pick" class="pick"></div>
   <section id="promptBox" hidden aria-label="Prompt">
 
    <div class="promptHead"><label for="pBody">Prompt metni</label><button type="button" id="copyPrompt">Kopyala</button></div>
@@ -64,11 +66,6 @@
    <textarea id="pBody" rows="7" maxlength="12000" placeholder="Bu görsel için bir prompt yaz…"></textarea>
    <div class="promptBar"><button id="savePrompt" class="main">Ortak kayda ekle</button><button id="resetPrompt">Özgün metne dön</button><button id="removePrompt" hidden>Sürümümü kaldır</button></div>
    <p id="pHint" role="status"></p>
-  </section>
-  <section class="scores" aria-label="Puanlama">
-   <div class="scoreTop"><b>Puanın</b><span id="avg"></span></div>
-   <div id="grade"></div>
-   <div id="scoreInfo"></div>
   </section>
   <div class="annotate">
    <label for="note">Hata notu</label>
@@ -83,7 +80,7 @@
  <button class="photo"><img loading="lazy" decoding="async" alt=""><span class="expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span></button>
  <button class="wow" aria-pressed="false"><span aria-hidden="true">✦</span> WOW <span class="wowCount"></span></button>
  </div>
- <div class="name"></div><div class="caption"><span></span><span></span></div><button class="rate"></button><div class="pick"></div><button class="write"></button>
+ <div class="name"></div><div class="caption"><span></span><span></span></div><div class="download"></div><div class="pick"></div><button class="write"></button>
 </article></template>
 <noscript>Görselleri açmak için JavaScript’i etkinleştir.</noscript>
 </body></html>

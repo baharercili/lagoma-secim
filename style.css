@@ -87,32 +87,12 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .write span:last-child{flex-basis:100%;font-size:14px}
 }
 
-.rate{border:0;border-radius:0;background:none;text-align:left;font-size:14px;color:#80531c;font-weight:600;padding:3px 0;min-height:38px;line-height:1.35}
-.rate+.pick{margin-top:2px}
-#rated{font-size:14px}
-#rated[aria-pressed=true],#grade button[aria-pressed=true]{background:var(--forest);color:white;border-color:var(--forest)}
-.scores{margin:14px 0;border-top:1px solid var(--rule);padding-top:12px}
-.scoreTop,#grade>div{display:flex;align-items:center;gap:6px}
-.scoreTop{justify-content:space-between;margin-bottom:8px}
-#avg,#scoreInfo,.peer{font-size:14px;color:var(--muted);line-height:1.4}
-#grade>div{margin:5px 0}
-#grade span{flex:1;font-size:15px;font-weight:550}
-#grade button{width:44px;min-width:0;min-height:40px;padding:0}
-#scoreInfo,.peer{display:block;margin-top:8px}
 @media(max-width:760px){
  .controls{grid-template-columns:repeat(4,minmax(0,1fr))}
  #family,#q{grid-column:span 2}
- #rated,#all,#notes,#undo{grid-column:span 1;min-height:38px;padding:4px 1px;font-size:14px}
- #grade>div{gap:4px}
- #grade button{width:clamp(32px,9.4vw,43px)}
- #grade span{font-size:14px}
- .rate{font-size:14px}
+ .lucea #all{grid-column:span 2}
+ #all,#notes,#undo{grid-column:span 1;min-height:38px;padding:4px 1px;font-size:14px}
  #big{height:clamp(180px,40dvh,400px)}
-}
-@media(max-width:349px){
- #grade>div{display:grid;grid-template-columns:repeat(5,1fr)}
- #grade span{grid-column:1/-1}
- #grade button{width:100%}
 }
 
 .lists{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px;border-bottom:1px solid var(--rule)}
@@ -244,7 +224,7 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 .library #q{flex-grow:2}
 .library #withText{order:3}
 .library #undo{order:5}
-.library #rated,.library #all,.library #notes{order:2}
+.library #all,.library #notes{order:2}
 .library .pair button{white-space:nowrap}
 .library .controls button{white-space:nowrap}
 .library .controls select:has(option:checked:not([value=""])){background:#e5eee8;border-color:#a1b6aa;color:#224d3e}
@@ -267,8 +247,7 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .library .controls{display:grid;grid-template-columns:auto auto auto auto 1fr auto;gap:7px}
  .library .controls input,.library .controls select{max-width:none}
  .library #modes{grid-column:1}
- .library #rated{grid-column:2}
- .library #all{grid-column:3}
+ .library #all{grid-column:2/4}
  .library #notes{grid-column:4}
  .library #withText{grid-column:5;justify-self:start}
  .library #undo{grid-column:6}
@@ -287,11 +266,12 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .library #siteFilter{min-width:125px}
 }
 @media(max-width:760px){
- .library .controls{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding-block:6px}
+ .library .controls{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;padding-block:6px}
  .library #modes{grid-column:1/-1}
- .library #family,.library #q,.library #groupFilter,.library #siteFilter{grid-column:span 5;max-width:none;min-height:38px;font-size:16px;order:4}
- .library #rated,.library #all,.library #notes,.library #withText,.library #undo{grid-column:span 2;margin:0;order:1;min-height:36px;font-size:13px;padding:3px 0}
- .library:has(#family[hidden]) #rated,.library:has(#family[hidden]) #all{grid-column:span 3}
+ .library #family,.library #q,.library #groupFilter,.library #siteFilter{grid-column:span 4;max-width:none;min-height:38px;font-size:16px;order:4}
+ .library #all,.library #notes,.library #withText,.library #undo{grid-column:span 2;margin:0;order:1;min-height:36px;font-size:13px;padding:3px 0}
+ .library:has(#family[hidden]) .controls{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .library:has(#family[hidden]) #q,.library:has(#family[hidden]) #groupFilter{grid-column:span 3}
  .library #grid{gap:24px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
  .library .placement button{font-size:13px}
 }
@@ -305,11 +285,20 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .library #tools{position:static}
  .library #grid{margin-top:10px}
  .library .pick button{font-size:16px}
- .library .rate{min-height:42px}
 }
 @media(max-width:389px){
- .library #rated,.library #all,.library #notes,.library #withText,.library #undo{font-size:12px}
+ .library #all,.library #notes,.library #withText,.library #undo{font-size:12px}
  .library .controls select{padding-inline:3px}
  .library .controls{column-gap:3px}
- .library .controls #all,.library .controls #notes,.library .controls #rated{white-space:normal;line-height:1.15}
+ .library .controls #all,.library .controls #notes{white-space:normal;line-height:1.15}
 }
+
+.download{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;margin:5px 0 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.download button{min-height:40px;padding:4px 0;border:0;color:var(--forest);background:transparent;font-size:14px;font-weight:650}
+.download button:hover{text-decoration:underline}
+.download small{flex-basis:100%;font-size:13px;color:var(--red)}
+.download+.pick{margin-top:4px}
+#zoomFile{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:14px}
+#zoomFile button{min-height:44px;padding:7px 15px;background:var(--forest);color:white;font-size:15px}
+#big[aria-busy]{opacity:.55}
+@media(max-width:375px){#zoomFile{font-size:12px}#zoomFile button{font-size:14px;padding-inline:10px}}
