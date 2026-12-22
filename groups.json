@@ -1,0 +1,441 @@
+{
+ "details": {
+  "G0102": {
+   "name": "Geçiş anı",
+   "description": "Sabit yemek alanı önünden geçen canlı sarı figürde hafif hareket bulanıklığı.",
+   "styles": [
+    "earth",
+    "pop"
+   ]
+  },
+  "G0103": {
+   "name": "İkindi lekeleri",
+   "description": "Balıksırtı parkeden kanepeye uzanan ışık adacıkları ve kırışık pamuk dokusu.",
+   "styles": [
+    "sun",
+    "earth"
+   ]
+  },
+  "G0104": {
+   "name": "Kır çiçekleri",
+   "description": "Açık renk ahşap ve kiremit kumaş arasında serbestçe dağılan ince çiçek dalları.",
+   "styles": [
+    "earth",
+    "pop"
+   ]
+  },
+  "G0105": {
+   "name": "Kaldırımda kahve",
+   "description": "Metalik yüzeye yayılan serin ışık, kömür grisi ve bordo arasında küçük renk vurguları.",
+   "styles": [
+    "pop",
+    "earth"
+   ]
+  },
+  "G0106": {
+   "name": "Patlamış mısır",
+   "description": "Lacivert ve pembe arasında güçlü renk blokları, desenli kumaşta doğal dağınıklık.",
+   "styles": [
+    "pop",
+    "earth"
+   ]
+  },
+  "G0107": {
+   "name": "Çizgili keten",
+   "description": "Kırık beyaz üzerinde ince çizgiler ve geniş pencerede neredeyse gölgesiz ışık.",
+   "styles": [
+    "sun",
+    "green"
+   ]
+  },
+  "G0108": {
+   "name": "Zeytin kadife",
+   "description": "Döşemenin hav yönüne göre koyulaşan yeşil ve küçük bordo vurgular.",
+   "styles": [
+    "green",
+    "pop"
+   ]
+  },
+  "G0112": {
+   "name": "Sisli gün",
+   "description": "İnce perdede dağılan ışık, gri keten ve pastel yeşil üzerinde düşük kontrast.",
+   "styles": [
+    "green",
+    "sun"
+   ]
+  },
+  "G0114": {
+   "name": "Camın ardından",
+   "description": "İç ve dış mekânı birbirine yaklaştıran saydam yansımalar ve açık ahşap üzerinde pastel renkler.",
+   "styles": [
+    "sun",
+    "green",
+    "earth"
+   ]
+  },
+  "G0115": {
+   "name": "Yüksek tavan",
+   "description": "Geniş pencereden serin gün ışığı, açık renk döşeme ve kırmızı dama deseni.",
+   "styles": [
+    "pop",
+    "sun"
+   ]
+  },
+  "G0116": {
+   "name": "Balkondan gelen ışık",
+   "description": "Ahşap döşemede yan ışık, yıkanmış keten ve iç içe görünen açık tonlar.",
+   "styles": [
+    "sun",
+    "earth"
+   ]
+  },
+  "G0117": {
+   "name": "Limon sarısı",
+   "description": "Taş rengi ve beyaza eşlik eden canlı sarı ile mavi çizgilerin ritmi.",
+   "styles": [
+    "pop",
+    "sun"
+   ]
+  },
+  "G0118": {
+   "name": "Krem tonları",
+   "description": "Farklı beyaz dokuların birbirinden seçildiği yumuşak ve dengeli aydınlatma.",
+   "styles": [
+    "sun",
+    "earth"
+   ]
+  },
+  "G0119": {
+   "name": "Zümrüt ve turuncu",
+   "description": "Yeşil kadife, açık mavi kot ve turuncu yüzeyde canlı karşıtlık.",
+   "styles": [
+    "pop",
+    "green"
+   ]
+  },
+  "G0120": {
+   "name": "Sessiz öğle",
+   "description": "Koyu kadife üzerinde yön değiştiren kısa lifler ve yumuşak, çizgili triko.",
+   "styles": [
+    "green",
+    "earth"
+   ]
+  },
+  "G0121": {
+   "name": "Akşam okuması",
+   "description": "Zeytin yeşilinin gölgeleriyle kitap sayfalarındaki sıcak gün sonu ışığı.",
+   "styles": [
+    "earth",
+    "green"
+   ]
+  },
+  "G0122": {
+   "name": "Atölyede",
+   "description": "Açık duvar, krom ve siyah çizgilerin arasında yalın, gündelik bir hareket.",
+   "styles": [
+    "sun",
+    "pop"
+   ]
+  },
+  "G0123": {
+   "name": "Koltuk yanı",
+   "description": "Kiremit saksı, koyu yapraklar ve keten kumaşa düşen yumuşak gölge.",
+   "styles": [
+    "green",
+    "earth"
+   ]
+  },
+  "G0124": {
+   "name": "Karamel kanepe",
+   "description": "Karamel döşemeyi sıyıran alçak güneş ve sıva üzerinde uzun gölgeler.",
+   "styles": [
+    "earth",
+    "sun"
+   ]
+  },
+  "G0127": {
+   "name": "Aralık kapı",
+   "description": "Ön plandaki kapı kanatları ve arkadaki beyaz kumaş arasında kademeli gün ışığı.",
+   "styles": [
+    "sun",
+    "earth"
+   ]
+  },
+  "G0129": {
+   "name": "Sokak temposu",
+   "description": "Doğal yürüyüş anında kırık beyaz katmanlar ve küçük koyu kırmızı detaylar.",
+   "styles": [
+    "earth",
+    "pop"
+   ]
+  },
+  "G0134": {
+   "name": "Rafta akşam ışığı",
+   "description": "Kitap sırtlarındaki renk ritmi, kobalt kumaş ve mat yüzeyde yayılan sıcak ışık.",
+   "styles": [
+    "pop",
+    "sun"
+   ]
+  },
+  "G0135": {
+   "name": "Parkede mola",
+   "description": "Açık dokulu kumaşla koyu kahvenin kontrastı ve zeminde yumuşak yansıma.",
+   "styles": [
+    "earth",
+    "sun"
+   ]
+  },
+  "G0136": {
+   "name": "Eski ev",
+   "description": "Gülkurusu döşeme, bordo yastık ve mavi vazoyla katmanlanan sıcak beyazlar.",
+   "styles": [
+    "earth",
+    "green"
+   ]
+  },
+  "G0139": {
+   "name": "Zeytin ve leylak",
+   "description": "Soluk mor duvar önünde zeytin yeşili kumaş, açık ahşap ve az sayıda renkli detay.",
+   "styles": [
+    "green",
+    "pop"
+   ]
+  },
+  "G0140": {
+   "name": "Yumuşak lifler",
+   "description": "Açık renk liflerde ayrıntı, altın tonlarında kıvrımlar ve yumuşak beyaz ışık.",
+   "styles": [
+    "earth",
+    "sun"
+   ]
+  },
+  "G0142": {
+   "name": "Gri sıva",
+   "description": "Pürüzlü mineral duvar, koyu kahve ve pudra tonlarında sakin gölge geçişleri.",
+   "styles": [
+    "earth",
+    "green"
+   ]
+  },
+  "G0144": {
+   "name": "Hardal sarısı",
+   "description": "Kadifedeki doğal ezilme izlerine karşı açık örgü ve renkli duvar resmi.",
+   "styles": [
+    "earth",
+    "pop"
+   ]
+  },
+  "G0145": {
+   "name": "Desenli halı",
+   "description": "Kızıl dokuma ile altın çizgilerin yanında serin mavi bir vurgu.",
+   "styles": [
+    "earth",
+    "pop"
+   ]
+  },
+  "G0146": {
+   "name": "Şehirde mola",
+   "description": "Eskimiş açık renk taş ve ham ahşap arasında sarı yeşil bir vurgu.",
+   "styles": [
+    "green",
+    "earth"
+   ]
+  },
+  "G0148": {
+   "name": "Masa başında",
+   "description": "Beyaz tekstil, açık renk ahşap ve katlanmış kâğıt üzerinde doğal gün ışığı.",
+   "styles": [
+    "sun",
+    "earth"
+   ]
+  },
+  "G0149": {
+   "name": "Yeşilde okuma",
+   "description": "Zeytin triko ile çimen yeşili döşeme arasında koyu ve açık renk dengesi.",
+   "styles": [
+    "green",
+    "earth"
+   ]
+  },
+  "G0151": {
+   "name": "Mavi çoraplar",
+   "description": "Beyaz kumaşın ağırlığı, kırışıklıkları ve küçük bir gök mavisi vurgusu.",
+   "styles": [
+    "sun",
+    "pop"
+   ]
+  },
+  "G0152": {
+   "name": "Kitap yığınları",
+   "description": "Pencere yanındaki kâğıt kenarları, soluk tonlar ve dokulu duvarda sakin gölge.",
+   "styles": [
+    "sun",
+    "earth"
+   ]
+  },
+  "G0153": {
+   "name": "Kırmızı ve adaçayı",
+   "description": "Ahşap ve mat yeşil üzerinde parlak kırmızı, duvara çapraz düşen ışık.",
+   "styles": [
+    "pop",
+    "green"
+   ]
+  },
+  "G0154": {
+   "name": "Siyah ve krem",
+   "description": "Yumuşak krem kumaş ve derin siyah arasında tanecikli, düşük doygunluklu ışık.",
+   "styles": [
+    "earth",
+    "sun"
+   ]
+  }
+ },
+ "rooms": {
+  "Krem koltuk ve ahşap dolap": [
+   "G0013",
+   "L0179",
+   "G0014",
+   "G0018",
+   "G0020",
+   "L0201"
+  ],
+  "Bordo dallar": [
+   "G0017",
+   "G0667"
+  ],
+  "Atölye detayları": [
+   "G0061",
+   "G0062",
+   "G0063",
+   "G0064",
+   "G0065"
+  ],
+  "Mavi çizgili vazo": [
+   "G0070",
+   "G0072"
+  ],
+  "Dalmaçyalı portresi": [
+   "G0083",
+   "G0084",
+   "G0092"
+  ],
+  "Çerçeveli duvar": [
+   "G0087",
+   "G0089"
+  ],
+  "Bordo kanepede dinlenme": [
+   "G0322",
+   "G0698"
+  ],
+  "Yeşil kanepe": [
+   "G0372",
+   "G0374",
+   "G0376"
+  ],
+  "Kahverengi kanepe ve abajur": [
+   "G0557",
+   "G0580",
+   "G0589",
+   "L0043"
+  ],
+  "Kiremit kanepe": [
+   "G0493",
+   "G0572"
+  ],
+  "Pas rengi paneller": [
+   "G1008",
+   "G1036"
+  ],
+  "Kırmızı çiçekli tablo": [
+   "G1010",
+   "G1044",
+   "G1049"
+  ],
+  "Ahşap tavan": [
+   "G1037",
+   "G1057"
+  ],
+  "Adaçayı kapılı salon": [
+   "G1039",
+   "G1056"
+  ],
+  "Mercan tablo ve hasır sarkıt": [
+   "G1040",
+   "G1041",
+   "G1042",
+   "G1043"
+  ],
+  "Turuncu lamba ve pikap": [
+   "G1045",
+   "G1051"
+  ],
+  "Pembe tavanlı kahvaltı köşesi": [
+   "G1050",
+   "G1055"
+  ],
+  "Bahçe kapısı": [
+   "G1053",
+   "G1054"
+  ],
+  "Deri koltukta okuma": [
+   "L0021",
+   "L0249",
+   "L0256"
+  ],
+  "Mavi koltuk ve sarı lamba": [
+   "L0395",
+   "L0404"
+  ],
+  "Kırmızı aplikli yemek alanı": [
+   "L1007",
+   "L1008"
+  ],
+  "Yeşil halı ve sarı çiçekler": [
+   "L1174",
+   "L1178",
+   "L1182",
+   "L1199",
+   "L1202",
+   "L1206"
+  ],
+  "Kırmızı desenli halı ve çerçeveler": [
+   "L1356",
+   "L1359"
+  ],
+  "Krem kanepe ve koyu renk tablo": [
+   "G0184",
+   "G0283"
+  ],
+  "Hasır aydınlatmalı salon": [
+   "G0190",
+   "G0230"
+  ],
+  "Pembe sarkıt ve mavi koltuk": [
+   "G0161",
+   "G0289"
+  ],
+  "Koyu renk kanepe ve küre lamba": [
+   "G0233",
+   "G0243"
+  ]
+ },
+ "copies": [
+  [
+   "L0213",
+   "L1704"
+  ],
+  [
+   "L0658",
+   "L1703"
+  ],
+  [
+   "G0071",
+   "G0075",
+   "G0077"
+  ],
+  [
+   "L1835",
+   "G0684"
+  ]
+ ]
+}

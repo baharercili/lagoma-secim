@@ -1,42 +1,30 @@
 'use strict';
 async function openLibrary(){
- const [catalog,texts]=await Promise.all([readGallery('library'),readGallery('promptlar')]);
- const {sets,images,product,plan}=catalog;
- const index=new Map(images.map(i=>[i.code,i]));
- const galleries={pSets:sets,pGallery:images.filter(x=>x.kind==='photo'),pRefs:images.filter(x=>x.kind==='ref')};
- const tab=({urunler:'pGallery',ilham:'pRefs'})[params.get('galeri')]||'pSets';
- const items=galleries[tab],body=$('pBody'),hint=$('pHint'),actions=$('versions');
+ const [catalog,texts,groups,styling]=await Promise.all([
+   readGallery('library'),readGallery('promptlar'),readGallery('groups'),inspiration?[]:readGallery('fotograflar')
+ ]);
+ const items=album.combine(styling,catalog.images,groups);
+ const body=$('pBody'),hint=$('pHint'),actions=$('versions');
  let session;
  const button=(name,action)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=action;return b};
- const picture=(path,title)=>{
-  const img=document.createElement('img');img.src=path;img.alt=title;img.loading='lazy';img.decoding='async';return img
- };
- const figure=(path,title,role)=>{
-  const a=document.createElement('a');a.href=path;a.target='_blank';a.rel='noopener noreferrer';
-  const b=document.createElement('b');b.textContent=title;a.append(picture(path,title),b);
-  if(role){const s=document.createElement('span');s.textContent=role;a.append(s)}
-  return a
- };
  function init(){
-  $('app').classList.add('library',tab);
-  document.title='Lagoma · Prompt Library';
-  $('pageTitle').textContent='Prompt Library';
-  $('libraryNav').hidden=false;
-  for(const [key,arr] of Object.entries(galleries)){
-   const count=document.createElement('span');count.textContent=arr.length;$(key).append(count)
+  $('app').classList.add('library');
+  const title=inspiration?'İlham görselleri':'Styling seçimi';
+  if(!wowPage){
+   document.title='Lagoma · '+title;
+   $('pageTitle').textContent=title;
+   $('wowIntro').textContent=inspiration?'Beğendiğin ilhamları ✦ WOW ile işaretleyebilirsin.':'Sitedeki durumu her kare için işaretleyebilirsin. Eklensin, fotoğrafı ekleme listesine alır.';
   }
-  $(tab).setAttribute('aria-current','page');
-  $('summary').textContent={
-    pSets:'İki ilham görselini karşılaştır, promptu kopyala veya kendi sürümünü ekle.',
-    pGallery:'Ürün fotoğraflarını incele. Metni olan kareleri Promptlu ile süz.',
-    pRefs:'Stil referanslarını incele ve bir sonraki çekim için fikirlerini paylaş.'
-  }[tab];
-  $('wowIntro').textContent=tab==='pGallery'?'Ürün fotoğraflarındaki WOW işaretleri ortak seçkiye de girer.':'Bu bölümdeki WOW işaretleri yalnızca burada listelenir.';
-  $('reviewWow').hidden=false;
-  $('q').placeholder=tab==='pSets'?'Stil, set veya metin ara':'Ürün, stil veya kod ara';
+  $('reviewWow').hidden=wowPage;
+  $('q').placeholder=inspiration?'İlham ara':'Ürün veya kod';
   $('q').setAttribute('aria-label',$('q').placeholder);
-  $('family').hidden=tab!=='pGallery';
-  $('withText').hidden=tab!=='pGallery';
+  $('family').hidden=inspiration;
+  $('family').options[0].textContent='Koleksiyon';
+  $('withText').hidden=inspiration;
+  $('groupFilter').hidden=false;
+  if(inspiration)$('groupFilter').querySelector('[value="copies"]').remove();
+  $('siteFilter').hidden=inspiration;
+  $('groupFilter').onchange=$('siteFilter').onchange=reset;
   $('withText').onclick=()=>{hasText=!hasText;$('withText').setAttribute('aria-pressed',String(hasText));reset()};
   $('removePrompt').onclick=()=>{if(window.confirm('Paylaştığın prompt sürümü kaldırılsın mı? Özgün metin ve diğer sürümler korunur.'))submit('')};
   $('savePrompt').onclick=()=>submit(body.value.trim());
@@ -53,11 +41,6 @@ async function openLibrary(){
  }
  function card(el,x){
   const photo=el.querySelector('.photo');
-  if(x.kind==='set'){
-   const second=index.get(x.refs[1]);
-   photo.append(picture(second.src,second.title));photo.classList.add('double');
-   el.querySelector('.caption span').textContent=x.desc+' · 2 ilham';
-  }
   if(x.text){
    const open=button('Promptu aç',()=>{zoom(x);$('promptBox').scrollIntoView({block:'start'})});
    open.className='openPrompt';photo.parentElement.append(open)
@@ -145,19 +128,8 @@ async function openLibrary(){
   finally{s.busy=false;renderActions()}
  }
  function open(x){
-  const pair=$('pairView'),isSet=x.kind==='set';
-  pair.hidden=!isSet;pair.replaceChildren();$('big').hidden=isSet;
-  const description=$('promptDesc');description.replaceChildren();
-  if(isSet){
-   x.refs.forEach((id,i)=>pair.append(figure(index.get(id).src,i?'İkinci ilham':'Ana atmosfer',x.labels[i])));
-   const p=document.createElement('p');p.textContent=x.summary;
-   const extra=document.createElement('details'),summary=document.createElement('summary'),row=document.createElement('div'),layout=document.createElement('p');
-   summary.textContent='Yerleşim ve ürün referansları';layout.textContent=x.layout;
-   row.className='productRefs';row.append(figure(product,'Orijinal konsol'),figure(plan,'Ayak yerleşimi'));
-   extra.append(summary,layout,row);description.append(p,extra);
-  }else if(x.setId&&sets.some(t=>t.setId===x.setId)){
-   const a=document.createElement('a');a.href='./?v=9&sekme=prompt&kod=P00'+x.setId;a.target='_blank';a.rel='noopener';a.textContent='Set '+x.setId+' ilhamlarını incele';description.append(a)
-  }
+  session=null;
+  if(!x.fromPrompt){$('promptBox').hidden=true;return}
   $('promptBox').hidden=false;
   const original=texts[x.text]||'';
   session={original,code:x.code,version:0,edits:[],start:original,selected:'original',seq:0};

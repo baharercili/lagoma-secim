@@ -8,10 +8,11 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://lagoma.com https://cdn.shopify.com; connect-src 'self' https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=9">
-<script src="./library.js?v=9" defer></script>
-<script src="./eksik.js?v=9" defer></script>
-<script src="./app.js?v=9" defer></script>
+<link rel="stylesheet" href="./style.css?v=19">
+<script src="./library.js?v=19" defer></script>
+<script src="./eksik.js?v=19" defer></script>
+<script src="./gallery.js?v=19" defer></script>
+<script src="./app.js?v=19" defer></script>
 </head>
 <body>
 <div id="app">
@@ -19,22 +20,17 @@
   <div class="top"><b class="brand">LAGOMA</b><span id="status" role="status">Görseller hazırlanıyor…</span></div>
   <div class="title">
    <nav aria-label="Görsel listeleri" class="lists">
-    <a id="normalList" href="./?v=9">Styling seçimi</a>
-    <a id="missingList" href="./?v=9&amp;sekme=eksik">Styling eksikleri</a>
-    <a id="luceaList" href="./?v=9&amp;sekme=lucea">Lucea</a>
-    <a id="libraryList" href="./?v=9&amp;sekme=prompt">Prompt Library</a>
-    <a id="wowList" href="./?v=9&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
+    <a id="normalList" href="./?v=19">Styling seçimi</a>
+    <a id="inspirationList" href="./?v=19&amp;sekme=ilham">İlham görselleri</a>
+    <a id="missingList" href="./?v=19&amp;sekme=eksik">Styling eksikleri</a>
+    <a id="luceaList" href="./?v=19&amp;sekme=lucea">Lucea</a>
+    <a id="wowList" href="./?v=19&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
    </nav>
    <h1 id="pageTitle">Styling seçimi</h1>
    <nav id="luceaGalleries" aria-label="Lucea galerileri" hidden>
-    <a id="renk" href="./?v=9&amp;sekme=lucea">Renkler <span>31</span></a>
-    <a id="katalog" href="./?v=9&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
-    <a id="takimlar" href="./?v=9&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
-   </nav>
-   <nav id="libraryNav" aria-label="Prompt Library bölümleri" hidden>
-    <a id="pSets" href="./?v=9&amp;sekme=prompt">Prompt setleri</a>
-    <a id="pGallery" href="./?v=9&amp;sekme=prompt&amp;galeri=urunler">Galeri</a>
-    <a id="pRefs" href="./?v=9&amp;sekme=prompt&amp;galeri=ilham">İlham görselleri</a>
+    <a id="renk" href="./?v=19&amp;sekme=lucea">Renkler <span>31</span></a>
+    <a id="katalog" href="./?v=19&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
+    <a id="takimlar" href="./?v=19&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
    </nav>
    <p id="summary">Mekân fotoğrafları</p>
    <p id="wowIntro">Instagram, ana sayfa ve blog için öne çıkan kareleri <strong>✦ WOW</strong> ile işaretle.</p>
@@ -46,17 +42,23 @@
   <select id="family" aria-label="Koleksiyon"><option value="">Tüm koleksiyonlar</option></select>
   <select id="model" aria-label="Lucea modeli" hidden><option value="">Tüm modeller</option></select>
   <input type="search" id="q" placeholder="Ürün, renk veya kod" aria-label="Ürün, renk veya kod">
+  <select id="groupFilter" aria-label="Gruplama" hidden>
+   <option value="">Tüm mekânlar</option><option value="room">Aynı mekân</option><option value="copies">Tekrarlar</option>
+  </select>
+  <select id="siteFilter" aria-label="Site durumu" hidden>
+   <option value="">Site durumu</option><option value="var">Sitede var</option><option value="yok">Sitede yok</option><option value="add">Eklensin</option><option value="none">İşaretlenmemiş</option>
+  </select>
   <button id="withText" aria-pressed="false" hidden>Promptlu</button>
   <button id="rated" aria-pressed="false">Puanlar</button><button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
  </div></header>
- <main class="wrap"><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
+ <main class="wrap"><p hidden id="syncPlace" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
  <footer><button id="more" hidden>Daha fazla göster</button></footer>
  <dialog id="zoom" aria-labelledby="label">
   <div class="nav"><button id="prev" aria-label="Önceki">←</button><span id="pos"></span><button id="next" aria-label="Sonraki">→</button><button class="wow" id="wowZoom" aria-pressed="false" aria-keyshortcuts="W"><span aria-hidden="true">✦</span> WOW <span class="wowCount"></span></button><button id="close" aria-label="Kapat">✕</button></div>
-  <div id="pairView" hidden></div>
-  <img id="big" alt=""><strong id="label"></strong><p id="details"></p><p id="wowInfo" role="status"></p><div id="pick" class="pick"></div>
+
+  <img id="big" alt=""><strong id="label"></strong><p id="details"></p><div id="angles"></div><div id="modalStatus"></div><p id="wowInfo" role="status"></p><div id="pick" class="pick"></div>
   <section id="promptBox" hidden aria-label="Prompt">
-   <div id="promptDesc"></div>
+
    <div class="promptHead"><label for="pBody">Prompt metni</label><button type="button" id="copyPrompt">Kopyala</button></div>
    <div id="versions" aria-label="Prompt sürümleri"></div>
    <textarea id="pBody" rows="7" maxlength="12000" placeholder="Bu görsel için bir prompt yaz…"></textarea>
