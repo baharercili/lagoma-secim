@@ -4,7 +4,7 @@ async function openMissing(){
  $('missingList').setAttribute('aria-current','page');
  $('pageTitle').textContent='Styling eşleşmesi eksik';
  document.title='Lagoma · Styling eksikleri';
- $('wowIntro').textContent='Kartlarda mağazadaki ilk fotoğraf yer alıyor. Tıklayarak ürünün ilgili seçeneğini açabilirsin.';
+ $('wowIntro').textContent='Ürün seçeneğini mağazada açmak için karta dokun.';
  $('wowIntro').nextElementSibling.hidden=true;
  const items=await readGallery('eksik');
  const counts=k=>items.filter(x=>x[5]===k).length;
@@ -24,11 +24,8 @@ async function openMissing(){
   const cards=rows.map(([name,label,path,file,reason,group,note])=>{
    const card=el('article','gap-card'),link=el('a','gap-link');
    link.href='https://lagoma.com'+path;link.target='_blank';link.rel='noopener';
-   const frame=el('span','photo'),img=el('img','');
-   img.loading='lazy';img.alt=name+' · '+label+' · İlk görsel';img.src='https://lagoma.com/cdn/shop/files/'+encodeURIComponent(file)+'?width=640';
-   frame.append(img,el('span','gap-badge',reason));
-   link.append(frame,el('strong','name',name),el('span','gap-variant',label));
-   if(note&&reason==='Diğer varyant')link.append(el('small','gap-note','Görselde '+note));
+   link.append(el('small','gap-note',group+' · '+reason),el('strong','name',name),el('span','gap-variant',label));
+   if(note&&reason==='Diğer varyant')link.append(el('small','gap-note','İlk görselde '+note));
    link.append(el('span','gap-open','Mağazada aç ↗'));card.append(link);return card;
   });
   $('grid').replaceChildren(...cards);$('empty').textContent='Bu filtrelerle eşleşen seçenek yok.';$('empty').hidden=cards.length>0;

@@ -335,3 +335,72 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 .markRow .removeMark{color:var(--red)}
 @media(max-width:760px){.revTools button{min-height:44px}.lucea article .revTools{grid-template-columns:1fr}.lists a{overflow-wrap:anywhere}}
 @media(max-width:360px){.lists a{font-size:13px}.revTools button{font-size:13px}.editButtons button{padding-inline:8px}}
+
+/* Gerçek ev ve dekupe denetimi */
+.revTools{grid-template-columns:1fr 1fr}
+.revTools .classification{grid-column:1/-1;color:var(--forest);border-color:#b8cdbf}
+.revTools .classification[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:white}
+#revisionBox .revTools{grid-template-columns:1fr 1fr 1.3fr}
+#revisionBox .classification,.audit .classification{grid-column:auto}
+.gap-link{border:1px solid var(--rule);border-radius:12px;padding:18px;background:#fffefa}
+.gap-link:hover{border-color:var(--forest)}
+.missing #grid{gap:14px}
+.audit #grid{grid-template-columns:repeat(auto-fill,minmax(min(282px,100%),1fr));gap:30px 18px}
+.audit article{align-self:stretch}
+.audit .photo{aspect-ratio:1;background:white;outline:1px solid #0000000a;outline-offset:-1px}
+.audit #big{height:clamp(200px,62dvh,780px);background:white}
+.audit .photo.transparent,.audit .transparent #big{background:repeating-conic-gradient(#e8e7e3 0 25%,#f8f7f4 25% 50%) 0 0/24px 24px}
+.audit .transparent.dark #big{background:#242427}
+.auditState{position:absolute;top:12px;left:10px;font-size:12px;background:#f5f3ed;color:#686457;border-radius:20px;padding:6px 11px;box-shadow:0 1px 6px #0001}
+.auditState.error{color:white;background:var(--red)}
+.auditState.ok{color:white;background:var(--forest)}
+.audit .caption{margin:0;padding-bottom:6px}
+.audit .variant{font-size:14px;color:var(--muted);margin-bottom:6px;flex:1}
+.audit .revTools .markArea{grid-column:1/-1}
+.audit #revisionBox .revTools .markArea{grid-column:auto}
+.audit .revFlag{color:var(--red);border-color:#d9c2c1}
+.audit .revFlag[aria-pressed=true],#auditModes [data-state=error][aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#auditModes [data-state=ok][aria-pressed=true]{background:var(--forest)}
+.audit .controls input{max-width:none}
+.audit .controls select,.audit .controls input{min-width:0}
+.auditLink,.sources summary,.pixelSize{color:var(--forest);font-size:14px;font-weight:550;cursor:pointer;padding:9px 0}
+.pixelSize{font-weight:400;color:var(--muted);cursor:auto;margin-left:auto}
+.sources{margin-top:6px}
+.sources .auditLink{display:block;font-size:13px;overflow-wrap:anywhere;border-top:1px solid var(--rule)}
+#auditInfo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shade{min-height:36px;font-size:14px;padding:6px 10px}
+.shade[aria-pressed=true]{background:#242427;color:white}
+@media(max-width:1050px){
+ .audit .controls{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px}
+ .audit .controls>*{width:100%;max-width:none}
+ #auditModes{grid-column:1/-1}
+ #auditModes button{flex:1}
+}
+@media(max-width:760px){
+ .lists a:last-child{grid-column:1/-1}
+ #modes button,#auditModes button,.library #modes button{flex:1 1 auto;white-space:normal;line-height:1.15;font-size:13px;padding:4px 3px;min-height:39px}
+ .audit .controls{grid-template-columns:1fr 1fr}
+ .audit .controls #q{grid-column:1/-1}
+ .audit .controls #model,.audit .controls #family{grid-column:span 1}
+ .audit .controls select{padding-inline:4px}
+ .audit .controls{padding-block:6px}
+ .audit .pixelSize{font-size:12px}
+ .audit #big{height:54dvh}
+ #revisionBox .revTools button{font-size:13px}
+}
+@media(max-width:400px){
+ #modes button,.library #modes button{font-size:12px}
+ #revisionBox .revTools{gap:4px}
+}
+#auditViewport{overflow:auto;overscroll-behavior:contain;margin:8px auto;border-radius:10px}
+#auditViewport #canvasBox{margin:0}
+#auditViewport.magnified{height:62dvh;max-height:780px}
+#auditViewport.magnified #canvasBox{width:250%;height:250%}
+#auditViewport.magnified #big{width:100%;height:100%;touch-action:pan-x pan-y pinch-zoom}
+@media(max-width:760px){
+ #auditViewport.magnified{height:54dvh}
+ #auditInfo{gap:5px}
+ #auditInfo>*{font-size:13px}
+ #auditInfo button{padding-inline:7px}
+ #auditInfo .pixelSize{padding-block:0}
+}

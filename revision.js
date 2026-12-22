@@ -32,15 +32,15 @@ const revisions=(()=>{
   try{
    let after='';
    do{
-    const res=await fetch(api+'revize?after='+after,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(14000)});
+    const res=await fetch(api+'revize?'+(auditPage?'gallery=dekupe&':'')+'after='+after,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(14000)});
     if(!res.ok)throw Error();
     const page=await res.json();
     for(const row of page.rows)if(apply(row))changed=true;
-    if(page.next&&(!/^[LG]\d{4}$/.test(page.next)||page.next<=after))throw Error();
+    if(page.next&&(!(auditPage?/^D[0-9A-F]{8}$/:/^[LG]\d{4}$/).test(page.next)||page.next<=after))throw Error();
     after=page.next
    }while(after);
    ready=true;loadError=''
-  }catch{loadError='Revize notları güncellenemedi. Bağlantı gelince yeniden denenecek.'}
+  }catch{loadError='İşaretler ve notlar güncellenemedi. Bağlantı gelince yeniden denenecek.'}
   finally{
    fetching=false;errors();
    if(changed&&ready){draw();if(active&&!drag)render()}
@@ -67,7 +67,7 @@ const revisions=(()=>{
    if(row.code!==code||row.version!==version+1)throw Error();
    apply(row);
    if(active===x){
-    if(change.action!=='flag')resetEditor();
+    if(['add','edit','remove'].includes(change.action))resetEditor();
     selected=change.action==='edit'?change.id:change.action==='add'?row.marks.at(-1).id:''
    }
   }catch{saveError=code+' kaydedilemedi. Bağlantını kontrol edip tekrar dene.'}
@@ -81,11 +81,23 @@ const revisions=(()=>{
   }
  }
  function flagButton(b,x){
-  const on=get(x).requested;
+  const row=get(x),on=row.requested;
+  const tag=b.parentElement.querySelector('.classification');
+  const pressed=auditPage?row.checked:row.realHome;
+  tag.disabled=b.disabled=!ready||busy.has(x.code)||active===x&&editing();
+  tag.setAttribute('aria-pressed',String(!!pressed));
+  tag.textContent=(pressed?'✓ ':'')+(auditPage?'Sorunsuz':'Gerçek ev');
+  tag.title=pressed?'İşareti kaldır':auditPage?'Denetimi tamamla ve notları koru':'Gerçek ev olarak işaretle';
+  tag.onclick=()=>save(x,auditPage?{action:'check',status:pressed?'pending':'ok'}:{action:'home',realHome:!pressed});
+  b.setAttribute('aria-pressed',String(on));
+  if(auditPage){
+   b.textContent=on?'✓ Hatalı':'Hatalı';
+   b.title=on?'Bekleyenlere geri al':'Hatalı listesine al';
+   b.onclick=()=>save(x,{action:'check',status:on?'pending':'error'});
+   return
+  }
   b.textContent=on?(revisionPage?'Revizeyi bitir':'✓ Revizede'):'Revize edilecek';
   b.title=on?'Notları koru ve revize listesinden çıkar':'Revize listesine ekle';
-  b.setAttribute('aria-pressed',String(on));
-  b.disabled=!ready||busy.has(x.code)||active===x&&editing();
   b.onclick=()=>save(x,{action:'flag',requested:!on})
  }
  function card(el,x){
@@ -95,7 +107,7 @@ const revisions=(()=>{
   b.textContent=marks.length?marks.length+' bölge':'Bölge işaretle';
   b.disabled=!ready||busy.has(x.code);
   b.onclick=()=>zoom(x,marks.length?false:'mark');
-  if(revisionPage&&notes(x).length){
+  if((revisionPage||auditPage)&&notes(x).length){
    const preview=document.createElement('button');
    preview.className='revPreview';
    preview.textContent=notes(x).join(' · ');
@@ -180,7 +192,7 @@ const revisions=(()=>{
   drawing=true;selected='';render();
   layer.tabIndex=0;
   layer.focus({preventScroll:true});
-  $('canvasBox').scrollIntoView({block:'nearest'})
+  $(auditPage?'auditViewport':'canvasBox').scrollIntoView({block:'nearest'})
  }
  function point(e){
   const rect=layer.getBoundingClientRect();

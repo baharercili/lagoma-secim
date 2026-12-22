@@ -15,6 +15,7 @@ const album=(()=>{
   const pool=new Map();
   for(const x of styling)pool.set(x.code,{...x,fromStyle:true,kind:'photo'});
   for(const x of images){
+   if(x.kind==='cutout')continue;
    if(!revisionPage&&x.kind!==(inspiration?'ref':'photo'))continue;
    const first=pool.get(x.code),info=groups.details[x.code];
    pool.set(x.code,{...x,...first,fromPrompt:true,info,

@@ -3,13 +3,14 @@ const api='https://lagoma-fotograf-notlari.createandgotr.chatgpt.site/api/';
 const params=new URLSearchParams(location.search);
 const lucea=params.get('sekme')==='lucea';
 const inspiration=params.get('sekme')==='ilham'||(params.get('sekme')==='prompt'&&params.get('galeri')==='ilham');
-const library=!lucea&&params.get('sekme')!=='eksik';
+const auditPage=params.get('sekme')==='dekupe';
+const library=!auditPage&&!lucea&&params.get('sekme')!=='eksik';
 let synced=false;
 const wowPage=params.get('sekme')==='wow';
 const revisionPage=params.get('sekme')==='revize';
 const gallery=lucea&&['katalog','takimlar'].includes(params.get('galeri'))?params.get('galeri'):'renk';
 const teams=gallery==='takimlar';
-const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes'];
+const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes','homes'];
 let lib,hasText=false;
 if(library&&!wowPage&&!revisionPage)modes.push('reviewWow');
 
@@ -183,6 +184,7 @@ function noteCaption(el,code){
  el.setAttribute('aria-label',code+' · '+k+' Kalsın · '+g+' Gitsin · '+notes+' not · '+t.textContent)
 }
 function draw(){
+ if(auditPage)return cutouts.draw();
  if(!synced||revisionPage&&!revisions.ready)return;
  $('grid').removeAttribute('aria-busy');
  const q=fold($('q').value),f=$('family').value,model=$('model').value;
@@ -199,14 +201,15 @@ function draw(){
    .sort((a,b)=>b.wows-a.wows||a.x.code.localeCompare(b.x.code)).map(r=>r.x);
  }
  if(library)all=album.filter(all);
- const lists={all,pending:all.filter(x=>wowPage?mine(x.code).wow:library?!album.accepted(x):!mine(x.code).choice),keep:all.filter(x=>library?album.accepted(x):mine(x.code).choice==='k'),notes:all.filter(x=>revisions.notes(x).length)};
+ const lists={all,homes:all.filter(x=>revisions.get(x).realHome),pending:all.filter(x=>wowPage?mine(x.code).wow:library?!album.accepted(x):!mine(x.code).choice),keep:all.filter(x=>library?album.accepted(x):mine(x.code).choice==='k'),notes:all.filter(x=>revisions.notes(x).length)};
  if(library)lists.reviewWow=all.filter(x=>stats(x).wows);
  const grouped=library?album.group(lists[mode]):lists[mode].map(x=>[x]);
  view=grouped.flat();
  for(const k of modes){
   $(k).setAttribute('aria-pressed',String(k===mode));
-  $(k).textContent=({pending:wowPage?'Benimkiler':'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar',reviewWow:'✦ WOW'})[k]+' '+(library&&!revisionPage?album.count(lists[k]):lists[k].length)
+  $(k).textContent=({homes:'Gerçek ev',pending:wowPage?'Benimkiler':'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar',reviewWow:'✦ WOW'})[k]+' '+(library&&!revisionPage?album.count(lists[k]):lists[k].length)
  }
+ $('homes').disabled=!revisions.ready;
  $('undo').disabled=!historyStack.length;
  const cards=document.createDocumentFragment();
  for(const code in wowButtons)delete wowButtons[code];
@@ -256,7 +259,8 @@ function zoom(x,focus=false,checked=false){
  if(library){lib.open(x);album.modal(x)}
  photos.open(x);$('big').alt=lucea?x.title+' · '+x.desc:x.title;$('label').textContent=x.title;
  $('details').textContent=[x.desc,x.info?.description,x.scene,x.palette,x.ref,x.code].filter(Boolean).join(' · ');$('note').value=mine(x.code).note;
- pick($('pick'),x);noteStatus();showOthers();wowCaption($('wowZoom'),x);
+ if(auditPage)cutouts.detail(x);
+ else{pick($('pick'),x);noteStatus();showOthers();wowCaption($('wowZoom'),x)}
  if(!dlg.open)dlg.showModal();
  revisions.open(x,focus==='mark');
  dlg.scrollTop=0;
@@ -290,13 +294,14 @@ dlg.onclose=()=>{
 dlg.onkeydown=e=>{
  if(e.target.matches('textarea,input')||revisions.editing()||e.altKey||e.metaKey||e.ctrlKey)return;
  if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);
+ if(auditPage)return;
  if(!e.repeat&&['g','k'].includes(e.key))choose(current,e.key)
  if(!e.repeat&&e.key.toLowerCase()==='w')toggleWow(current)
 };
 let touchStart;
 $('big').ontouchstart=e=>{touchStart=e.touches.length===1?e.touches[0]:null};
 $('big').ontouchend=e=>{
- if(!touchStart||e.touches.length)return;
+ if(!touchStart||e.touches.length||auditPage&&$('auditViewport').classList.contains('magnified'))return;
  const dx=e.changedTouches[0].clientX-touchStart.clientX,dy=e.changedTouches[0].clientY-touchStart.clientY;
  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx>0?-1:1);
  touchStart=null
@@ -305,7 +310,7 @@ $('undo').onclick=()=>{const prev=historyStack.pop();if(!prev)return;save(prev.c
 const reset=()=>{shown=lucea?data.length:48;draw();window.scrollTo(0,0)};
 for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
 $('family').onchange=reset;$('model').onchange=reset;$('q').oninput=reset;$('more').onclick=()=>{shown+=48;draw()};
-function retry(){if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync()}
+function retry(){if(auditPage)return revisions.sync();if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync()}
 $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
@@ -319,12 +324,22 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=21',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=22',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
 async function start(){
  if(params.get('sekme')==='eksik')return openMissing();
+ const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');
+ token=get('visitor');
+ if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)){token=hex(crypto.getRandomValues(new Uint8Array(32)));persist('visitor',token)}
+ person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
+ if(auditPage){
+  data=await cutouts.load();
+  revisions.init();synced=true;draw();retry();
+  setInterval(()=>{if(!document.hidden)retry()},20000);
+  return
+ }
  const files=readGallery('boyutlar').catch(()=>({}));
  $(inspiration?'inspirationList':lucea?'luceaList':wowPage?'wowList':revisionPage?'revisionList':'normalList').setAttribute('aria-current','page');
  if(lucea){
@@ -350,10 +365,6 @@ async function start(){
  }
  const sizes=await files;
  for(const x of data)x.asset=sizes[x.code];
- const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');
- token=get('visitor');
- if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)){token=hex(crypto.getRandomValues(new Uint8Array(32)));persist('visitor',token)}
- person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
  for(const x of data){x.search=fold([x.title,x.desc,x.code,...x.family,x.ref,x.series,x.palette,x.scene,x.summary,x.layout,x.vibe,x.tags?.join(' '),x.room,x.info?.name,x.info?.description,x.info?.styles?.join(' '),x.text&&lib?.texts[x.text]].join(' '));loadRecord(x.code)}
  if(lucea){
   shown=data.length;
