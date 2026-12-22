@@ -45,24 +45,39 @@ const album=(()=>{
   return [...map.values()]
  }
  const count=items=>new Set(items.map(keyOf)).size;
- function filter(items){
-  const kind=$('groupFilter').value,rule=$('siteFilter').value;
-  const matches=items.filter(x=>{
-   if(!rule)return true;
+ let lastCode;
+ function searchRoom(items,q){
+  const target=/^[lg][0-9]{4}$/.test(q)?items.find(x=>x.code===q.toUpperCase()):null;
+  if(target?.room&&lastCode!==target.code)selected.set(target.room,target.code);
+  lastCode=target?.code;
+  return target?.room
+ }
+ function bySite(items){
+  const rule=$('siteFilter').value;
+  if(!rule)return items;
+  return items.filter(x=>{
    const p=place(x);
    return rule==='add'?p.requested:rule==='none'?!p.state:p.state===rule
-  });
-  if(!kind)return matches;
-  const grouped=new Set(group(matches).filter(a=>a.length>1).map(a=>groupId(a[0])));
-  return matches.filter(x=>kind==='room'?x.room&&grouped.has(x.room):
-   x.copy&&grouped.has(x.copy))
+  })
+ }
+ function filter(items){
+  const kind=$('groupFilter').value;
+  if(!kind)return items;
+  const property=kind==='room'?'room':'copy';
+  const multiple=new Set(group(items).filter(a=>a.length>1).map(a=>a[0][property]));
+  return items.filter(x=>x[property]&&multiple.has(x[property]))
  }
  function summary(items){
   const n=count(items),rooms=group(items).filter(a=>a.length>1&&a[0].room).length;
   const parts=[n+(inspiration?' ilham görseli':' fotoğraf')];
   if(rooms)parts.push(rooms+' mekân grubu');
   if(items.length>n)parts.push((items.length-n)+' kopya birleştirildi');
-  $('summary').textContent=parts.join(' · ')
+  $('summary').textContent=parts.join(' · ');
+  if(!inspiration){
+   const active=$('groupFilter').value==='room';
+   $('roomToggle').hidden=!active&&!rooms;
+   $('roomToggle').textContent=active?'Tüm mekânları göster':'Mekân gruplarını göster'
+  }
  }
  function face(list){
   return list.find(x=>x.code===selected.get(groupId(x)))||list[0]
@@ -187,5 +202,5 @@ const album=(()=>{
   }catch{saveError=x.code+' için kayıt doğrulanamadı. Durumu yenileyip tekrar dene.'}
   finally{busy.delete(code);repaint()}
  }
- return {combine,visible,accepted,group,filter,face,count,summary,decorate,modal,sync}
+ return {combine,visible,accepted,group,bySite,filter,searchRoom,face,count,summary,decorate,modal,sync}
 })();

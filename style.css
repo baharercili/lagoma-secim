@@ -213,6 +213,9 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 @media(max-width:700px){.gap-variant,.gap-open{font-size:13px}.gap-badge{font-size:11px}.missing .controls input{flex-basis:100%}}
 
 /* Styling ve ilham */
+.gallerySummary{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+#roomToggle{font-size:14px;color:var(--forest);background:transparent;border:0;min-height:36px;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+#roomToggle:hover{color:var(--red)}
 .library #summary{color:var(--forest);font-weight:550;margin:9px 0}
 .library #grid{grid-template-columns:repeat(auto-fill,minmax(min(294px,100%),1fr));gap:30px 18px}
 .library #grid[aria-busy=true]::before{content:'Fotoğraflar hazırlanıyor…';color:var(--muted);padding:16px 0}
@@ -228,6 +231,8 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 .library .controls button{white-space:nowrap}
 .library .controls select:has(option:checked:not([value=""])){background:#e5eee8;border-color:#a1b6aa;color:#224d3e}
 .roomTitle{display:block;color:var(--forest);font-size:13px;line-height:1.3;font-weight:600;padding:9px 0 3px}
+#grid .thumbs{flex-wrap:wrap}
+#grid .thumbs:has(:nth-child(6)) .thumb{width:clamp(40px,calc((100% - 30px) / 6),48px)}
 .thumbs{display:flex;gap:6px;overflow-x:auto;padding:3px;position:relative;scrollbar-width:thin}
 .thumb{padding:2px;min-height:0;flex:none;width:48px;height:58px;overflow:hidden;border-radius:7px;background:var(--bg);border:1px solid var(--rule)}
 .thumb img{width:100%;height:100%;display:block;border-radius:4px;object-fit:cover}

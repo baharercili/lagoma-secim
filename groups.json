@@ -336,7 +336,8 @@
    "G0557",
    "G0580",
    "G0589",
-   "L0043"
+   "L0043",
+   "L0042"
   ],
   "Kiremit kanepe": [
    "G0493",
@@ -346,18 +347,24 @@
    "G1008",
    "G1036"
   ],
-  "Kırmızı çiçekli tablo": [
+  "Kırmızı çiçekli tablo ve sarı tavan": [
    "G1010",
    "G1044",
-   "G1049"
+   "G1049",
+   "L0443",
+   "G1052"
   ],
   "Ahşap tavan": [
    "G1037",
-   "G1057"
+   "G1057",
+   "L1266"
   ],
   "Adaçayı kapılı salon": [
    "G1039",
-   "G1056"
+   "G1056",
+   "G1006",
+   "L0475",
+   "L0015"
   ],
   "Mercan tablo ve hasır sarkıt": [
    "G1040",
@@ -431,6 +438,64 @@
   ],
   "Yeşil köşe koltuk": [
    "L1843"
+  ],
+  "Kıvrımlı merdiven ve amber sarkıt": [
+   "G0861",
+   "G1011"
+  ],
+  "Yeşil kapılı kış bahçesi": [
+   "G1012",
+   "G0772"
+  ],
+  "Sarı şömine ve yeşil halı": [
+   "G1038",
+   "L0476"
+  ],
+  "Krom sandalyeli yemek alanı ve İran halısı": [
+   "L0444",
+   "G1023"
+  ],
+  "Adaçayı yeşili duvar ve beyaz sarkıt": [
+   "G0754",
+   "G0994"
+  ],
+  "Leylaklar ve kırmızı kenarlı halı": [
+   "L0007",
+   "G0757"
+  ],
+  "Siyah beyaz tablo ve kâğıt sarkıt": [
+   "G0765",
+   "G0945",
+   "L1438"
+  ],
+  "Kiremit rengi soyut tablo": [
+   "G0356",
+   "L1044"
+  ],
+  "Mavi yuvarlak ayna ve bez çanta": [
+   "G0532",
+   "G0551"
+  ],
+  "Kiremit koltuk ve sarı okuma lambası": [
+   "L0362",
+   "L0364"
+  ],
+  "Örgü sandalyeli yemek alanı": [
+   "L1242",
+   "L1244",
+   "L1245"
+  ],
+  "Hardal duvar ve mürdüm halı": [
+   "G0316",
+   "L1189"
+  ],
+  "Lacivert halı ve metal abajur": [
+   "G0452",
+   "G0579"
+  ],
+  "Çıtalı duvar ve siyah konsol": [
+   "G0418",
+   "G0419"
   ]
  },
  "copies": [

@@ -24,7 +24,31 @@ async function openLibrary(){
   $('groupFilter').hidden=false;
   if(inspiration)$('groupFilter').querySelector('[value="copies"]').remove();
   $('siteFilter').hidden=inspiration;
-  $('groupFilter').onchange=$('siteFilter').onchange=reset;
+  $('siteFilter').onchange=reset;
+  const scope=$('groupFilter');
+  const styling=!inspiration&&!wowPage&&!revisionPage;
+  if(styling&&params.get('grup')==='mekan')scope.value='room';
+  const intro=$('wowIntro').textContent;
+  const explain=()=>{
+   if(styling)$('wowIntro').textContent=scope.value==='room'
+    ?'Diğer açılara geçmek için fotoğrafın altındaki küçük karelere dokun. Her karenin seçimi ve notları ayrı kaydedilir.'
+    :intro
+  };
+  explain();
+  scope.onchange=()=>{
+   if(styling){
+    const url=new URL(location.href);
+    if(scope.value==='room')url.searchParams.set('grup','mekan');
+    else url.searchParams.delete('grup');
+    history.replaceState(null,'',url);
+    explain()
+   }
+   reset()
+  };
+  $('roomToggle').onclick=()=>{
+   scope.value=scope.value==='room'?'':'room';
+   scope.onchange()
+  };
   $('withText').onclick=()=>{hasText=!hasText;$('withText').setAttribute('aria-pressed',String(hasText));reset()};
   $('removePrompt').onclick=()=>{if(window.confirm('Paylaştığın prompt sürümü kaldırılsın mı? Özgün metin ve diğer sürümler korunur.'))submit('')};
   $('savePrompt').onclick=()=>submit(body.value.trim());

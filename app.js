@@ -193,16 +193,19 @@ function draw(){
  if(revisionPage){
   const n=base.reduce((sum,x)=>sum+revisions.get(x).marks.length,0);
   $('summary').textContent=base.length+' fotoğraf · '+n+' işaretli bölge';
- }else if(library&&!wowPage)album.summary(base);
+ }
  if(lucea)$('summary').textContent=base.length+' fotoğraf · Aynı fotoğrafın tüm galerilerde tek kaydı var.';
- let all=base.filter(x=>matches(x)&&(!model||x.model===model)&&(!q||x.search.includes(q)||revisions.notes(x).some(n=>fold(n).includes(q))));
+ const room=library&&!inspiration&&!wowPage&&!revisionPage&&album.searchRoom(base,q);
+ let all=base.filter(x=>matches(x)&&(!model||x.model===model)&&(!q||(room&&room===x.room)||x.search.includes(q)||revisions.notes(x).some(n=>fold(n).includes(q))));
  if(wowPage){
   all=all.map(x=>({x,...stats(x)})).filter(r=>r.wows&&!r.blocked&&!r.x.review)
    .sort((a,b)=>b.wows-a.wows||a.x.code.localeCompare(b.x.code)).map(r=>r.x);
  }
- if(library)all=album.filter(all);
+ if(library)all=album.bySite(all);
  const lists={all,homes:all.filter(x=>revisions.get(x).realHome),pending:all.filter(x=>wowPage?mine(x.code).wow:library?!album.accepted(x):!mine(x.code).choice),keep:all.filter(x=>library?album.accepted(x):mine(x.code).choice==='k'),notes:all.filter(x=>revisions.notes(x).length)};
  if(library)lists.reviewWow=all.filter(x=>stats(x).wows);
+ if(library&&$('groupFilter').value)for(const k of modes)lists[k]=album.filter(lists[k]);
+ if(library&&!wowPage&&!revisionPage)album.summary($('groupFilter').value==='room'?lists[mode]:base);
  const grouped=library?album.group(lists[mode]):lists[mode].map(x=>[x]);
  view=grouped.flat();
  for(const k of modes){
@@ -324,7 +327,7 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=24',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=25',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
