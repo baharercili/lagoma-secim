@@ -213,9 +213,10 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 @media(max-width:700px){.gap-variant,.gap-open{font-size:13px}.gap-badge{font-size:11px}.missing .controls input{flex-basis:100%}}
 
 /* Styling ve ilham */
-.gallerySummary{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
-#roomToggle{font-size:14px;color:var(--forest);background:transparent;border:0;min-height:36px;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
-#roomToggle:hover{color:var(--red)}
+#groupFilter{flex:none}
+#groupFilter button{flex:1 1 auto;padding-inline:9px}
+#groupFilter button[aria-pressed=true]{background:var(--forest)}
+@media(hover:hover){#groupFilter button[aria-pressed=false]:hover{background:#fffefa;color:var(--forest)}}
 .library #summary{color:var(--forest);font-weight:550;margin:9px 0}
 .library #grid{grid-template-columns:repeat(auto-fill,minmax(min(294px,100%),1fr));gap:30px 18px}
 .library #grid[aria-busy=true]::before{content:'Fotoğraflar hazırlanıyor…';color:var(--muted);padding:16px 0}
@@ -248,7 +249,7 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 #syncPlace,.warning{color:var(--red);line-height:1.5}
 .warning:empty{display:none}
 @media(min-width:761px) and (max-width:1439px){
- .library .controls{display:grid;grid-template-columns:auto auto auto auto 1fr auto;gap:7px}
+ .library .controls{display:grid;grid-template-columns:auto auto auto auto 1fr minmax(150px,.9fr);gap:7px}
  .library .controls input,.library .controls select{max-width:none}
  .library #modes{grid-column:1}
  .library #all{grid-column:2/4}
@@ -258,20 +259,23 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .library .controls>select:not([hidden]),.library #q{grid-row:2}
  .library #q{grid-column:1}
  .library #family{grid-column:2/4}
- .library #groupFilter{grid-column:4/6}
+ .library #groupFilter{grid-row:2;grid-column:4/6}
  .library #siteFilter{grid-column:6;min-width:150px}
  .library:has(#family[hidden]) #groupFilter{grid-column:4/7}
  .library:has(#family[hidden]) #q{grid-column:1/4}
 }
 @media(min-width:761px) and (max-width:950px){
- .library .controls{grid-template-columns:auto auto auto auto 1fr auto;gap:5px}
- .library .controls button{padding-inline:4px}
+ .library .controls{grid-template-columns:auto 1fr 1fr 67px 72px 118px;gap:5px}
+ .library .controls button{padding-inline:4px;font-size:13px}
  .library .controls select{padding-inline:3px}
- .library #siteFilter{min-width:125px}
+ .library #siteFilter{min-width:118px}
+ .library #modes button{padding-inline:3px}
+ #groupFilter button{padding-inline:3px;font-size:13px}
 }
 @media(max-width:760px){
  .library .controls{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;padding-block:6px}
  .library #modes{grid-column:1/-1}
+ #groupFilter button{font-size:13px;padding:4px 1px}
  .library #family,.library #q,.library #groupFilter,.library #siteFilter{grid-column:span 4;max-width:none;min-height:38px;font-size:16px;order:4}
  .library #all,.library #notes,.library #withText,.library #undo{grid-column:span 2;margin:0;order:1;min-height:36px;font-size:13px;padding:3px 0}
  .library:has(#family[hidden]) .controls{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -291,7 +295,7 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .library .pick button{font-size:16px}
 }
 @media(max-width:389px){
- .library #all,.library #notes,.library #withText,.library #undo{font-size:12px}
+ .library #all,.library #notes,.library #withText,.library #undo,#groupFilter button{font-size:12px}
  .library .controls select{padding-inline:3px}
  .library .controls{column-gap:3px}
  .library .controls #all,.library .controls #notes{white-space:normal;line-height:1.15}

@@ -5,7 +5,7 @@ async function openLibrary(){
  ]);
  const items=album.combine(styling,catalog.images,groups);
  const body=$('pBody'),hint=$('pHint'),actions=$('versions');
- let session;
+ let session,grouping='';
  const button=(name,action)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=action;return b};
  function init(){
   $('app').classList.add('library');
@@ -21,33 +21,30 @@ async function openLibrary(){
   $('family').hidden=inspiration;
   $('family').options[0].textContent='Koleksiyon';
   $('withText').hidden=inspiration;
-  $('groupFilter').hidden=false;
-  if(inspiration)$('groupFilter').querySelector('[value="copies"]').remove();
   $('siteFilter').hidden=inspiration;
   $('siteFilter').onchange=reset;
-  const scope=$('groupFilter');
-  const styling=!inspiration&&!wowPage&&!revisionPage;
-  if(styling&&params.get('grup')==='mekan')scope.value='room';
+  const scope=$('groupFilter'),styling=!inspiration&&!wowPage&&!revisionPage;
   const intro=$('wowIntro').textContent;
-  const explain=()=>{
-   if(styling)$('wowIntro').textContent=scope.value==='room'
+  scope.hidden=false;
+  $('copiesToggle').hidden=inspiration;
+  if(styling&&params.get('grup')==='mekan')grouping='room';
+  function showGroup(){
+   for(const b of scope.children)b.setAttribute('aria-pressed',String(b.dataset.group===grouping));
+   if(styling)$('wowIntro').textContent=grouping==='room'
     ?'Diğer açılara geçmek için fotoğrafın altındaki küçük karelere dokun. Her karenin seçimi ve notları ayrı kaydedilir.'
     :intro
-  };
-  explain();
-  scope.onchange=()=>{
+  }
+  showGroup();
+  for(const btn of scope.children)btn.onclick=()=>{
+   grouping=grouping===btn.dataset.group?'':btn.dataset.group;
    if(styling){
     const url=new URL(location.href);
-    if(scope.value==='room')url.searchParams.set('grup','mekan');
+    if(grouping==='room')url.searchParams.set('grup','mekan');
     else url.searchParams.delete('grup');
-    history.replaceState(null,'',url);
-    explain()
+    history.replaceState(null,'',url)
    }
+   showGroup();
    reset()
-  };
-  $('roomToggle').onclick=()=>{
-   scope.value=scope.value==='room'?'':'room';
-   scope.onchange()
   };
   $('withText').onclick=()=>{hasText=!hasText;$('withText').setAttribute('aria-pressed',String(hasText));reset()};
   $('removePrompt').onclick=()=>{if(window.confirm('Paylaştığın prompt sürümü kaldırılsın mı? Özgün metin ve diğer sürümler korunur.'))submit('')};
@@ -161,5 +158,5 @@ async function openLibrary(){
   hint.textContent='Ortak sürümler yükleniyor…';renderActions();loadVersions(session,true)
  }
  function close(){session=null;body.value='';actions.replaceChildren()}
- return {items,texts,init,card,allowLeave,open,close}
+ return {items,texts,init,card,allowLeave,open,close,get grouping(){return grouping}}
 }

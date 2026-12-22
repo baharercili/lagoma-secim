@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://lagoma.com https://cdn.shopify.com; connect-src 'self' https://lagoma.com https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=26">
-<script src="./library.js?v=26" defer></script>
-<script src="./eksik.js?v=26" defer></script>
-<script src="./gallery.js?v=26" defer></script>
-<script src="./download.js?v=26" defer></script>
-<script src="./revision.js?v=26" defer></script>
-<script src="./audit.js?v=26" defer></script>
-<script src="./app.js?v=26" defer></script>
+<link rel="stylesheet" href="./style.css?v=27">
+<script src="./library.js?v=27" defer></script>
+<script src="./eksik.js?v=27" defer></script>
+<script src="./gallery.js?v=27" defer></script>
+<script src="./download.js?v=27" defer></script>
+<script src="./revision.js?v=27" defer></script>
+<script src="./audit.js?v=27" defer></script>
+<script src="./app.js?v=27" defer></script>
 </head>
 <body>
 <div id="app">
@@ -23,24 +23,21 @@
   <div class="top"><b class="brand">LAGOMA</b><span id="status" role="status">Görseller hazırlanıyor…</span></div>
   <div class="title">
    <nav aria-label="Görsel listeleri" class="lists">
-    <a id="normalList" href="./?v=26">Styling seçimi</a>
-    <a id="inspirationList" href="./?v=26&amp;sekme=ilham">İlham görselleri</a>
-    <a id="missingList" href="./?v=26&amp;sekme=eksik">Styling eksikleri</a>
-    <a id="luceaList" href="./?v=26&amp;sekme=lucea">Lucea</a>
-    <a id="wowList" href="./?v=26&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
-    <a id="revisionList" href="./?v=26&amp;sekme=revize">Revize edilecek</a>
-    <a id="cutoutList" href="./?v=26&amp;sekme=dekupe">Dekupe denetimi</a>
+    <a id="normalList" href="./?v=27">Styling seçimi</a>
+    <a id="inspirationList" href="./?v=27&amp;sekme=ilham">İlham görselleri</a>
+    <a id="missingList" href="./?v=27&amp;sekme=eksik">Styling eksikleri</a>
+    <a id="luceaList" href="./?v=27&amp;sekme=lucea">Lucea</a>
+    <a id="wowList" href="./?v=27&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
+    <a id="revisionList" href="./?v=27&amp;sekme=revize">Revize edilecek</a>
+    <a id="cutoutList" href="./?v=27&amp;sekme=dekupe">Dekupe denetimi</a>
    </nav>
    <h1 id="pageTitle">Styling seçimi</h1>
    <nav id="luceaGalleries" aria-label="Lucea galerileri" hidden>
-    <a id="renk" href="./?v=26&amp;sekme=lucea">Renkler <span>31</span></a>
-    <a id="katalog" href="./?v=26&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
-    <a id="takimlar" href="./?v=26&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
+    <a id="renk" href="./?v=27&amp;sekme=lucea">Renkler <span>31</span></a>
+    <a id="katalog" href="./?v=27&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
+    <a id="takimlar" href="./?v=27&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
    </nav>
-   <div class="gallerySummary">
-    <p id="summary">Mekân fotoğrafları</p>
-    <button id="roomToggle" type="button" aria-controls="grid" hidden>Mekân gruplarını göster</button>
-   </div>
+   <p id="summary">Mekân fotoğrafları</p>
    <p id="wowIntro">Instagram, ana sayfa ve blog için öne çıkan kareleri <strong>✦ WOW</strong> ile işaretle.</p>
    <p>Kararlar, işaretler ve notlar bağlantıyı açan herkese görünür.</p>
   </div>
@@ -51,9 +48,10 @@
   <select id="family" aria-label="Koleksiyon"><option value="">Tüm koleksiyonlar</option></select>
   <select id="model" aria-label="Lucea modeli" hidden><option value="">Tüm modeller</option></select>
   <input type="search" id="q" placeholder="Ürün, renk veya kod" aria-label="Ürün, renk veya kod">
-  <select id="groupFilter" aria-label="Gruplama" hidden>
-   <option value="">Tüm mekânlar</option><option value="room">Aynı mekân</option><option value="copies">Tekrarlar</option>
-  </select>
+  <div id="groupFilter" class="pair" role="group" aria-label="Gruplama" hidden>
+   <button id="roomToggle" type="button" data-group="room" aria-pressed="false" aria-controls="grid" title="Aynı mekânda çekilen kareleri göster">Gruplular</button>
+   <button id="copiesToggle" type="button" data-group="copies" aria-pressed="false" aria-controls="grid" title="Aynı fotoğrafın tekrarlanan kayıtlarını göster">Tekrarlar</button>
+  </div>
   <select id="siteFilter" aria-label="Site durumu" hidden>
    <option value="">Site durumu</option><option value="var">Sitede var</option><option value="yok">Sitede yok</option><option value="add">Eklensin</option><option value="none">İşaretlenmemiş</option>
   </select>

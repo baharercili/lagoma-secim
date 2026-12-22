@@ -206,8 +206,8 @@ function draw(){
  if(library)all=album.bySite(all);
  const lists={all,homes:all.filter(x=>revisions.get(x).realHome),pending:all.filter(x=>wowPage?mine(x.code).wow:library?!album.accepted(x):!mine(x.code).choice),keep:all.filter(x=>library?album.accepted(x):mine(x.code).choice==='k'),notes:all.filter(x=>revisions.notes(x).length)};
  if(library)lists.reviewWow=all.filter(x=>stats(x).wows);
- if(library&&$('groupFilter').value)for(const k of modes)lists[k]=album.filter(lists[k]);
- if(library&&!wowPage&&!revisionPage)album.summary($('groupFilter').value==='room'?lists[mode]:base);
+ if(library&&lib.grouping)for(const k of modes)lists[k]=album.filter(lists[k],lib.grouping);
+ if(library&&!wowPage&&!revisionPage)album.summary(lib.grouping?lists[mode]:base);
  const grouped=library?album.group(lists[mode]):lists[mode].map(x=>[x]);
  view=grouped.flat();
  for(const k of modes){

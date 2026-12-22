@@ -60,8 +60,7 @@ const album=(()=>{
    return rule==='add'?p.requested:rule==='none'?!p.state:p.state===rule
   })
  }
- function filter(items){
-  const kind=$('groupFilter').value;
+ function filter(items,kind){
   if(!kind)return items;
   const property=kind==='room'?'room':'copy';
   const multiple=new Set(group(items).filter(a=>a.length>1).map(a=>a[0][property]));
@@ -73,11 +72,6 @@ const album=(()=>{
   if(rooms)parts.push(rooms+' mekân grubu');
   if(items.length>n)parts.push((items.length-n)+' kopya birleştirildi');
   $('summary').textContent=parts.join(' · ');
-  if(!inspiration){
-   const active=$('groupFilter').value==='room';
-   $('roomToggle').hidden=!active&&!rooms;
-   $('roomToggle').textContent=active?'Tüm mekânları göster':'Mekân gruplarını göster'
-  }
  }
  function face(list){
   return list.find(x=>x.code===selected.get(groupId(x)))||list[0]
