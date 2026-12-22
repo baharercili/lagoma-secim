@@ -173,15 +173,17 @@ function pick(el,x){
   b.onclick=()=>choose(x,v);el.append(b)
  }
 }
-function noteCaption(el,code){
- el.replaceChildren();
+function cardFooter(card,x){
+ const el=card.querySelector('.write'),code=x.code;
+ const action=mine(code).note?'Notumu düzenle':'Hata notu ekle';
  const rows=choices(code),k=rows.filter(x=>x.choice==='k').length,g=rows.filter(x=>x.choice==='g').length,notes=rows.filter(x=>x.note).length;
+ el.setAttribute('aria-label',code+' · '+k+' Kalsın · '+g+' Gitsin · '+notes+' not · '+action);
+ if(library&&x.kind!=='ref')return album.footer(card,x,{k,g,notes,action});
  for(const [cls,title] of [['yes',k?'✓ '+k:''],['no',g?'✕ '+g:''],['count',notes?notes+' not':'']]){
   if(!title)continue;const s=document.createElement('span');s.className=cls;s.textContent=title;el.append(s)
  }
  if(k&&g){const badge=document.createElement('span');badge.className='conflict';badge.textContent='Oylar farklı';el.append(badge)}
- const t=document.createElement('span');t.textContent=mine(code).note?'Notumu düzenle':'Hata notu ekle';el.append(t);
- el.setAttribute('aria-label',code+' · '+k+' Kalsın · '+g+' Gitsin · '+notes+' not · '+t.textContent)
+ const t=document.createElement('span');t.textContent=action;el.append(t)
 }
 function draw(){
  if(auditPage)return cutouts.draw();
@@ -238,7 +240,7 @@ function draw(){
   photos.control(getPart('.download'),x);
   pick(getPart('.pick'),x);
   revisions.card(el,x);
-  const btn=getPart('.write');noteCaption(btn,x.code);btn.onclick=()=>zoom(x,true);
+  cardFooter(el,x);getPart('.write').onclick=()=>zoom(x,true);
   cards.append(el)
  }
  $('grid').replaceChildren(cards);

@@ -131,6 +131,43 @@ const album=(()=>{
   if(row.childElementCount)el.querySelector('.frame').after(row);
   if(x.kind!=='ref')el.querySelector('.pick').after(siteActions(x))
  }
+ const icons={
+  classification:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+  revFlag:'M5 22V4m0 10c5-4 9 4 15 0V4C14 8 10 0 5 4',
+  markArea:'M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M9 12h6m-3-3v6',
+  write:'M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3v-4a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3ZM8 9h8m-8 4h5'
+ };
+ function tool(button,kind,label,count){
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  icon.setAttribute('viewBox','0 0 24 24');
+  icon.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(icon.namespaceURI,'path');
+  path.setAttribute('d',icons[kind]);
+  icon.append(path);
+  if(!button.title)button.title=button.textContent;
+  if(!button.hasAttribute('aria-label'))button.setAttribute('aria-label',label+' · '+button.title);
+  button.replaceChildren(icon,document.createTextNode(label));
+  if(count)button.append(node('span','toolCount',String(count)))
+ }
+ function footer(card,x,{k,g,notes,action}){
+  const part=selector=>card.querySelector(selector);
+  card.classList.add('compactCard');
+  const info=node('div','cardInfo');
+  part('.name').before(info);
+  info.append(part('.name'),part('.caption'),part('.download'));
+  if(x.desc?.length>18)info.classList.add('longCaption');
+  for(const [cls,count] of [['k',k],['g',g]]){
+   if(count)part('.'+cls).append(node('span','voteCount',String(count)))
+  }
+  if(k&&g)part('.pick').before(node('span','voteConflict','Oylar farklı'));
+  const rev=revisions.get(x),write=part('.write');
+  part('.revTools').append(write);
+  write.title=action;
+  tool(part('.classification'),'classification','Gerçek ev');
+  tool(part('.revFlag'),'revFlag',rev.requested?(revisionPage?'Bitir':'Revizede'):'Revize');
+  tool(part('.markArea'),'markArea',rev.marks.length?'Bölgeler':'İşaretle',rev.marks.length);
+  tool(write,'write',mine(x.code).note?'Notum':notes?'Notlar':'Not ekle',notes)
+ }
  function modal(x){
   const list=view.filter(y=>groupId(y)===groupId(x));
   $('angles').replaceChildren();
@@ -202,5 +239,5 @@ const album=(()=>{
   }catch{saveError=x.code+' için kayıt doğrulanamadı. Durumu yenileyip tekrar dene.'}
   finally{busy.delete(code);repaint()}
  }
- return {combine,visible,accepted,group,bySite,filter,searchRoom,face,count,summary,decorate,modal,sync}
+ return {combine,visible,accepted,group,bySite,filter,searchRoom,face,count,summary,decorate,footer,modal,sync}
 })();
