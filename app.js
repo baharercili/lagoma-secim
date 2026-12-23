@@ -363,7 +363,7 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=25',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=34',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
@@ -422,6 +422,8 @@ async function start(){
  if(library&&!inspiration)restoreFamily();
  if(coverPicker.active()&&params.get('secim')==='kapak')mode='covers';
  if(coverPicker.active()&&params.get('secim')==='banner')mode='banners';
+ const query=params.get('ara')?.trim();
+ if(query&&library&&!inspiration&&!wowPage&&!revisionPage)$('q').value=query;
  const code=(params.get('kod')||'').toUpperCase();
  if(/^[LPG][0-9]{4}$/.test(code)&&data.some(x=>x.code===code)){$('q').value=code;mode='all'}
  $('summary').textContent='Ortak seçimler yükleniyor…';
