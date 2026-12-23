@@ -1,0 +1,234 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const qp=new URLSearchParams(location.search);
+const el=(tag,cls='',text='')=>{const x=document.createElement(tag);x.className=cls;x.textContent=text;return x};
+const link=(url,text,cls='')=>{
+ const a=el('a',cls,text);a.href=url;
+ if(url.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer'}
+ return a
+};
+const button=(name,cls,fn)=>{const b=el('button',cls,name);b.type='button';b.onclick=fn;return b};
+const label=g=>g.user?'@'+g.user:g.creator;
+const fold=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i').trim();
+const unique=arr=>[...new Set(arr)];
+const date=p=>p.date?new Date(p.date+'T12:00:00').toLocaleDateString('tr',{day:'numeric',month:'short',year:'numeric'}):p.label||'Gönderi';
+const ig='https://www.instagram.com/';
+const permalink=(g,p)=>ig+g.user+'/p/'+p.id+'/';
+const preview=(p,small=false)=>'./cekimler/'+(small?'mini/':'')+p.code+'.webp';
+const drive=p=>'https://drive.google.com/file/d/'+p.drive+'/view';
+const count=(list,key)=>list.reduce((s,g)=>s+g[key].length,0);
+const modes={
+ tumu:['Tümü','Çekim grupları ve etiketli hesaplar.'],
+ drive:['Drive','Önizlemeler herkese açık. Asıllar mevcut Drive izinleriyle açılır.'],
+ instagram:['Instagram','Etiketli fotoğraf ve albümler. Bir albüm tek gönderi sayılır.'],
+ ortak:['İki kaynak','Hem Drive’da çekimi hem Instagram’da etiketli gönderisi olan hesaplar.'],
+ secimler:['Seçkiler','Dergi, tasarım, marka ve ürün seçkileri.'],
+ kontrol:['Kontrol','Hesabı, ürünü veya yayın kararı kontrol bekleyen çekimler.']
+};
+let mode=Object.hasOwn(modes,qp.get('filtre'))?qp.get('filtre'):'tumu';
+let active=null,position=0,frames=[];
+const viewer=$('viewer');
+const thumb=(p,alt,small=true)=>{
+ const img=el('img');img.alt=alt;img.loading='lazy';img.decoding='async';img.src=preview(p,small);
+ return img
+};
+function navigate(index){
+ position=(index+frames.length)%frames.length;
+ const p=frames[position],slide=$('slide'),orig=$('original'),help=$('help');
+ $('num').textContent=[position+1+' / '+frames.length,p.code||date(p)].join('  ·  ');
+ slide.replaceChildren();
+ help.replaceChildren();
+ if(p.code){
+  const img=thumb(p,label(active)+' · '+active.title+' · '+p.code,false);
+  img.loading='eager';img.onerror=()=>slide.replaceChildren(el('p','','Önizleme açılamadı. Drive bağlantısını kullanabilirsin.'));
+  slide.append(img);orig.href=drive(p);orig.textContent='Aslını Drive’da aç ↗';
+  if(p.styling)help.append(link('./?v=33&kod='+p.styling,'Styling seçiminde de var · '+p.styling+' →'));
+  else if(p.near)help.append(button(p.near+' ile benzer · Diğer kareye git','textLink',()=>navigate(frames.findIndex(f=>f.code===p.near))));
+  else help.textContent='Önizleme · Asıl dosya için Drive erişimi gerekir.'
+ }else{
+  const iframe=el('iframe');iframe.title=label(active)+' · '+date(p);
+  iframe.referrerPolicy='no-referrer';iframe.src=ig+'p/'+p.id+'/embed/';
+  slide.append(iframe);orig.href=permalink(active,p);orig.textContent='Instagram’da aç ↗';
+  help.textContent='Önizleme yüklenmezse gönderiyi Instagram’da açabilirsin.'
+ }
+ for(const [i,b] of [...$('strip').children].entries())b.setAttribute('aria-pressed',String(i===position));
+ const cur=$('strip').children[position];
+ if(cur)$('strip').scrollLeft=cur.offsetLeft-($('strip').clientWidth-cur.clientWidth)/2
+}
+function openAlbum(g,items,i){
+ active=g;frames=items;
+ $('who').textContent=label(g);
+ $('what').textContent=items[0].code?g.title:'Instagram · Etiketli gönderiler';
+ $('prev').disabled=$('next').disabled=items.length===1;
+ $('strip').hidden=items.length<2;
+ $('strip').replaceChildren(...items.map((p,j)=>{
+  const b=button(p.code?'':date(p),p.code?'tiny':'date',()=>navigate(j));
+  if(p.code)b.append(thumb(p,p.code));return b
+ }));
+ viewer.showModal();navigate(i)
+}
+$('prev').onclick=()=>navigate(position-1);
+$('next').onclick=()=>navigate(position+1);
+$('close').onclick=()=>viewer.close();
+viewer.onclose=()=>{if(viewer.open)return;$('slide').replaceChildren();$('strip').replaceChildren();active=null;frames=[]};
+viewer.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)&&frames.length>1){
+  e.preventDefault();navigate(position+(e.key==='ArrowLeft'?-1:1))
+ }
+};
+let start;
+$('slide').ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+$('slide').ontouchend=e=>{
+ if(!start||frames.length<2)return;
+ const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+ if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(end.clientY-start.clientY))navigate(position+(dx<0?1:-1));
+ start=null
+};
+function mosaic(g,found){
+ const wrap=el('div','mosaic');
+ const order=g.photos.map((_,i)=>i);
+ if(found>0)order.unshift(...order.splice(found,1));
+ const slots=order.slice(0,4);
+ wrap.classList.add('n'+slots.length);
+ for(const [j,index] of slots.entries()){
+  const p=g.photos[index],b=button('','frame',()=>openAlbum(g,g.photos,index));
+  b.setAttribute('aria-label',label(g)+' · '+p.code+' fotoğrafını büyüt');
+  b.append(thumb(p,'',j>0));
+  if(!j)b.append(el('span','total',g.photos.length+' fotoğraf'));
+  if(j===3&&order.length>4)b.append(el('span','more','+'+(order.length-4)));
+  wrap.append(b)
+ }
+ return wrap
+}
+function postList(g){
+ const ul=el('div','postList');
+ for(const [i,p] of g.posts.entries()){
+  const row=el('div','postRow');
+  const b=button('','post',()=>openAlbum(g,g.posts,i));
+  const title=[date(p),!p.date?p.id:p.label||''].filter(Boolean).join(' · ');
+  b.append(el('span','',title),el('small','',p.album?'Albüm':'Gönderi'));
+  b.setAttribute('aria-label',label(g)+' · '+title+' önizle');
+  const a=link(permalink(g,p),'↗','jump');
+  a.setAttribute('aria-label',title+' Instagram’da aç');a.title='Instagram’da aç';
+  row.append(b,a);ul.append(row)
+ }
+ return ul
+}
+function card(g,query){
+ const a=el('article','shoot');a.dataset.id=g.id;
+ const displayPhotos=g.photos.length&&!['instagram','secimler'].includes(mode);
+ const idx=g.photos.findIndex(x=>query.some(q=>q&&[x.code,x.styling].includes(q.toUpperCase())));
+ if(displayPhotos)a.append(mosaic(g,idx));
+ const content=el('div','details'),id=el('div','credit');
+ const h=el('h2');
+ if(g.user)h.append(link(ig+g.user+'/',label(g)));else h.textContent=g.creator;
+ id.append(h);
+ if(g.user&&g.creator&&g.id!=='A011')id.append(el('span','meta',g.creator));
+ else if(!g.photos.length)id.append(el('span','meta',g.feature?'Seçki':'Etiketli'));
+ content.append(id);
+ if(displayPhotos)content.append(el('p','desc',g.title));
+ if(g.matches.length&&mode!=='secimler'){
+  const products=el('div','models');
+  if(!g.photos.length)products.append(el('span','candidate','Ürün adayı'));
+  else if(!displayPhotos)products.append(el('span','meta','Drive çekimi'));
+  for(const item of g.matches)products.append(link('https://lagoma.com'+item.url,item.name+' ↗','modelLink'));
+  content.append(products)
+ }else if(!g.feature&&!g.matches.length)content.append(el('p','note','Ürün belirlenmedi.'));
+ if(g.note)content.append(el('p','note',g.note));
+ if(displayPhotos&&g.photos.some(p=>p.styling)){
+  const p=g.photos.find(p=>p.styling);
+  content.append(link('./?v=33&kod='+p.styling,p.code+' · Styling seçiminde '+p.styling+' →','match'))
+ }
+ if(g.posts.length){
+  if(displayPhotos){
+   const foldout=el('details'),summary=el('summary','','Instagram · '+g.posts.length+' gönderi');
+   foldout.append(summary,postList(g));content.append(foldout)
+  }else{
+   content.append(postList(g));
+   if(g.photos.length&&mode!=='secimler')content.append(button('Drive · '+g.photos.length+' fotoğraf','textLink',()=>openAlbum(g,g.photos,0)))
+  }
+ }
+ const foot=el('div','paths');
+ if(displayPhotos)foot.append(button('Albümü aç','albumLink',()=>openAlbum(g,g.photos,idx<0?0:idx)));
+ if(g.videoHandles||g.id.startsWith('A')){
+  const term=g.videoHandles?'@'+g.user:g.id;
+  foot.append(link('./videolar.html?v=33&ara='+encodeURIComponent(term),g.videoHandles?'Videoları →':'Drive videoları →'))
+ }
+ if(displayPhotos)foot.append(link(drive(g.photos[idx<0?0:idx]),'Drive ↗'));
+ if(foot.childElementCount)content.append(foot);
+ a.append(content);return a
+}
+function subset(base,key){
+ if(key==='drive')return base.filter(g=>g.photos.length);
+ if(key==='instagram')return base.filter(g=>g.posts.length);
+ if(key==='ortak')return base.filter(g=>g.posts.length&&g.photos.length);
+ if(key==='kontrol')return base.filter(g=>g.note||(!g.photos.length&&!g.feature));
+ if(key==='secimler')return base.map(g=>g.feature?g:{...g,posts:g.posts.filter(p=>p.editorial)}).filter(g=>g.posts.length);
+ return base
+}
+async function init(){
+ const response=await fetch('./influencer.json?v=33',{cache:'no-cache'});
+ if(!response.ok)throw new Error('Fotoğraf listesi alınamadı');
+ const {products,categories,groups}=await response.json();
+ const fam=$('family'),cat=$('category'),search=$('search');
+ const ordered=list=>list.sort((a,b)=>a.localeCompare(b,'tr'));
+ for(const f of ordered(unique(Object.values(products).map(p=>p.family).filter(Boolean))))fam.add(new Option(f,f));
+ for(const k of Object.keys(categories).sort((a,b)=>categories[a].localeCompare(categories[b],'tr')))cat.add(new Option(categories[k],k));
+ for(const g of groups){
+  g.matches=g.products.map(key=>products[key]);
+  g.words=fold([g.id,g.title,g.creator,g.sku,label(g),...g.posts.flatMap(p=>[p.id,p.date,p.label]),...g.photos.flatMap(p=>[p.code,p.styling]),...g.matches.flatMap(p=>[p.name,categories[p.category]])].join(' '))
+ }
+ $('status').textContent=count(groups,'photos')+' fotoğraf · '+count(groups,'posts')+' Instagram gönderisi';
+ const tabs=new Map();
+ for(const [k,[title]] of Object.entries(modes)){
+  const b=button(title+' ','',()=>{mode=k;refresh()});
+  b.append(el('span'));tabs.set(k,b);$('views').append(b)
+ }
+ const group=groups.find(g=>g.id===qp.get('grup'));
+ if(group)search.value=group.id;else search.value=qp.get('ara')||'';
+ for(const [element,param] of [[fam,'koleksiyon'],[cat,'kategori']]){
+  if([...element.options].some(o=>o.value===qp.get(param)))element.value=qp.get(param)
+ }
+ function refresh(event){
+  const f=fam.value,c=cat.value,q=fold(search.value).split(/\s+/);
+  const base=groups.filter(g=>(!f&&!c||g.matches.some(p=>(!f||f===p.family)&&(!c||c===p.category)))&&q.every(term=>g.words.includes(term)));
+  for(const [k,b] of tabs){
+   const list=subset(base,k);
+   b.setAttribute('aria-pressed',String(mode===k));
+   b.lastElementChild.textContent=k==='drive'?count(list,'photos'):['instagram','secimler'].includes(k)?count(list,'posts'):list.length
+  }
+  const visible=subset(base,mode);
+  const isIG=['instagram','secimler'].includes(mode);
+  const shots=count(visible,'photos'),posts=count(visible,'posts');
+  $('count').textContent=visible.length?[f,visible.length+(isIG?' hesap':' grup'),!isIG&&shots&&shots+' fotoğraf',posts&&posts+' gönderi'].filter(Boolean).join(' · '):'Sonuç yok';
+  $('hint').textContent=modes[mode][1];
+  $('related').hidden=!f;$('related').textContent=f+' · Styling seçimi →';
+  $('related').href='./?v=33&koleksiyon='+encodeURIComponent(f);
+  $('videoList').href='./videolar.html?v=33'+(f?'&koleksiyon='+encodeURIComponent(f):'');
+  $('blank').hidden=!!visible.length;
+  const list=$('groups');list.replaceChildren();
+  function render(items,title){
+   if(!items.length)return;
+   if(title)list.append(el('h2','sectionName',title));
+   const grid=el('div','shootGrid');grid.append(...items.map(g=>card(g,q)));list.append(grid)
+  }
+  if(isIG){
+   const newest=g=>Math.max(...g.posts.map(p=>Number(p.date.replaceAll('-',''))||0));
+   render(visible.sort((a,b)=>newest(b)-newest(a)))
+  }else{
+   render(visible.filter(g=>g.photos.length));
+   render(visible.filter(g=>!g.photos.length&&!g.feature),'Instagram’da etiketlenen diğer hesaplar');
+   render(visible.filter(g=>g.feature),'Dergiler ve seçkiler')
+  }
+  const url=new URL(location.href);url.searchParams.delete('grup');
+  for(const [key,v] of [['filtre',mode==='tumu'?'':mode],['koleksiyon',f],['kategori',c],['ara',search.value.trim()]]){
+   if(v)url.searchParams.set(key,v);else url.searchParams.delete(key)
+  }
+  history.replaceState(null,'',url);
+  if(event!==false&&scrollY>0)scrollTo(0,0)
+ }
+ fam.onchange=cat.onchange=search.oninput=refresh;
+ $('clear').onclick=()=>{fam.value=cat.value=search.value='';mode='tumu';refresh()};
+ refresh(false)
+}
+init().catch(()=>{$('status').textContent='Fotoğraf listesi yüklenemedi';$('blank').hidden=false;$('blank').replaceChildren(link(location.href,'Yeniden dene'))});

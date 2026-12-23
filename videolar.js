@@ -69,6 +69,7 @@ function media(row){
  }
  return a
 }
+const photoGroups=new Map(),photoFamilies=new Set();
 function card(row,cat){
  const el=node('article','clip '+row.kind);el.dataset.id=row.id;
  const isStore=row.kind==='live';
@@ -103,8 +104,10 @@ function card(row,cat){
   foot.append(link(shop+'/collections/'+cat[key][1],cat[key][0]+' ↗'))
  }
  for(const f of unique(row.matches.map(p=>p.family).filter(Boolean))){
-  foot.append(link('./?v=32&koleksiyon='+encodeURIComponent(f),f+' fotoğrafları →','back'))
+  foot.append(link('./?v=33&koleksiyon='+encodeURIComponent(f),f+' fotoğrafları →','back'))
  }
+ const shoot=photoGroups.get(row.id)||photoGroups.get(row.creator);
+ if(shoot)foot.append(link('./influencer.html?v=33&grup='+encodeURIComponent(shoot.id),'Influencer fotoğrafları →','back'));
  el.append(foot);
  return el
 }
@@ -119,6 +122,17 @@ async function init(){
   r.matches=r.products.map(k=>products[k]);
   r.words=fold([r.creator,r.label,r.id,r.date,r.storeName,r.sku,r.reel,r.check,...r.matches.flatMap(p=>[p.name,categories[p.category][0]]),...r.files?.flatMap(f=>[f.title,f.folder])||[]].join(' '))
  }
+ await fetch('./influencer.json?v=33').then(r=>r.json()).then(data=>{
+  for(const p of Object.values(data.products))photoFamilies.add(p.family);
+  for(const group of data.groups){
+   photoGroups.set(group.id,group);
+   if(group.user)photoGroups.set('@'+group.user,group)
+  }
+  for(const row of rows){
+   const shoot=photoGroups.get(row.id);
+   if(shoot?.user)row.words+=' '+fold('@'+shoot.user)
+  }
+ }).catch(()=>{});
  const order=r=>r.kind==='raw'?5:r.kind==='drive'?4:r.kind==='live'?2:r.check?3:r.tag?1:0;
  rows.sort((a,b)=>order(a)-order(b));
  const sum=(list)=>list.reduce((total,r)=>total+(r.files?.length||1),0);
@@ -144,9 +158,10 @@ async function init(){
   const files=sum(visible.filter(r=>r.files)),clips=visible.filter(r=>r.reel).length;
   $('count').textContent=[f,c&&categories[c][0],clips&&clips+' video',files&&(visible.length-clips)+' çekim grubu · '+files+' dosya'].filter(Boolean).join(' · ')||'Sonuç yok';
   $('hint').textContent=modes[mode][2];
+  $('photoList').href='./influencer.html?v=33'+(f&&photoFamilies.has(f)?'&koleksiyon='+encodeURIComponent(f):'');
   $('related').hidden=!f;
   $('related').textContent=f+' fotoğrafları →';
-  $('related').href='./?v=32&koleksiyon='+encodeURIComponent(f);
+  $('related').href='./?v=33&koleksiyon='+encodeURIComponent(f);
   $('blank').hidden=visible.length>0;
   $('films').replaceChildren(...visible.map(row=>card(row,categories)));
   const url=new URL(location.href);

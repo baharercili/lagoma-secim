@@ -189,10 +189,14 @@ function cardFooter(card,x){
 function setVideoLink(){
  const selected=lucea?'Lucea':$('family').value;
  const a=$('videoList');
+ const showPhotos=photoFamilies.has(selected);
+ $('photoList').href='./influencer.html?v=33'+(showPhotos?'&koleksiyon='+encodeURIComponent(selected):'');
+ $('photoList').textContent=showPhotos?selected+' influencer fotoğrafları':'Influencer fotoğrafları';
  const family=videoFamilies.has(selected)?selected:'';
- a.href='./videolar.html?v=32'+(family?'&koleksiyon='+encodeURIComponent(family):'');
+ a.href='./videolar.html?v=33'+(family?'&koleksiyon='+encodeURIComponent(family):'');
  a.textContent=family?family+' videoları':'Influencer videoları';
 }
+const photoFamilies=new Set(['Avina','Bianca','Cosmos','Delta','Ganos','Harmonia','Helsinki','Lirya','Lucea','Mercan','Rattan','Velora']);
 const videoFamilies=new Set(['Alaca','Avina','Bianca','Cosmos','Delta','Ganos','Harmonia','Helsinki','Lirya','Lucea','Mercan','Pena','Rattan','Tigris','Velora']);
 function restoreFamily(){
  const requested=params.get('koleksiyon');
