@@ -460,3 +460,39 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .compactCard .placement button{min-height:36px}
  .compactCard .revTools button{min-height:48px}
 }
+
+/* The fourth action on the product status row keeps the card compact. */
+.placement:has(.makeCover){grid-template-columns:1.18fr .66fr 1fr 1.17fr}
+.placement .makeCover{color:var(--forest);font-weight:600}
+.placement .makeCover[aria-pressed=true],.lucea .makeCover[aria-pressed=true]{color:#fff;background:var(--forest)}
+.lucea .makeCover{width:100%;margin-top:6px;color:var(--forest);font-size:14px}
+#coverDialog{width:min(425px,94vw);padding:22px}
+#coverDialog .coverHead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+#coverPhoto{width:70px;height:82px;object-fit:contain;background:#eeece6;border-radius:8px}
+#coverDialog h2{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.025em}
+#coverDialog label{display:block;margin:13px 0 5px;font-weight:550;font-size:14px}
+#coverDialog select{width:100%;text-overflow:ellipsis}
+#coverDialog select:disabled{opacity:1;color:#534f47;background:#eeece6}
+#coverDialog p{font-size:14px;line-height:1.4;margin:12px 0 0;color:var(--muted)}
+#coverDialog #coverName{margin-top:5px}
+#coverDialog #coverReplace,#coverDialog #coverError{color:var(--red);font-weight:550}
+#coverReplace:empty{display:none}
+.coverActions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.coverActions button{font-size:14px}
+#coverWarning button{margin-left:8px}
+@media(min-width:761px) and (max-width:1020px){
+ .library #modes:has(#covers:not([hidden])){max-width:355px}
+ .library #modes:has(#covers:not([hidden])) button{white-space:normal;line-height:1.15;padding-inline:3px;font-size:13px}
+}
+@media(max-width:760px){
+ #modes:has(#covers:not([hidden])) button{white-space:nowrap;padding-inline:1px;flex:1 0 auto}
+ #modes .modeCount{display:block;font-variant-numeric:tabular-nums;margin-top:2px}
+}
+@media(max-width:355px){
+ #modes:has(#covers:not([hidden])){gap:1px}
+ #modes:has(#covers:not([hidden])) button{font-size:11px}
+}
+@media(max-width:400px){
+ #modalStatus .placement button{font-size:13px;padding-inline:1px}
+ #coverDialog{padding:16px}
+}

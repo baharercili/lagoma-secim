@@ -74,7 +74,7 @@ const album=(()=>{
   $('summary').textContent=parts.join(' · ');
  }
  function face(list){
-  return list.find(x=>x.code===selected.get(groupId(x)))||list[0]
+  return list.find(x=>x.code===selected.get(groupId(x)))||list.find(coverPicker.selected)||list[0]
  }
  function strip(x,list,modal){
   const div=node('div','room');
@@ -117,6 +117,7 @@ const album=(()=>{
    b.onclick=()=>savePlace(x,key);
    el.append(b)
   }
+  if(coverPicker.eligible(x))el.append(coverPicker.button(x));
   return el
  }
  function decorate(el,x,list){
