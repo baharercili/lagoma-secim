@@ -830,19 +830,6 @@
   {
    "kind": "instagram",
    "products": [
-    "helsinki"
-   ],
-   "label": "Yemek ve çalışma alanı",
-   "id": "DWGne28sN8F",
-   "tag": false,
-   "check": "",
-   "date": "",
-   "creator": "@balikeremguney",
-   "reel": "https://www.instagram.com/balikeremguney/reel/DWGne28sN8F/"
-  },
-  {
-   "kind": "instagram",
-   "products": [
     "coswal"
    ],
    "label": "Modüler vitrin kurulumu",
@@ -1515,30 +1502,6 @@
      "url": "https://drive.google.com/file/d/1aRs4wjB_L1tRejgRGXbRBLkIZuT4ewlB/view?usp=drivesdk",
      "title": "c8c22aae-1c0…9cac.mp4",
      "bytes": 4905446,
-     "folder": "Reels"
-    }
-   ]
-  },
-  {
-   "kind": "drive",
-   "products": [
-    "helsinki"
-   ],
-   "label": "Ürün çekimi",
-   "id": "A010",
-   "creator": "Bali G.",
-   "sku": "6010-01",
-   "files": [
-    {
-     "url": "https://drive.google.com/file/d/1v425c80Uvugu2C3GNS2Noe1TjjH1cOXE/view?usp=drivesdk",
-     "title": "5dcdb445-357…7f84.mp4",
-     "bytes": 8437274,
-     "folder": "Reels"
-    },
-    {
-     "url": "https://drive.google.com/file/d/1i5iSIMG2IlOc-eu1Euni5_UdhktlvCMd/view?usp=drivesdk",
-     "title": "80006eb4-cfb…2e63.mp4",
-     "bytes": 3455974,
      "folder": "Reels"
     }
    ]
