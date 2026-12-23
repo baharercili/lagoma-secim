@@ -8,15 +8,15 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://lagoma.com https://cdn.shopify.com; connect-src 'self' https://lagoma.com https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=29.1">
-<script src="./library.js?v=29" defer></script>
-<script src="./eksik.js?v=29" defer></script>
-<script src="./kapak.js?v=29" defer></script>
-<script src="./gallery.js?v=29" defer></script>
-<script src="./download.js?v=29" defer></script>
-<script src="./revision.js?v=29" defer></script>
-<script src="./audit.js?v=29" defer></script>
-<script src="./app.js?v=29" defer></script>
+<link rel="stylesheet" href="./style.css?v=30">
+<script src="./library.js?v=30" defer></script>
+<script src="./eksik.js?v=30" defer></script>
+<script src="./kapak.js?v=30" defer></script>
+<script src="./gallery.js?v=30" defer></script>
+<script src="./download.js?v=30" defer></script>
+<script src="./revision.js?v=30" defer></script>
+<script src="./audit.js?v=30" defer></script>
+<script src="./app.js?v=30" defer></script>
 </head>
 <body>
 <div id="app">
@@ -24,19 +24,19 @@
   <div class="top"><b class="brand">LAGOMA</b><span id="status" role="status">Görseller hazırlanıyor…</span></div>
   <div class="title">
    <nav aria-label="Görsel listeleri" class="lists">
-    <a id="normalList" href="./?v=29">Styling seçimi</a>
-    <a id="inspirationList" href="./?v=29&amp;sekme=ilham">İlham görselleri</a>
-    <a id="missingList" href="./?v=29&amp;sekme=eksik">Styling eksikleri</a>
-    <a id="luceaList" href="./?v=29&amp;sekme=lucea">Lucea</a>
-    <a id="wowList" href="./?v=29&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
-    <a id="revisionList" href="./?v=29&amp;sekme=revize">Revize edilecek</a>
-    <a id="cutoutList" href="./?v=29&amp;sekme=dekupe">Dekupe denetimi</a>
+    <a id="normalList" href="./?v=30">Styling seçimi</a>
+    <a id="inspirationList" href="./?v=30&amp;sekme=ilham">İlham görselleri</a>
+    <a id="missingList" href="./?v=30&amp;sekme=eksik">Styling eksikleri</a>
+    <a id="luceaList" href="./?v=30&amp;sekme=lucea">Lucea</a>
+    <a id="wowList" href="./?v=30&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
+    <a id="revisionList" href="./?v=30&amp;sekme=revize">Revize edilecek</a>
+    <a id="cutoutList" href="./?v=30&amp;sekme=dekupe">Dekupe denetimi</a>
    </nav>
    <h1 id="pageTitle">Styling seçimi</h1>
    <nav id="luceaGalleries" aria-label="Lucea galerileri" hidden>
-    <a id="renk" href="./?v=29&amp;sekme=lucea">Renkler <span>31</span></a>
-    <a id="katalog" href="./?v=29&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
-    <a id="takimlar" href="./?v=29&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
+    <a id="renk" href="./?v=30&amp;sekme=lucea">Renkler <span>31</span></a>
+    <a id="katalog" href="./?v=30&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
+    <a id="takimlar" href="./?v=30&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
    </nav>
    <p id="summary">Mekân fotoğrafları</p>
    <p id="wowIntro">Instagram, ana sayfa ve blog için öne çıkan kareleri <strong>✦ WOW</strong> ile işaretle.</p>
@@ -100,11 +100,9 @@
 </div>
 <dialog id="coverDialog" aria-labelledby="coverTitle">
  <div class="coverHead"><img id="coverPhoto" alt=""><div><h2 id="coverTitle">Ürün kapağı seç</h2><p id="coverName"></p></div></div>
- <label for="coverProduct">Ürün</label><select id="coverProduct"></select>
- <label for="coverVariant">Renk veya seçenek</label><select id="coverVariant"></select>
  <p id="coverReplace" role="status"></p><p>Seçimin ortak galeriye kaydedilir. Mağazada otomatik yayımlanmaz.</p>
  <p class="warning" id="coverError" role="status"></p>
- <div class="coverActions"><button id="coverCancel" type="button">Vazgeç</button><button class="main" type="button" id="coverSave">Kapak yap</button></div>
+ <div class="coverActions"><button id="coverCancel" type="button">Vazgeç</button><button class="main" type="button" id="coverSave">Kapağı değiştir</button></div>
 </dialog>
 <template id="card"><article>
  <div class="frame">

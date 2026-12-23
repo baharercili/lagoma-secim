@@ -329,7 +329,7 @@ $('undo').onclick=()=>{const prev=historyStack.pop();if(!prev)return;save(prev.c
 const reset=()=>{shown=lucea?data.length:48;draw();window.scrollTo(0,0)};
 for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
 $('family').onchange=reset;$('model').onchange=reset;$('q').oninput=reset;$('more').onclick=()=>{shown+=48;draw()};
-function retry(){if(auditPage)return revisions.sync();if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync();coverPicker.sync()}
+function retry(){if(auditPage){coverPicker.sync();return revisions.sync()}if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync();coverPicker.sync()}
 $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});

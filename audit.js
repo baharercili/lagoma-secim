@@ -1,6 +1,6 @@
 'use strict';
 const cutouts=(()=>{
- const statuses={all:'Tümü',pending:'Bekleyen',error:'Hatalı',ok:'Sorunsuz'};
+ const statuses={all:'Tümü',pending:'Bekleyen',error:'Hatalı',ok:'Sorunsuz',covers:'Kapaklar'};
  const buttons=new Map();
  let filter='all';
  function state(x){
@@ -35,12 +35,18 @@ const cutouts=(()=>{
    viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2
   }
  }
+ function refreshCover(x){
+  const info=$('auditInfo'),previous=info.querySelector('.makeCover');
+  if(previous)previous.replaceWith(coverPicker.button(x));
+  else info.prepend(coverPicker.button(x))
+ }
  function detail(x){
   const box=$('auditInfo');
   const plus=node('button','shade');
   plus.onclick=()=>magnify(plus,plus.getAttribute('aria-pressed')!=='true');
   magnify(plus,false);
   box.replaceChildren(plus,link(x.full,'Tam boy aç'));
+  refreshCover(x);
   if(x.surface==='Şeffaf'){
    const dark=node('button','shade','Koyu fon');
    const update=()=>dark.setAttribute('aria-pressed',String($('canvasBox').classList.contains('dark')));
@@ -55,6 +61,7 @@ const cutouts=(()=>{
   $('modalStatus').replaceChildren(sources(x))
  }
  async function load(){
+  if(params.get('secim')==='kapak')filter='covers';
   $('app').classList.add('audit');
   const viewport=node('div','');viewport.id='auditViewport';
   $('canvasBox').before(viewport);viewport.append($('canvasBox'));
@@ -104,6 +111,7 @@ const cutouts=(()=>{
   el.querySelector('.caption span').textContent=x.surface;
   el.querySelector('.caption span:last-child').textContent=x.code;
   revisions.card(el,x);
+  el.querySelector('.revTools').append(coverPicker.button(x));
   el.append(sources(x));
   return el
  }
@@ -112,11 +120,13 @@ const cutouts=(()=>{
   const f=$('family').value,surface=$('model').value,q=fold($('q').value);
   const all=data.filter(x=>(!f||x.family===f)&&(!surface||x.surface===surface)&&
    (!q||x.search.includes(q)||revisions.get(x).marks.some(m=>fold(m.note).includes(q))));
-  const lists={all,pending:[],error:[],ok:[]};
+  const lists={all,pending:[],error:[],ok:[],covers:all.filter(coverPicker.selected)};
   for(const x of all)lists[state(x)].push(x);
   for(const [k,b] of buttons){
-   b.textContent=statuses[k]+' '+(revisions.ready||k==='all'?lists[k].length:'…');
-   b.disabled=!revisions.ready&&k!=='all';
+   const ready=k==='covers'?coverPicker.ready():k==='all'||revisions.ready;
+   const count=node('span','modeCount',ready?String(lists[k].length):'…');
+   b.replaceChildren(statuses[k]+' ',count);
+   b.disabled=!ready;
    b.setAttribute('aria-pressed',String(filter===k))
   }
   view=lists[filter];
@@ -126,5 +136,5 @@ const cutouts=(()=>{
   $('empty').textContent=filter==='error'&&!q&&!surface&&!f?'Henüz hatalı olarak işaretlenen görsel yok.':'Bu filtreye uygun görsel bulunamadı.';
   $('empty').hidden=!!view.length
  }
- return {load,draw,detail}
+ return {load,draw,detail,refreshCover}
 })();

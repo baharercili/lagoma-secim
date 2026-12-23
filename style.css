@@ -365,8 +365,17 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 .auditState.ok{color:white;background:var(--forest)}
 .audit .caption{margin:0;padding-bottom:6px}
 .audit .variant{font-size:14px;color:var(--muted);margin-bottom:6px;flex:1}
-.audit .revTools .markArea{grid-column:1/-1}
-.audit #revisionBox .revTools .markArea{grid-column:auto}
+.audit .revTools .makeCover,.audit #auditInfo .makeCover{font-size:14px;font-weight:610;color:var(--forest);background:#f0f5ee;border-color:#b8cdbf}
+.audit .revTools .makeCover:hover,.audit #auditInfo .makeCover:hover{border-color:var(--forest)}
+.audit .revTools .makeCover[aria-pressed=true],.audit #auditInfo .makeCover[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.audit #auditInfo .makeCover{padding:6px 11px;min-height:36px}
+@media(max-width:760px){
+ #auditModes .modeCount{display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+ #auditModes.pair{gap:2px}
+}
+@media(max-width:365px){
+ #app #auditModes button{font-size:11px;padding-inline:0}
+}
 .audit .revFlag{color:var(--red);border-color:#d9c2c1}
 .audit .revFlag[aria-pressed=true],#auditModes [data-state=error][aria-pressed=true]{background:var(--red);border-color:var(--red)}
 #auditModes [data-state=ok][aria-pressed=true]{background:var(--forest)}
@@ -463,16 +472,13 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 
 /* The fourth action on the product status row keeps the card compact. */
 .placement:has(.makeCover){grid-template-columns:1.31fr .53fr 1fr 1.17fr}
-.placement .makeCover{color:var(--forest);font-weight:600}
-.placement .makeCover[aria-pressed=true],.lucea .makeCover[aria-pressed=true]{color:#fff;background:var(--forest)}
+.placement .makeCover,.compactCard .placement .makeCover{color:var(--forest);font-weight:620;background:#fbfdf8;box-shadow:inset 0 0 0 1px #b8cdbf}
+.placement .makeCover[aria-pressed=true],.compactCard .placement .makeCover[aria-pressed=true],.lucea .makeCover[aria-pressed=true]{color:#fff;background:var(--forest)}
 .lucea .makeCover{width:100%;margin-top:6px;color:var(--forest);font-size:14px}
 #coverDialog{width:min(425px,94vw);padding:22px}
 #coverDialog .coverHead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 #coverPhoto{width:70px;height:82px;object-fit:contain;background:#eeece6;border-radius:8px}
 #coverDialog h2{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.025em}
-#coverDialog label{display:block;margin:13px 0 5px;font-weight:550;font-size:14px}
-#coverDialog select{width:100%;text-overflow:ellipsis}
-#coverDialog select:disabled{opacity:1;color:#534f47;background:#eeece6}
 #coverDialog p{font-size:14px;line-height:1.4;margin:12px 0 0;color:var(--muted)}
 #coverDialog #coverName{margin-top:5px}
 #coverDialog #coverReplace,#coverDialog #coverError{color:var(--red);font-weight:550}

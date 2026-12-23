@@ -3,13 +3,13 @@
 const coverPicker=(()=>{
  const rows=new Map(), options=new Map(), chosen=new Map();
  const byCode=new Map(), defaults=new Map();
- let products=[],loading=false,saving=false,error='',pending;
- const active=()=>!inspiration&&!auditPage&&params.get('sekme')!=='eksik';
+ let products=[],loading=false,saving=false,error='';
+ const active=()=>!inspiration&&params.get('sekme')!=='eksik';
  const key=x=>x.copy||x.code;
  const multiple=x=>/^\d+ (üründe|seçenekte)/.test(x.desc||'');
  const picked=x=>chosen.get(key(x));
  const selected=x=>!!picked(x);
- const eligible=x=>active()&&x.kind!=='ref'&&/^[LG]\d{4}$/.test(x.code);
+ const eligible=x=>active()&&x.kind!=='ref'&&(auditPage?/^D[0-9A-F]{8}$/:/^[LG]\d{4}$/).test(x.code);
  const label=id=>{const t=options.get(id);return t?t.name+' · '+t.label:''};
  function index(catalog){
   // Mirror the styling gallery's finish names. Variant IDs stay as listed by the shop.
@@ -21,7 +21,10 @@ const coverPicker=(()=>{
   }
   for(const x of data){
    byCode.set(x.code,x);
-   if(options.has(x.cover)&&!multiple(x))defaults.set(key(x),x.cover)
+   if(auditPage){
+    const ids=new Set(x.sources.map(s=>new URL(s.href,'https://lagoma.com').searchParams.get('variant')).filter(id=>options.has(id)));
+    if(ids.size===1)defaults.set(key(x),[...ids][0])
+   }else if(options.has(x.cover)&&!multiple(x))defaults.set(key(x),x.cover)
   }
  }
  function apply(list){
@@ -52,7 +55,8 @@ const coverPicker=(()=>{
   if(!synced)return;
   draw();
   if(dlg.open&&current){
-   if(library)album.modal(current);
+   if(auditPage)cutouts.refreshCover(current);
+   else if(library)album.modal(current);
    else modal(current);
    $('pos').textContent=view.includes(current)?(view.indexOf(current)+1)+' / '+view.length:'—'
   }
@@ -71,55 +75,15 @@ const coverPicker=(()=>{
   }catch{error='Kapak seçimleri güncellenemedi.';changed=true}
   finally{loading=false;if(changed)repaint()}
  }
- const available=x=>products.filter(p=>x.family.includes(p.family)||x.family.includes('Diğer sayfalar'));
- function suggest(x,items){
-  if(multiple(x))return [];
-  const id=defaults.get(key(x)),exact=options.get(id);
-  if(exact)return [exact.id,id];
-  const models={'Orta Sehpa I':53,'Orta Sehpa II':54,'Yan Sehpa':55,'Orta I + Orta II':121,'Orta I + Yan':122,'Orta II + Yan':123,'Üçlü takım':95};
-  const luceaModel=x.family.includes('Lucea')&&models[x.model];
-  const same=new Set(data.filter(y=>y.title===x.title&&y.cover).map(y=>options.get(y.cover)?.id).filter(Boolean));
-  const hint=luceaModel||(same.size===1?[...same][0]:null);
-  const p=items.find(t=>t.id===hint)||items.find(t=>fold(t.name)===fold(x.title))||(items.length===1?items[0]:null);
-  if(!p)return [];
-  const ids=Object.keys(p.options);
-  const variant=ids.length===1?ids[0]:ids.find(v=>fold(p.options[v])===fold((x.desc||'').replace(' (orijinal ton)','')));
-  return [p.id,variant]
- }
- function open(x){
-  if(saving||!products.length)return;
-  const selectedRow=picked(x),items=available(x),[pid,vid]=suggest(x,items);
-  const pop=$('coverDialog'),product=$('coverProduct'),variant=$('coverVariant'),action=$('coverSave');
-  const selectedProduct=options.get(selectedRow?.variant);
-  $('coverTitle').textContent=selectedRow?'Kapak seçimini kaldır':'Ürün kapağı seç';
+ // Ask only when replacing a shared cover already selected for this option.
+ function replace(x,old){
+  const pop=$('coverDialog');
+  $('coverTitle').textContent='Kapak değiştirilsin mi?';
   $('coverPhoto').src=x.src;$('coverPhoto').alt=x.title;
-  $('coverName').textContent=x.code+' · '+x.title;
+  $('coverName').textContent=label(old.variant)||x.title;
   $('coverError').textContent='';
-  product.replaceChildren(new Option('Ürün seç',''));
-  for(const t of items)product.add(new Option(t.name,String(t.id)));
-  product.value=String(selectedProduct?.id||pid||(items.length===1?items[0].id:''));
-  const update=()=>{
-   const id=variant.value,old=rows.get(id);
-   pending={variant:id,version:old?.version||0,code:selectedRow?'':x.code};
-   const other=old?.code&&!selectedRow?old.code:'';
-   $('coverReplace').textContent=other?'Bu seçim '+other+' yerine geçecek.':'';
-   action.disabled=!id||saving;
-   action.textContent=selectedRow?'Seçimi kaldır':other?'Kapağı değiştir':'Kapak yap'
-  };
-  const fill=preferred=>{
-   const p=items.find(t=>String(t.id)===product.value);
-   const names=Object.entries(p?.options||{});
-   variant.replaceChildren(new Option('Renk veya seçenek seç',''));
-   for(const [id,title] of names)variant.add(new Option(title,id));
-   variant.value=preferred||(names.length===1?names[0][0]:'');
-   variant.disabled=!!selectedRow||names.length<2||saving;
-   update()
-  };
-  product.disabled=!!selectedRow||items.length===1||saving;
-  product.onchange=()=>fill();
-  variant.onchange=update;
-  fill(selectedRow?.variant||vid);
-  action.onclick=()=>save(pending);
+  $('coverReplace').textContent=x.code+' fotoğrafı '+old.code+' yerine kapak olacak.';
+  $('coverSave').onclick=()=>save({variant:old.variant,version:old.version,code:x.code});
   $('coverCancel').onclick=()=>pop.close();
   pop.oncancel=e=>{if(saving)e.preventDefault()};
   pop.showModal()
@@ -160,20 +124,21 @@ const coverPicker=(()=>{
  }
  function button(x){
   const b=document.createElement('button'),row=picked(x);
-  const variant=multiple(x)?undefined:defaults.get(key(x)),target=row?.variant||variant;
+  const variant=row?.variant||(!multiple(x)&&defaults.get(key(x)))||'photo:'+x.code;
+  const name=label(variant);
   b.className='makeCover';b.type='button';
   b.textContent=row?'✓ Kapak':'Kapak yap';
-  b.title=(row?'Kapak seçimini kaldır':'Ürün kapağı olarak seç')+(target?' · '+label(target):'')+'. Mağazayı değiştirmez.';
+  b.title=(row?'Kapak seçimini kaldır':'Ürün kapağı olarak seç')+(name?' · '+name:'')+'. Mağazayı değiştirmez.';
   b.setAttribute('aria-pressed',String(!!row));
   b.setAttribute('aria-label',x.code+' · '+b.textContent+' · '+b.title);
   b.disabled=!products.length||saving;
   b.onclick=()=>{
    if(saving)return;
    const old=rows.get(variant);
-   if(!row&&variant&&!old?.code){
-    b.disabled=true;
-    save({variant,code:x.code,version:old?.version||0})
-   }else open(x)
+   if(!row&&old?.code)return replace(x,old);
+   b.disabled=true;
+   b.textContent='Kaydediliyor…';
+   save({variant,code:row?'':x.code,version:old?.version||0})
   };
   return b
  }
