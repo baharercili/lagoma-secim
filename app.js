@@ -13,7 +13,7 @@ const teams=gallery==='takimlar';
 const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes','homes'];
 let lib,hasText=false;
 if(library&&!wowPage&&!revisionPage)modes.push('reviewWow');
-if(coverPicker.active())modes.push('covers');
+if(coverPicker.active())modes.push('covers','banners');
 
 const fold=s=>s.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const key='lagoma-secim:1:', records=new Map(), shared=new Map(), historyStack=[];
@@ -206,10 +206,11 @@ function draw(){
  }
  if(library)all=album.bySite(all);
  const lists={all,homes:all.filter(x=>revisions.get(x).realHome),pending:all.filter(x=>wowPage?mine(x.code).wow:library?!album.accepted(x):!mine(x.code).choice),keep:all.filter(x=>library?album.accepted(x):mine(x.code).choice==='k'),notes:all.filter(x=>revisions.notes(x).length)};
- if(coverPicker.active())lists.covers=all.filter(coverPicker.selected);
+ if(coverPicker.active()){lists.covers=all.filter(coverPicker.selected);lists.banners=bannerPicker.list(all)}
  if(library)lists.reviewWow=all.filter(x=>stats(x).wows);
  if(library&&lib.grouping){
-  for(const k of modes)if(k!=='covers')lists[k]=album.filter(lists[k],lib.grouping);
+  for(const k of modes)if(k!=='covers'&&k!=='banners')lists[k]=album.filter(lists[k],lib.grouping);
+  if(lists.banners)lists.banners=bannerPicker.list(lists.all);
   if(lists.covers)lists.covers=lists.all.filter(coverPicker.selected)
  }
  if(library&&!wowPage&&!revisionPage)album.summary(lib.grouping?lists[mode]:base);
@@ -217,7 +218,7 @@ function draw(){
  view=grouped.flat();
  for(const k of modes){
   $(k).setAttribute('aria-pressed',String(k===mode));
-  const modeName=({covers:'Kapaklar',homes:'Gerçek ev',pending:wowPage?'Benimkiler':'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar',reviewWow:'✦ WOW'})[k];
+  const modeName=({covers:'Kapaklar',banners:'Bannerlar',homes:'Gerçek ev',pending:wowPage?'Benimkiler':'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar',reviewWow:'✦ WOW'})[k];
   const count=library&&!revisionPage?album.count(lists[k]):lists[k].length;
   if($(k).parentElement===$('modes')&&coverPicker.active()){
    const number=document.createElement('span');number.className='modeCount';number.textContent=count;
@@ -226,6 +227,7 @@ function draw(){
  }
  $('homes').disabled=!revisions.ready;
  $('covers').hidden=!coverPicker.active();$('covers').disabled=!coverPicker.ready();
+ $('banners').hidden=!coverPicker.active();$('banners').disabled=!bannerPicker.ready();
  $('undo').disabled=!historyStack.length;
  const cards=document.createDocumentFragment();
  for(const code in wowButtons)delete wowButtons[code];
@@ -238,7 +240,7 @@ function draw(){
   if(library){lib.card(el,x);album.decorate(el,x,list)}
   if(lucea){
    getPart('.name').textContent=x.model;
-   if(coverPicker.eligible(x))getPart('.pick').after(coverPicker.button(x));
+   if(coverPicker.eligible(x))getPart('.pick').after(bannerPicker.actions(x));
    if(teams){
     const series=document.createElement('div');series.className='series';
     series.textContent=[x.series+' seri',x.palette,x.ref].filter(Boolean).join(' · ');
@@ -259,7 +261,8 @@ function draw(){
  if(library)$('empty').textContent='Bu filtrelere uygun kayıt bulunamadı.';
  if(revisionPage&&!base.length)$('empty').textContent='Henüz revize edilecek fotoğraf yok. Fotoğraf kartındaki “Revize edilecek” düğmesine dokun veya bir bölgeye not ekle.';
  if(wowPage)$('empty').textContent=q||f||mode!=='all'?'Bu filtreye uygun WOW seçimi yok.':'Henüz öncelikli kare yok. Styling seçimi veya Lucea sekmesinde fotoğrafın sol üstündeki ✦ WOW düğmesine dokun.';
- if(mode==='covers'&&!view.length)$('empty').textContent=coverPicker.ready()?'Bu görünümde seçilmiş kapak yok. Fotoğrafın altındaki “Kapak yap” düğmesini kullanabilirsin.':'Kapaklar yükleniyor…';
+ if(mode==='banners'&&!view.length)$('empty').textContent=bannerPicker.ready()?'Bu görünümde banner yok. Fotoğrafın altındaki “Banner” düğmesiyle ekleyebilirsin.':'Bannerlar yükleniyor…';
+ else if(mode==='covers'&&!view.length)$('empty').textContent=coverPicker.ready()?'Bu görünümde seçilmiş kapak yok. Fotoğrafın altındaki “Kapak yap” düğmesini kullanabilirsin.':'Kapaklar yükleniyor…';
  else if(lucea)$('empty').textContent='Bu filtrelere uygun kayıt bulunamadı.';
  $('empty').hidden=view.length>0;$('more').hidden=grouped.length<=shown
 }
@@ -329,7 +332,7 @@ $('undo').onclick=()=>{const prev=historyStack.pop();if(!prev)return;save(prev.c
 const reset=()=>{shown=lucea?data.length:48;draw();window.scrollTo(0,0)};
 for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
 $('family').onchange=reset;$('model').onchange=reset;$('q').oninput=reset;$('more').onclick=()=>{shown+=48;draw()};
-function retry(){if(auditPage){coverPicker.sync();return revisions.sync()}if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync();coverPicker.sync()}
+function retry(){bannerPicker.sync();if(auditPage){coverPicker.sync();return revisions.sync()}if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync();coverPicker.sync()}
 $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
@@ -400,6 +403,7 @@ async function start(){
   $('model').hidden=false;
  }else for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
  if(coverPicker.active()&&params.get('secim')==='kapak')mode='covers';
+ if(coverPicker.active()&&params.get('secim')==='banner')mode='banners';
  const code=(params.get('kod')||'').toUpperCase();
  if(/^[LPG][0-9]{4}$/.test(code)&&data.some(x=>x.code===code)){$('q').value=code;mode='all'}
  $('summary').textContent='Ortak seçimler yükleniyor…';

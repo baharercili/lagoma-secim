@@ -144,7 +144,7 @@ const coverPicker=(()=>{
  }
  function modal(x){
   $('modalStatus').replaceChildren();
-  if(eligible(x))$('modalStatus').append(button(x))
+  if(eligible(x))$('modalStatus').append(bannerPicker.actions(x))
  }
  return {sync,button,selected,eligible,active,modal,ready:()=>products.length>0}
 })();

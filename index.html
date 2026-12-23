@@ -8,15 +8,16 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://lagoma.com https://cdn.shopify.com; connect-src 'self' https://lagoma.com https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=30">
-<script src="./library.js?v=30" defer></script>
-<script src="./eksik.js?v=30" defer></script>
-<script src="./kapak.js?v=30" defer></script>
-<script src="./gallery.js?v=30" defer></script>
-<script src="./download.js?v=30" defer></script>
-<script src="./revision.js?v=30" defer></script>
-<script src="./audit.js?v=30" defer></script>
-<script src="./app.js?v=30" defer></script>
+<link rel="stylesheet" href="./style.css?v=31">
+<script src="./library.js?v=31" defer></script>
+<script src="./eksik.js?v=31" defer></script>
+<script src="./kapak.js?v=31" defer></script>
+<script src="./banner.js?v=31" defer></script>
+<script src="./gallery.js?v=31" defer></script>
+<script src="./download.js?v=31" defer></script>
+<script src="./revision.js?v=31" defer></script>
+<script src="./audit.js?v=31" defer></script>
+<script src="./app.js?v=31" defer></script>
 </head>
 <body>
 <div id="app">
@@ -24,19 +25,19 @@
   <div class="top"><b class="brand">LAGOMA</b><span id="status" role="status">Görseller hazırlanıyor…</span></div>
   <div class="title">
    <nav aria-label="Görsel listeleri" class="lists">
-    <a id="normalList" href="./?v=30">Styling seçimi</a>
-    <a id="inspirationList" href="./?v=30&amp;sekme=ilham">İlham görselleri</a>
-    <a id="missingList" href="./?v=30&amp;sekme=eksik">Styling eksikleri</a>
-    <a id="luceaList" href="./?v=30&amp;sekme=lucea">Lucea</a>
-    <a id="wowList" href="./?v=30&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
-    <a id="revisionList" href="./?v=30&amp;sekme=revize">Revize edilecek</a>
-    <a id="cutoutList" href="./?v=30&amp;sekme=dekupe">Dekupe denetimi</a>
+    <a id="normalList" href="./?v=31">Styling seçimi</a>
+    <a id="inspirationList" href="./?v=31&amp;sekme=ilham">İlham görselleri</a>
+    <a id="missingList" href="./?v=31&amp;sekme=eksik">Styling eksikleri</a>
+    <a id="luceaList" href="./?v=31&amp;sekme=lucea">Lucea</a>
+    <a id="wowList" href="./?v=31&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
+    <a id="revisionList" href="./?v=31&amp;sekme=revize">Revize edilecek</a>
+    <a id="cutoutList" href="./?v=31&amp;sekme=dekupe">Dekupe denetimi</a>
    </nav>
    <h1 id="pageTitle">Styling seçimi</h1>
    <nav id="luceaGalleries" aria-label="Lucea galerileri" hidden>
-    <a id="renk" href="./?v=30&amp;sekme=lucea">Renkler <span>31</span></a>
-    <a id="katalog" href="./?v=30&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
-    <a id="takimlar" href="./?v=30&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
+    <a id="renk" href="./?v=31&amp;sekme=lucea">Renkler <span>31</span></a>
+    <a id="katalog" href="./?v=31&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
+    <a id="takimlar" href="./?v=31&amp;sekme=lucea&amp;galeri=takimlar">Sehpa takımları <span>68</span></a>
    </nav>
    <p id="summary">Mekân fotoğrafları</p>
    <p id="wowIntro">Instagram, ana sayfa ve blog için öne çıkan kareleri <strong>✦ WOW</strong> ile işaretle.</p>
@@ -44,7 +45,7 @@
   </div>
  </div>
  <header hidden id="tools"><div class="wrap controls">
-  <div id="modes" class="pair" hidden><button id="pending" aria-pressed="true">Bekleyen</button><button id="keep" aria-pressed="false">Kalsın</button><button id="reviewWow" aria-pressed="false" hidden>WOW</button><button id="homes" aria-pressed="false">Gerçek ev</button><button id="covers" aria-pressed="false" hidden>Kapaklar</button></div>
+  <div id="modes" class="pair" hidden><button id="pending" aria-pressed="true">Bekleyen</button><button id="keep" aria-pressed="false">Kalsın</button><button id="reviewWow" aria-pressed="false" hidden>WOW</button><button id="homes" aria-pressed="false">Gerçek ev</button><button id="covers" aria-pressed="false" hidden>Kapaklar</button><button id="banners" aria-pressed="false" hidden>Bannerlar</button></div>
   <div id="auditModes" class="pair" role="group" aria-label="Denetim durumu" hidden></div>
   <select id="family" aria-label="Koleksiyon"><option value="">Tüm koleksiyonlar</option></select>
   <select id="model" aria-label="Lucea modeli" hidden><option value="">Tüm modeller</option></select>
@@ -59,7 +60,7 @@
   <button id="withText" aria-pressed="false" hidden>Promptlu</button>
   <button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
  </div></header>
- <main class="wrap"><p class="warning" id="coverWarning" role="status"></p><p hidden id="syncPlace" role="status"></p><p class="warning" id="revAlert" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
+ <main class="wrap"><p class="warning" id="bannerWarning" role="status"></p><p class="warning" id="coverWarning" role="status"></p><p hidden id="syncPlace" role="status"></p><p class="warning" id="revAlert" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
  <footer><button id="more" hidden>Daha fazla göster</button></footer>
  <dialog id="zoom" aria-labelledby="label">
   <div class="nav"><button id="prev" aria-label="Önceki">←</button><span id="pos"></span><button id="next" aria-label="Sonraki">→</button><button class="wow" id="wowZoom" aria-pressed="false" aria-keyshortcuts="W"><span aria-hidden="true">✦</span> WOW <span class="wowCount"></span></button><button id="close" aria-label="Kapat">✕</button></div>
@@ -103,6 +104,47 @@
  <p id="coverReplace" role="status"></p><p>Seçimin ortak galeriye kaydedilir. Mağazada otomatik yayımlanmaz.</p>
  <p class="warning" id="coverError" role="status"></p>
  <div class="coverActions"><button id="coverCancel" type="button">Vazgeç</button><button class="main" type="button" id="coverSave">Kapağı değiştir</button></div>
+</dialog>
+<dialog id="bannerDialog" aria-labelledby="bannerHeading">
+ <form id="bannerForm">
+  <header class="bannerHead">
+   <div><h2 id="bannerHeading">Banner bilgileri</h2><div id="bannerName"></div></div>
+   <button type="button" id="bannerClose" aria-label="Kapat">×</button>
+  </header>
+  <div class="bannerContent">
+   <div class="bannerView">
+    <div class="bannerSample" aria-label="Banner önizlemesi">
+     <img id="bannerImage" alt="">
+     <div class="bannerCopy">
+      <span id="sampleEyebrow"></span>
+      <strong id="sampleTitle"></strong>
+      <p id="sampleBody"></p>
+      <span id="sampleButton"></span>
+     </div>
+    </div>
+    <div class="sampleCaption">Önizleme</div>
+   </div>
+   <div class="bannerFields">
+    <label>Üst başlık<input name="eyebrow" maxlength="100" placeholder="Yeni koleksiyon"></label>
+    <label>Ana başlık<input name="title" maxlength="180" placeholder="Banner başlığı"></label>
+    <label>Açıklama<textarea name="body" maxlength="600" rows="3" placeholder="Kısa tanıtım metni"></textarea></label>
+    <div class="bannerOptions">
+     <label>Buton yazısı<input name="button" maxlength="60" placeholder="Koleksiyonu keşfet"></label>
+     <label>Renk<input name="color" type="color" value="#285544" aria-label="Buton rengi"></label>
+     <label>Sıra<input name="position" type="text" inputmode="numeric" maxlength="3" placeholder="1" pattern="[1-9][0-9]{0,2}" title="1 ile 999 arasında bir sayı gir"></label>
+    </div>
+    <label>Bağlantı<input name="href" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024" placeholder="/collections/addis veya https://…"></label>
+    <label>Görselin alternatif metni<input name="alt" maxlength="300" placeholder="Fotoğrafta ne görünüyor?"></label>
+   </div>
+  </div>
+  <p class="bannerHint">Alanlar isteğe bağlı. Taslak bağlantıyı açan herkese görünür. Mağazada otomatik yayımlanmaz.</p>
+  <p id="bannerError" class="warning" role="alert"></p>
+  <div class="bannerActions">
+   <button type="button" id="bannerRemove" hidden>Banner’dan çıkar</button>
+   <button type="button" id="bannerCancel">Vazgeç</button>
+   <button type="submit" id="bannerSave" class="main">Kaydet</button>
+  </div>
+ </form>
 </dialog>
 <template id="card"><article>
  <div class="frame">

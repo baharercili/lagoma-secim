@@ -1,6 +1,6 @@
 'use strict';
 const cutouts=(()=>{
- const statuses={all:'Tümü',pending:'Bekleyen',error:'Hatalı',ok:'Sorunsuz',covers:'Kapaklar'};
+ const statuses={all:'Tümü',pending:'Bekleyen',error:'Hatalı',ok:'Sorunsuz',covers:'Kapaklar',banners:'Bannerlar'};
  const buttons=new Map();
  let filter='all';
  function state(x){
@@ -47,6 +47,7 @@ const cutouts=(()=>{
   magnify(plus,false);
   box.replaceChildren(plus,link(x.full,'Tam boy aç'));
   refreshCover(x);
+  box.querySelector('.makeCover').after(bannerPicker.button(x));
   if(x.surface==='Şeffaf'){
    const dark=node('button','shade','Koyu fon');
    const update=()=>dark.setAttribute('aria-pressed',String($('canvasBox').classList.contains('dark')));
@@ -62,6 +63,7 @@ const cutouts=(()=>{
  }
  async function load(){
   if(params.get('secim')==='kapak')filter='covers';
+  if(params.get('secim')==='banner')filter='banners';
   $('app').classList.add('audit');
   const viewport=node('div','');viewport.id='auditViewport';
   $('canvasBox').before(viewport);viewport.append($('canvasBox'));
@@ -111,7 +113,7 @@ const cutouts=(()=>{
   el.querySelector('.caption span').textContent=x.surface;
   el.querySelector('.caption span:last-child').textContent=x.code;
   revisions.card(el,x);
-  el.querySelector('.revTools').append(coverPicker.button(x));
+  el.querySelector('.revTools').append(coverPicker.button(x),bannerPicker.button(x));
   el.append(sources(x));
   return el
  }
@@ -120,10 +122,10 @@ const cutouts=(()=>{
   const f=$('family').value,surface=$('model').value,q=fold($('q').value);
   const all=data.filter(x=>(!f||x.family===f)&&(!surface||x.surface===surface)&&
    (!q||x.search.includes(q)||revisions.get(x).marks.some(m=>fold(m.note).includes(q))));
-  const lists={all,pending:[],error:[],ok:[],covers:all.filter(coverPicker.selected)};
+  const lists={all,pending:[],error:[],ok:[],covers:all.filter(coverPicker.selected),banners:bannerPicker.list(all)};
   for(const x of all)lists[state(x)].push(x);
   for(const [k,b] of buttons){
-   const ready=k==='covers'?coverPicker.ready():k==='all'||revisions.ready;
+   const ready=k==='banners'?bannerPicker.ready():k==='covers'?coverPicker.ready():k==='all'||revisions.ready;
    const count=node('span','modeCount',ready?String(lists[k].length):'…');
    b.replaceChildren(statuses[k]+' ',count);
    b.disabled=!ready;

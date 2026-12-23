@@ -470,8 +470,10 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .compactCard .revTools button{min-height:48px}
 }
 
-/* The fourth action on the product status row keeps the card compact. */
-.placement:has(.makeCover){grid-template-columns:1.31fr .53fr 1fr 1.17fr}
+/* Editorial actions share a row below the three site statuses. */
+.placement:has(.makeBanner){grid-template-columns:repeat(6,minmax(0,1fr))}
+.placement:has(.makeBanner) button{grid-column:span 2}
+.placement:has(.makeBanner) :is(.makeCover,.makeBanner){grid-column:span 3}
 .placement .makeCover,.compactCard .placement .makeCover{color:var(--forest);font-weight:620;background:#fbfdf8;box-shadow:inset 0 0 0 1px #b8cdbf}
 .placement .makeCover[aria-pressed=true],.compactCard .placement .makeCover[aria-pressed=true],.lucea .makeCover[aria-pressed=true]{color:#fff;background:var(--forest)}
 .lucea .makeCover{width:100%;margin-top:6px;color:var(--forest);font-size:14px}
@@ -486,7 +488,7 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 .coverActions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .coverActions button{font-size:14px}
 #coverWarning button{margin-left:8px}
-@media(min-width:761px) and (max-width:1020px){
+@media(min-width:761px) and (max-width:950px){
  .library #modes:has(#covers:not([hidden])){max-width:355px}
  .library #modes:has(#covers:not([hidden])) button{white-space:normal;line-height:1.15;padding-inline:3px;font-size:13px}
 }
@@ -501,4 +503,92 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 @media(max-width:400px){
  #modalStatus .placement button{font-size:13px;padding-inline:1px}
  #coverDialog{padding:16px}
+}
+
+/* Banner choices and editor */
+.audit article .revTools .markArea{grid-column:1/-1}
+.editorialActions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.lucea .editorialActions button{margin:0;font-size:14px}
+.audit #auditInfo .makeBanner{min-height:36px;padding:6px 10px}
+#app .makeBanner{color:#754825;border-color:#d6bda5;background:#fff9f3;font-size:14px;font-weight:610}
+#app .compactCard .makeBanner{font-size:13px}
+#app .placement .makeBanner{box-shadow:inset 0 0 0 1px #d6bda5}
+#app .makeBanner:hover{background:#f9eddf}
+#app .makeBanner[aria-pressed=true]{background:#83532d;color:#fff;border-color:#83532d;box-shadow:none}
+#bannerDialog{padding:0;width:min(940px,95vw);max-height:93dvh;overscroll-behavior:contain;box-shadow:0 14px 65px #15110926}
+#bannerDialog::backdrop{background:#1f1c18aa}
+.bannerHead,.bannerActions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 24px;background:var(--bg)}
+.bannerHead{border-bottom:1px solid var(--rule)}
+.bannerHead h2{margin:0;font-size:22px;letter-spacing:-.035em}
+#bannerName{font-size:13px;color:var(--muted)}
+#bannerClose{border:none;background:transparent;font-size:26px;font-weight:400;line-height:1;padding:0}
+.bannerContent{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:24px;padding:20px 24px 14px}
+.bannerView,.bannerFields,.bannerOptions,.bannerFields label{min-width:0}
+.bannerView{position:sticky;top:10px}
+.bannerSample{display:grid;grid-template-columns:minmax(0,55%) minmax(0,45%);background:#f0ebe3;overflow:hidden;border-radius:10px;min-height:275px}
+#bannerImage{display:block;width:100%;height:100%;min-height:275px;max-height:410px;object-fit:cover}
+#app.audit ~ #bannerDialog #bannerImage{object-fit:contain}
+.bannerCopy{align-self:center;padding:16px;overflow-wrap:anywhere;font-size:12px;line-height:1.45}
+.bannerCopy>*{display:block;white-space:pre-wrap;margin:0}
+.bannerCopy>*:empty{display:none}
+.bannerCopy>*:not(:empty)+*{margin-top:10px}
+#sampleEyebrow{font-size:10px;letter-spacing:.08em;font-weight:650;text-transform:uppercase}
+#sampleTitle{font-size:clamp(17px,2vw,24px);letter-spacing:-.035em;font-weight:600;line-height:1.14}
+#sampleButton{width:fit-content;max-width:100%;font-size:12px;font-weight:600;padding:8px 12px;border-radius:30px}
+.sampleCaption{font-size:12px;color:var(--muted);margin-top:8px}
+.bannerFields{display:grid;gap:12px}
+.bannerFields label{display:grid;gap:4px;color:#49443d;font-size:13px;font-weight:600}
+.bannerFields :is(input,textarea){font:inherit;font-size:15px;font-weight:400;background:#fffefa;border:1px solid #d9d4ca;color:var(--ink);border-radius:8px;min-height:38px;min-width:0;max-width:none;width:100%;padding:8px 10px;margin:0;line-height:1.35}
+.bannerFields textarea{resize:vertical;min-height:64px}
+.bannerFields input[type=color]{height:38px;padding:4px;cursor:pointer}
+.bannerOptions{display:grid;grid-template-columns:minmax(0,1fr) 54px 62px;gap:10px}
+#bannerDialog .bannerHint,#bannerError{color:#6f695f;font-size:13px;margin:0;padding:0 24px 14px}
+#bannerError{color:var(--red)}
+.bannerActions{justify-content:flex-end;position:sticky;bottom:0;border-top:1px solid var(--rule);padding-block:12px}
+.bannerActions button{font-size:14px;min-height:40px}
+#bannerRemove{padding-inline:0;border-color:transparent;background:transparent;color:var(--red);margin-right:auto}
+@media(max-width:1220px){
+ #auditModes button,.library #modes:has(#banners:not([hidden])) button{white-space:normal;padding-inline:3px;font-size:13px;line-height:1.12}
+ #auditModes .modeCount,.library #modes .modeCount{display:block}
+}
+@media(min-width:761px) and (max-width:950px){
+ .library #modes:has(#banners:not([hidden])){max-width:357px}
+ .library #modes:has(#banners:not([hidden])) button{font-size:11.5px;padding-inline:1px}
+}
+@media(max-width:760px){
+ .bannerContent{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 16px}
+ .bannerView{position:static}
+ .bannerSample{min-height:0;grid-template-columns:44% 56%}
+ #bannerImage{min-height:125px;max-height:190px}
+ .bannerCopy{padding:12px}
+ .bannerCopy>*:not(:empty)+*{margin-top:6px}
+ .bannerHead,.bannerActions{padding:10px 16px}
+ .bannerFields :is(input,textarea){font-size:16px}
+ .bannerHead h2{font-size:19px}
+ .sampleCaption{display:none}
+ #bannerDialog .bannerHint,#bannerError{padding-inline:16px}
+ .bannerActions{gap:6px}
+ .bannerActions button{padding-inline:10px}
+}
+@media(max-width:450px){
+ #app .pair:is(#auditModes,#modes):has(#banners:not([hidden]),[data-state=banners]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:100%}
+ #app .pair:is(#auditModes,#modes) button{white-space:nowrap;font-size:12px;min-height:34px;padding:3px 0}
+ #app .pair:is(#auditModes,#modes) .modeCount{display:inline}
+ #app #modes:has(#reviewWow[hidden]):has(#banners:not([hidden])){display:flex;flex-wrap:wrap}
+ #app #modes:has(#reviewWow[hidden]) button{flex:1 1 30%}
+ #bannerRemove{font-size:12px;line-height:1.15}
+}
+
+@media(min-width:1440px){
+ .library .controls button,.library .controls .pair{flex-shrink:0}
+ .library .controls button{padding-inline:6px}
+ .library .controls #modes button,.library .controls #groupFilter button{padding-inline:5px}
+ .library .controls #siteFilter{min-width:122px}
+}
+@media(min-width:761px) and (max-width:1439px){
+ .library .controls #modes:has(#banners:not([hidden])) button{line-height:1.17;white-space:nowrap;padding-inline:4px}
+ .library #modes .modeCount{display:block}
+}
+@media(min-width:761px) and (max-width:950px){
+ .library .controls #modes:has(#banners:not([hidden])) button{padding-inline:1px}
 }

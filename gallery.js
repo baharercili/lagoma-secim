@@ -117,7 +117,7 @@ const album=(()=>{
    b.onclick=()=>savePlace(x,key);
    el.append(b)
   }
-  if(coverPicker.eligible(x))el.append(coverPicker.button(x));
+  if(coverPicker.eligible(x))el.append(coverPicker.button(x),bannerPicker.button(x));
   return el
  }
  function decorate(el,x,list){
