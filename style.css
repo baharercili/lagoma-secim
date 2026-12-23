@@ -462,7 +462,7 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 }
 
 /* The fourth action on the product status row keeps the card compact. */
-.placement:has(.makeCover){grid-template-columns:1.18fr .66fr 1fr 1.17fr}
+.placement:has(.makeCover){grid-template-columns:1.31fr .53fr 1fr 1.17fr}
 .placement .makeCover{color:var(--forest);font-weight:600}
 .placement .makeCover[aria-pressed=true],.lucea .makeCover[aria-pressed=true]{color:#fff;background:var(--forest)}
 .lucea .makeCover{width:100%;margin-top:6px;color:var(--forest);font-size:14px}
