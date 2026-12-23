@@ -592,3 +592,10 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 @media(min-width:761px) and (max-width:950px){
  .library .controls #modes:has(#banners:not([hidden])) button{padding-inline:1px}
 }
+
+/* Eight gallery destinations, including the video collection. */
+@media(max-width:760px){
+ .lists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 6px}
+ .lists a,.lists a:last-child{grid-column:auto;justify-content:center;text-align:center;line-height:1.2;min-height:42px}
+}
+@media(max-width:500px){.lists{grid-template-columns:1fr 1fr}.lists a,.lists a:last-child{min-height:36px;font-size:13px}}

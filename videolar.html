@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="theme-color" content="#faf9f6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://lagoma.com https://cdn.shopify.com; media-src https://lagoma.com https://cdn.shopify.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Lagoma · Influencer videoları</title>
+<link href="./style.css?v=32" rel="stylesheet">
+<link href="./videolar.css?v=32" rel="stylesheet">
+<script defer src="./videolar.js?v=32"></script>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><b class="brand">LAGOMA</b><span id="status" role="status">Videolar hazırlanıyor…</span></div>
+ <div class="title">
+  <nav aria-label="Görsel listeleri" class="lists">
+    <a id="normalList" href="./?v=32">Styling seçimi</a>
+    <a id="inspirationList" href="./?v=32&amp;sekme=ilham">İlham görselleri</a>
+    <a id="missingList" href="./?v=32&amp;sekme=eksik">Styling eksikleri</a>
+    <a id="luceaList" href="./?v=32&amp;sekme=lucea">Lucea</a>
+    <a id="wowList" href="./?v=32&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
+    <a id="revisionList" href="./?v=32&amp;sekme=revize">Revize edilecek</a>
+    <a id="cutoutList" href="./?v=32&amp;sekme=dekupe">Dekupe denetimi</a>
+    <a id="videoList" aria-current="page" href="./videolar.html?v=32">Influencer videoları</a>
+   </nav>
+  <h1>Influencer videoları</h1>
+  <p>Site durumu, 23 Aralık 2026’da ana sayfadaki 30 influencer videosuyla karşılaştırıldı.</p>
+ </div>
+</div>
+<header><div class="wrap">
+ <div id="views" aria-label="Video listeleri" role="group"></div>
+ <div class="find">
+  <select id="family" aria-label="Koleksiyon"><option value="">Tüm koleksiyonlar</option></select>
+  <select id="category" aria-label="Kategori"><option value="">Tüm kategoriler</option></select>
+  <input type="search" id="search" placeholder="Hesap, ürün veya dosya ara" aria-label="Hesap, ürün veya dosya ara">
+  <button id="clear" type="button">Sıfırla</button>
+ </div>
+</div></header>
+<main class="wrap">
+ <div class="readout">
+  <div><strong id="count" aria-live="polite"></strong><p id="hint"></p></div>
+  <a hidden id="related">Styling seçimi →</a>
+ </div>
+ <div id="films"></div>
+ <p id="blank" hidden>Eşleşme bulunamadı. Filtreleri değiştirerek tekrar deneyebilirsin.</p>
+ <noscript>Videoları görmek için JavaScript’i aç.</noscript>
+</main>
+<dialog id="player" aria-labelledby="playing">
+ <div class="bar"><strong id="playing"></strong><button id="close" aria-label="Videoyu kapat">Kapat ×</button></div>
+ <video controls playsinline preload="none"></video>
+ <p id="problem" hidden>Video açılamadı. Kaynak bağlantısını kullanabilirsin.</p>
+ <div id="links"></div>
+</dialog>
+</body>
+</html>

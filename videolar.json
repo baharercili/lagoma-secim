@@ -1,0 +1,2299 @@
+{
+ "products": {
+  "red": {
+   "name": "Harmonia Konsol · Bordo Mat Lake",
+   "family": "Harmonia",
+   "category": "k",
+   "url": "/products/harmonia-konsol-ahsap-cekmece-ve-kapak-metal-ayak?variant=46548583481398",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-konsol-kapak-bordo-cekmece-bordo-metal-ayak-140cm-bordo.png?v=1781104152&width=440",
+   "kind": "product"
+  },
+  "oak": {
+   "name": "Harmonia Konsol · Meşe",
+   "family": "Harmonia",
+   "category": "k",
+   "url": "/products/harmonia-konsol-ahsap-cekmece-ve-kapak-metal-ayak?variant=44840569831478",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-konsol-ahsap-mese-cekmece-mese-kapak-siyah-metal-ayak-1.webp?v=1690898670&width=440",
+   "kind": "product"
+  },
+  "black": {
+   "name": "Harmonia Konsol · Siyah Meşe",
+   "family": "Harmonia",
+   "category": "k",
+   "url": "/products/harmonia-konsol-ahsap-cekmece-ve-kapak-metal-ayak?variant=44840569864246",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-konsol-ahsap-siyah-mese-cekmece-siyah-mese-kapak-siyah-metal-ayak-1.webp?v=1760983005&width=440",
+   "kind": "product"
+  },
+  "walnut": {
+   "name": "Harmonia Konsol · Ceviz",
+   "family": "Harmonia",
+   "category": "k",
+   "url": "/products/harmonia-konsol-ahsap-cekmece-ve-kapak-metal-ayak?variant=44840569897014",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-konsol-ahsap-ceviz-cekmece-ceviz-kapak-siyah-metal-ayak-1.webp?v=1760983005&width=440",
+   "kind": "product"
+  },
+  "shelf": {
+   "name": "Harmonia Raflı Konsol",
+   "family": "Harmonia",
+   "category": "k",
+   "url": "/products/harmonia-konsol-ahsap-cekmece-ve-raf-metal-ayak?variant=40805706104886",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-konsol-ahsap-mese-cekmece-mese-raf-siyah-metal-ayak-1.webp?v=1690914815&width=440",
+   "kind": "product"
+  },
+  "tv": {
+   "name": "Harmonia TV Sehpası",
+   "family": "Harmonia",
+   "category": "t",
+   "url": "/collections/harmonia",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-tv-sehpasi-ahsap-mese-tabla-mese-cekmece-siyah-metal-ayak-1.webp?v=1690734946&width=440",
+   "kind": "family"
+  },
+  "book": {
+   "name": "Harmonia Kitaplık · 170 cm",
+   "family": "Harmonia",
+   "category": "b",
+   "url": "/products/harmonia-kitaplik-ahsap-raf-metal-cerceve-170cm?variant=44840569667638",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-kitaplik-ahsap-siyah-mese-raf-siyah-metal-cerceve-170cm-1.webp?v=1760983004&width=440",
+   "kind": "product"
+  },
+  "hbook": {
+   "name": "Harmonia Kitaplık",
+   "family": "Harmonia",
+   "category": "b",
+   "url": "/collections/harmonia",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-kitaplik-ahsap-ceviz-raf-siyah-metal-cerceve-170cm-1.webp?v=1691623849&width=440",
+   "kind": "family"
+  },
+  "hmid": {
+   "name": "Harmonia Orta Sehpa",
+   "family": "Harmonia",
+   "category": "o",
+   "url": "/collections/harmonia",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-yuvarlak-orta-sehpa-100cm-ahsap-siyah-mese-tabla-siyah-mese-raf-beyaz-metal-ayak-1.webp?v=1723918599&width=440",
+   "kind": "family"
+  },
+  "hside": {
+   "name": "Harmonia Yan Sehpa",
+   "family": "Harmonia",
+   "category": "y",
+   "url": "/collections/harmonia",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/harmonia-yan-sehpa-59cm-ahsap-mese-tabla-mese-raf-beyaz-metal-ayak-1.webp?v=1723569319&width=440",
+   "kind": "family"
+  },
+  "cos": {
+   "name": "Cosmos Kitaplık",
+   "family": "Cosmos",
+   "category": "b",
+   "url": "/products/cosmos-ozellestirilebilir-moduler-kitaplik",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/cosmos-kitaplik-ahsap-ceviz-raf-ceviz-masif-ayak-6-katli-1.webp?v=1726782556&width=440",
+   "kind": "product"
+  },
+  "cosoak": {
+   "name": "Cosmos Kitaplık · Meşe",
+   "family": "Cosmos",
+   "category": "b",
+   "url": "/products/cosmos-ozellestirilebilir-moduler-kitaplik?variant=44840562917430",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/cosmos-kitaplik-ahsap-mese-raf-mese-masif-ayak-5-katli-1.webp?v=1760982973&width=440",
+   "kind": "product"
+  },
+  "coswal": {
+   "name": "Cosmos Kitaplık · Ceviz",
+   "family": "Cosmos",
+   "category": "b",
+   "url": "/products/cosmos-ozellestirilebilir-moduler-kitaplik?variant=44840562884662",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/cosmos-kitaplik-ahsap-ceviz-raf-ceviz-masif-ayak-5-katli-1.webp?v=1726782521&width=440",
+   "kind": "product"
+  },
+  "cosarc": {
+   "name": "Cosmos Kitaplık · Ceviz",
+   "family": "Cosmos",
+   "category": "b",
+   "url": "/products/cosmos-ozellestirilebilir-moduler-kitaplik",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/cosmos-kitaplik-ahsap-ceviz-raf-ceviz-masif-ayak-6-katli-1.webp?v=1726782556&width=440",
+   "kind": "product"
+  },
+  "rattan": {
+   "name": "Rattan Kitaplık",
+   "family": "Rattan",
+   "category": "b",
+   "url": "/products/rattan-kitaplik-ozellestirilebilir-moduler-ahsap-raf-masif-ayak",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/rattan-kitaplik-ahsap-ceviz-raf-ceviz-masif-ayak-3-katli-1.webp?v=1726830408&width=440",
+   "kind": "product"
+  },
+  "cosmid": {
+   "name": "Cosmos Orta Sehpa",
+   "family": "Cosmos",
+   "category": "o",
+   "url": "/products/cosmos-orta-sehpa-ozellestirilebilir-moduler-ahsap-tabla-masif-ayak",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/cosmos-orta-sehpa-ahsap-ceviz-raf-ceviz-masif-ayak-1.webp?v=1726587474&width=440",
+   "kind": "product"
+  },
+  "bianca": {
+   "name": "Bianca Orta Sehpa I",
+   "family": "Bianca",
+   "category": "o",
+   "url": "/products/bianca-trapezoid-orta-sehpa-i",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/bianca-trapezoid-orta-sehpa-i-beton-kaplama-tabla-mdf-ayak-1.webp?v=1750753495&width=440",
+   "kind": "product"
+  },
+  "tigris": {
+   "name": "Tigris Orta Sehpa",
+   "family": "Tigris",
+   "category": "o",
+   "url": "/products/tigris-dikdortgen-rafli-orta-sehpa",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/tigris-dikdortgen-rafli-orta-sehpa-ahsap-fuzyon-cam-eskitme-mese-masif-ayak-1_db4353bf-54b7-491c-bee2-babb4b00fb95.webp?v=1744651983&width=440",
+   "kind": "product"
+  },
+  "avina": {
+   "name": "Avina Orta Sehpa",
+   "family": "Avina",
+   "category": "o",
+   "url": "/products/avina-amorf-orta-sehpa",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/avina-amorf-orta-sehpa-ahsap-mese-1.webp?v=1724429722&width=440",
+   "kind": "product"
+  },
+  "avinaside": {
+   "name": "Avina Yan Sehpa",
+   "family": "Avina",
+   "category": "y",
+   "url": "/products/avina-yuvarlak-yan-sehpa",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/avina-yuvarlak-yan-sehpa-ahsap-ceviz-1.webp?v=1744745389&width=440",
+   "kind": "product"
+  },
+  "velora": {
+   "name": "Velora Orta Sehpa",
+   "family": "Velora",
+   "category": "o",
+   "url": "/products/velora-yuvarlak-orta-sehpa",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/velora-yuvarlak-orta-sehpa-fuzyon-cam-tabla-polyester-dokum-ayak-1_57f284ff-f0f9-4f73-88c9-ed59e3b2a2c3.webp?v=1744652133&width=440",
+   "kind": "product"
+  },
+  "lucea": {
+   "name": "Lucea Yan Sehpa",
+   "family": "Lucea",
+   "category": "y",
+   "url": "/products/lucea-yuvarlak-yan-sehpa",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/lucea-yuvarlak-yan-sehpa-mdf-1_604aef58-d053-46da-8cff-67006debf475.webp?v=1744205627&width=440",
+   "kind": "product"
+  },
+  "ganos": {
+   "name": "Ganos Orta Sehpa",
+   "family": "Ganos",
+   "category": "o",
+   "url": "/products/ganos-amorf-orta-sehpa",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/ganos-amorf-orta-sehpa-bej-beton-kaplama-tabla-ve-ayak-1_a61dbaae-8c18-468d-aa07-4631923d0cb3.webp?v=1744232690&width=440",
+   "kind": "product"
+  },
+  "gside": {
+   "name": "Ganos Yan Sehpa",
+   "family": "Ganos",
+   "category": "y",
+   "url": "/products/ganos-amorf-yan-sehpa",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/ganos-amorf-yan-sehpa-antrasit-beton-kaplama-tabla-ve-ayak-1_a97b7754-c9d0-47a4-b1db-e5674d389d67.webp?v=1744232697&width=440",
+   "kind": "product"
+  },
+  "pena": {
+   "name": "Pena Puf",
+   "family": "Pena",
+   "category": "p",
+   "url": "/products/pena-yuvarlak-puf",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/pena-yuvarlak-puf-bej-1.webp?v=1747680258&width=440",
+   "kind": "product"
+  },
+  "lirya": {
+   "name": "Lirya Orta Sehpa",
+   "family": "Lirya",
+   "category": "o",
+   "url": "/products/lirya-yuvarlak-rafli-orta-sehpa",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/lirya-yuvarlak-rafli-orta-sehpa-ahsap-ceviz-rengi-mese-masif-ayak-1_1962d004-b68c-4cd0-9cc9-78198a834bde.webp?v=1744282327&width=440",
+   "kind": "product"
+  },
+  "mercan": {
+   "name": "Mercan Orta Sehpa",
+   "family": "Mercan",
+   "category": "o",
+   "url": "/products/mercan-amorf-orta-sehpa?variant=44840567013430",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/mercan-amorf-orta-sehpa-ahsap-ceviz-2.webp?v=1729696939&width=440",
+   "kind": "product"
+  },
+  "delta": {
+   "name": "Delta Orta Sehpa",
+   "family": "Delta",
+   "category": "o",
+   "url": "/products/delta-dortgen-orta-sehpa",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/delta-dortgen-orta-sehpa-ahsap-siyah-mese-1.webp?v=1742600693&width=440",
+   "kind": "product"
+  },
+  "delta50": {
+   "name": "Delta Yan Sehpa · 50 cm",
+   "family": "Delta",
+   "category": "y",
+   "url": "/products/delta-dortgen-yan-sehpa-50-cm",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/delta-dortgen-yan-sehpa-50cm-ahsap-fuzyon-cam-1.webp?v=1747087841&width=440",
+   "kind": "product"
+  },
+  "delta70": {
+   "name": "Delta Yan Sehpa · 70 cm",
+   "family": "Delta",
+   "category": "y",
+   "url": "/products/delta-dortgen-yan-sehpa-70-cm",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/delta-dortgen-yan-sehpa-70cm-ahsap-siyah-mese-1.webp?v=1742606225&width=440",
+   "kind": "product"
+  },
+  "helsinki": {
+   "name": "Helsinki Yemek Masası",
+   "family": "Helsinki",
+   "category": "m",
+   "url": "/products/helsinki-dikdortgen-yemek-masasi",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/helsinki-dikdortgen-yemek-masasi-ahsap-mese-1_5ed5fdc1-bd52-4234-b2a0-0d56f1b0af5b.webp?v=1744240924&width=440",
+   "kind": "product"
+  },
+  "alaca": {
+   "name": "Alaca Orta Sehpa",
+   "family": "Alaca",
+   "category": "o",
+   "url": "/collections/alaca",
+   "photo": "https://cdn.shopify.com/s/files/1/0565/2978/0790/files/alaca-dikdortgen-orta-sehpa-traverten-tabla-ahsap-ceviz-1.webp?v=1733490397&width=440",
+   "kind": "family"
+  },
+  "round": {
+   "name": "Yuvarlak orta sehpa",
+   "family": "",
+   "category": "o",
+   "url": "/collections/orta-sehpalar",
+   "photo": null,
+   "kind": "category"
+  },
+  "mid": {
+   "name": "Orta sehpa",
+   "family": "",
+   "category": "o",
+   "url": "/collections/orta-sehpalar",
+   "photo": null,
+   "kind": "category"
+  }
+ },
+ "categories": {
+  "o": [
+   "Orta sehpa",
+   "orta-sehpalar"
+  ],
+  "y": [
+   "Yan sehpa",
+   "yan-sehpalar"
+  ],
+  "k": [
+   "Konsol",
+   "konsollar"
+  ],
+  "t": [
+   "TV sehpası",
+   "tv-sehpalari"
+  ],
+  "b": [
+   "Kitaplık",
+   "kitapliklar"
+  ],
+  "m": [
+   "Yemek masası",
+   "yemek-masalari"
+  ],
+  "p": [
+   "Puf",
+   "puflar"
+  ]
+ },
+ "rows": [
+  {
+   "kind": "live",
+   "products": [
+    "red"
+   ],
+   "label": "Kahve köşesi",
+   "id": "V001",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/b9dba898da2a48819898ad727f1cb905/b9dba898da2a48819898ad727f1cb905.HD-1080p-2.5Mbps-99841910.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/SaveClip.App_802680591_18101972660629870_4580860555954175942_n.jpg?v=1793697541&width=480",
+   "duration": 48,
+   "creator": "@nilufercakiralay",
+   "reel": "https://www.instagram.com/nilufercakiralay/reel/DdGj-sxIqjO/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "tv"
+   ],
+   "label": "Siyah TV ünitesi",
+   "id": "V002",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/e6a3a53beb5747158cdcd745a003e7b6/e6a3a53beb5747158cdcd745a003e7b6.HD-1080p-2.5Mbps-99843749.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/Ekran_Resmi_2026-11-03_12.31.53.png?v=1793698582&width=480",
+   "duration": 38,
+   "creator": "@cigdemtemizel",
+   "reel": "https://www.instagram.com/cigdemtemizel/reel/DdEslpasn_j/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "tigris"
+   ],
+   "label": "Dokulu cam ve ahşap",
+   "id": "V003",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/3bfc6378cca84dafb04fd06a80a9c7f5/3bfc6378cca84dafb04fd06a80a9c7f5.HD-1080p-2.5Mbps-99843763.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/Ekran_Resmi_2026-11-03_12.23.05.png?v=1793698583&width=480",
+   "duration": 41,
+   "creator": "@busranurshome",
+   "reel": "https://www.instagram.com/busranurshome/reel/DeZw3-GM8x-/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "red"
+   ],
+   "label": "Yeni kahve köşesi",
+   "id": "V004",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/492280edd97148c0a11ba2617cd1308d/492280edd97148c0a11ba2617cd1308d.HD-1080p-2.5Mbps-99843498.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/Ekran_Resmi_2026-11-03_12.21.31.png?v=1793698540&width=480",
+   "duration": 27,
+   "creator": "@cozywitheda",
+   "reel": "https://www.instagram.com/cozywitheda/reel/De4QaZQIcKh/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "red"
+   ],
+   "label": "Renkli salon",
+   "id": "V005",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/ac034edfdf054a81838cd0096f578870/ac034edfdf054a81838cd0096f578870.HD-1080p-2.5Mbps-99843496.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/Ekran_Resmi_2026-11-03_12.21.58.png?v=1793698441&width=480",
+   "duration": 31,
+   "creator": "@gilmoresshome",
+   "reel": "https://www.instagram.com/gilmoresshome/reel/DeHtlmLsVnt/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "oak"
+   ],
+   "label": "Meşe konsolun kurulumu",
+   "id": "V006",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/b40f3bd5f9c146d995589b1ad4bdf24d/b40f3bd5f9c146d995589b1ad4bdf24d.HD-1080p-2.5Mbps-99845695.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/Ekran_Resmi_2026-11-03_12.37.42.png?v=1793699355&width=480",
+   "duration": 20,
+   "creator": "@oguzrgul",
+   "reel": "https://www.instagram.com/oguzrgul/reel/DeUdVksMLGa/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "black"
+   ],
+   "label": "Konsol seçimi",
+   "id": "V007",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/13225f9cf11f418684aecb290ea33bce/13225f9cf11f418684aecb290ea33bce.HD-1080p-2.5Mbps-90432818.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/13225f9cf11f418684aecb290ea33bce.thumbnail.0000000000.jpg?v=1785496819&width=480",
+   "duration": 20,
+   "creator": "@ecemtasdemirdogan",
+   "reel": "https://www.instagram.com/ecemtasdemirdogan/reel/DNSQIWKsr0R/",
+   "storeName": "@ecemtasdemirerdogan",
+   "repost": "https://www.instagram.com/lagomacom/reel/DbWIlXYhOTW/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "book"
+   ],
+   "label": "Siyah raflar",
+   "id": "V008",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/3bd140aba88547d3b9a594747895dddb/3bd140aba88547d3b9a594747895dddb.HD-1080p-2.5Mbps-90432819.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/3bd140aba88547d3b9a594747895dddb.thumbnail.0000000000.jpg?v=1785496832&width=480",
+   "duration": 37,
+   "creator": "@cansucanlilar",
+   "reel": "https://www.instagram.com/cansucanlilar/reel/DOXwtOmCMxw/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "bianca"
+   ],
+   "label": "Beton yüzey",
+   "id": "V009",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/765532c73e96457db2d206853dd1836f/765532c73e96457db2d206853dd1836f.HD-1080p-2.5Mbps-90433532.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/765532c73e96457db2d206853dd1836f.thumbnail.0000000000.jpg?v=1785497510&width=480",
+   "duration": 35,
+   "creator": "@icmimarinsectikleri",
+   "reel": "https://www.instagram.com/icmimarinsectikleri/reel/DOid7R7CAMN/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "bianca"
+   ],
+   "label": "Açık renk salon",
+   "id": "V010",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/6a486d33abf344a2a8ad9c45514c81b2/6a486d33abf344a2a8ad9c45514c81b2.HD-1080p-2.5Mbps-90433537.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/6a486d33abf344a2a8ad9c45514c81b2.thumbnail.0000000000.jpg?v=1785497525&width=480",
+   "duration": 34,
+   "creator": "@deko.leydi",
+   "reel": "https://www.instagram.com/deko.leydi/reel/DOvVIttDHfx/",
+   "storeName": "@dekoleydi"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "oak"
+   ],
+   "label": "Meşe konsol",
+   "id": "V011",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/0039807f9b384fb793965ac0c29863fd/0039807f9b384fb793965ac0c29863fd.HD-1080p-2.5Mbps-90437632.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/0039807f9b384fb793965ac0c29863fd.thumbnail.0000000000.jpg?v=1785500926&width=480",
+   "duration": 46,
+   "creator": "@aliyaeteevrans",
+   "reel": "https://www.instagram.com/aliyaeteevrans/reel/DO9DuCYiKz8/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "velora"
+   ],
+   "label": "Salonun yeni sehpası",
+   "id": "V012",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/3d305a838a1d4e6db2e8987404f0a21e/3d305a838a1d4e6db2e8987404f0a21e.HD-1080p-2.5Mbps-90433544.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/3d305a838a1d4e6db2e8987404f0a21e.thumbnail.0000000000.jpg?v=1785497525&width=480",
+   "duration": 40,
+   "creator": "@mutluoldugumseyler",
+   "reel": "https://www.instagram.com/mutluoldugumseyler/reel/DO_kYEPDJUF/",
+   "storeName": "@mutluolduğumseyler",
+   "repost": "https://www.instagram.com/lagomacom/reel/DbGrzwnu5v6/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "lucea"
+   ],
+   "label": "Pencere yanı",
+   "id": "V013",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/652fbb8e29c443e8a9f0fc14e63ffafa/652fbb8e29c443e8a9f0fc14e63ffafa.HD-1080p-2.5Mbps-90441852.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/652fbb8e29c443e8a9f0fc14e63ffafa.thumbnail.0000000000.jpg?v=1785504066&width=480",
+   "duration": 33,
+   "creator": "@ispanasliborek",
+   "reel": "https://www.instagram.com/ispanasliborek/reel/DPMLftdCPZp/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "ganos"
+   ],
+   "label": "Oturma alanı",
+   "id": "V014",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/2790b7171a2a4535a1df8fba723cd4a9/2790b7171a2a4535a1df8fba723cd4a9.HD-1080p-2.5Mbps-90437378.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/2790b7171a2a4535a1df8fba723cd4a9.thumbnail.0000000000.jpg?v=1785500783&width=480",
+   "duration": 44,
+   "creator": "@iremcankurtarans",
+   "reel": "https://www.instagram.com/iremcankurtarans/reel/DQkC2kfDFNZ/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "ganos",
+    "gside"
+   ],
+   "label": "İki sehpa bir arada",
+   "id": "V015",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/1b025ae0a05f4644948d7e157f1abc3f/1b025ae0a05f4644948d7e157f1abc3f.HD-1080p-2.5Mbps-90434899.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/1b025ae0a05f4644948d7e157f1abc3f.thumbnail.0000000000.jpg?v=1785498849&width=480",
+   "duration": 22,
+   "creator": "@halftimeyogi",
+   "reel": "https://www.instagram.com/halftimeyogi/reel/DRUk6bljc82/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "gside",
+    "pena"
+   ],
+   "label": "Yan sehpanın farklı kullanımları",
+   "id": "V016",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/fb20ee70ff32481cb97f1d19566c8bd3/fb20ee70ff32481cb97f1d19566c8bd3.HD-1080p-2.5Mbps-90437961.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/fb20ee70ff32481cb97f1d19566c8bd3.thumbnail.0000000000.jpg?v=1785501139&width=480",
+   "duration": 40,
+   "creator": "@icmimaridilsu",
+   "reel": "https://www.instagram.com/icmimaridilsu/reel/DRcWONRjKI5/",
+   "storeName": "@icmimardilsu",
+   "check": "Aynı sehpa ve puf iki ayrı Reels çekiminde görünüyor. Mağazadaki kurguyu kontrol et."
+  },
+  {
+   "kind": "live",
+   "products": [
+    "black"
+   ],
+   "label": "Girişte depolama",
+   "id": "V017",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/1b2870ac2404486bb84db21d53a3e29c/1b2870ac2404486bb84db21d53a3e29c.HD-1080p-2.5Mbps-90434893.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/1b2870ac2404486bb84db21d53a3e29c.thumbnail.0000000000.jpg?v=1785498863&width=480",
+   "duration": 31,
+   "creator": "@oykubilgin",
+   "reel": "https://www.instagram.com/oykubilgin/reel/DR1jyjYCL4x/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "rattan"
+   ],
+   "label": "Örgülü kapaklar",
+   "id": "V018",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/0c010efd85994d3a848a8a27d221c7a2/0c010efd85994d3a848a8a27d221c7a2.HD-1080p-2.5Mbps-90434896.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/0c010efd85994d3a848a8a27d221c7a2.thumbnail.0000000000.jpg?v=1785498859&width=480",
+   "duration": 42,
+   "creator": "@notremondeee",
+   "reel": "https://www.instagram.com/notremondeee/reel/DR7ooPUjCfw/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "cosarc"
+   ],
+   "label": "Vitrin düzeni",
+   "id": "V019",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/aa9c872932504798a1ffdb4d12a7f471/aa9c872932504798a1ffdb4d12a7f471.HD-1080p-2.5Mbps-90434901.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/aa9c872932504798a1ffdb4d12a7f471.thumbnail.0000000000.jpg?v=1785498849&width=480",
+   "duration": 34,
+   "creator": "@serotoninyuvasi",
+   "reel": "https://www.instagram.com/serotoninyuvasi/reel/DSKl_6MjDjO/",
+   "check": "Mağazada Rattan etiketi var. Yuvarlak raf uçları ve çift taşıyıcılar Cosmos ile uyumlu. Modeli doğrula."
+  },
+  {
+   "kind": "live",
+   "products": [
+    "ganos"
+   ],
+   "label": "Yeni ev",
+   "id": "V020",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/50240e4adcd84eb4933fa7cbb8ccce83/50240e4adcd84eb4933fa7cbb8ccce83.HD-1080p-2.5Mbps-90439214.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/50240e4adcd84eb4933fa7cbb8ccce83.thumbnail.0000000000.jpg?v=1785502072&width=480",
+   "duration": 28,
+   "creator": "@umuutozer",
+   "reel": "https://www.instagram.com/umuutozer/reel/DSm-5WXiuuT/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "cosarc"
+   ],
+   "label": "Kahve rafı",
+   "id": "V021",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/4ed5ab004d8446e8aa5b4cc776d2dba2/4ed5ab004d8446e8aa5b4cc776d2dba2.HD-1080p-2.5Mbps-90434905.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/4ed5ab004d8446e8aa5b4cc776d2dba2.thumbnail.0000000000.jpg?v=1785498834&width=480",
+   "duration": 17,
+   "creator": "@burcakkdurmazbilek",
+   "reel": "https://www.instagram.com/burcakkdurmazbilek/reel/DTAwnKFiGt3/",
+   "check": "Mağazada Rattan etiketi var. Yuvarlak raf uçları ve çift taşıyıcılar Cosmos ile uyumlu. Modeli doğrula."
+  },
+  {
+   "kind": "live",
+   "products": [
+    "ganos"
+   ],
+   "label": "Salon düzeni",
+   "id": "V022",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/9561b067285a49129faa934729ae5592/9561b067285a49129faa934729ae5592.HD-1080p-2.5Mbps-90434897.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/9561b067285a49129faa934729ae5592.thumbnail.0000000000.jpg?v=1785498856&width=480",
+   "duration": 35,
+   "creator": "@busraagece",
+   "reel": "https://www.instagram.com/busraagece/reel/DUGJtkBiGeq/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "lirya"
+   ],
+   "label": "Ahşap ve alt raf",
+   "id": "V023",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/d7488a7b145e4d9db2b2406736664d7c/d7488a7b145e4d9db2b2406736664d7c.HD-1080p-2.5Mbps-90439840.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/d7488a7b145e4d9db2b2406736664d7c.thumbnail.0000000000.jpg?v=1785502734&width=480",
+   "duration": 32,
+   "creator": "@elifceeblogg",
+   "reel": "https://www.instagram.com/elifceeblogg/reel/DULKTS9DLgl/",
+   "storeName": "@elifceeblog"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "black"
+   ],
+   "label": "Antre",
+   "id": "V024",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/23e560d4e11248a3981b1fc698210b88/23e560d4e11248a3981b1fc698210b88.HD-1080p-2.5Mbps-90440540.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/23e560d4e11248a3981b1fc698210b88.thumbnail.0000000000.jpg?v=1785503175&width=480",
+   "duration": 27,
+   "creator": "@madewithsinem",
+   "reel": "https://www.instagram.com/madewithsinem/reel/DUVA_eGDSSw/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "mercan"
+   ],
+   "label": "Ceviz sehpa",
+   "id": "V025",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/92bec5141c444b828d36a41dd34d5447/92bec5141c444b828d36a41dd34d5447.HD-1080p-2.5Mbps-90440529.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/92bec5141c444b828d36a41dd34d5447.thumbnail.0000000000.jpg?v=1785503169&width=480",
+   "duration": 28,
+   "creator": "@homebytugba_",
+   "reel": "https://www.instagram.com/homebytugba_/reel/DU2oTU-DFxm/",
+   "storeName": "@homebytugba"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "delta",
+    "delta50",
+    "delta70"
+   ],
+   "label": "Üçlü takım",
+   "id": "V026",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/b8ef8ac86a0a4b4c8d46a5fbe2b8006a/b8ef8ac86a0a4b4c8d46a5fbe2b8006a.HD-1080p-2.5Mbps-90440534.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/b8ef8ac86a0a4b4c8d46a5fbe2b8006a.thumbnail.0000000000.jpg?v=1785503185&width=480",
+   "duration": 42,
+   "creator": "@yasmiinellas",
+   "reel": "https://www.instagram.com/yasmiinellas/reel/DU02HxSjINs/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "black"
+   ],
+   "label": "Siyah konsol",
+   "id": "V027",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/319ac09d4fae4235aae9398a6586a3d7/319ac09d4fae4235aae9398a6586a3d7.HD-1080p-2.5Mbps-90440785.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/319ac09d4fae4235aae9398a6586a3d7.thumbnail.0000000000.jpg?v=1785503341&width=480",
+   "duration": 23,
+   "creator": "@yaseminaltinkilit",
+   "reel": "https://www.instagram.com/yaseminaltinkilit/reel/DVJiGQbiE2Z/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "avina",
+    "avinaside"
+   ],
+   "label": "Sehpa takımı",
+   "id": "V028",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/35000c45b7434c78b462d7872d007e52/35000c45b7434c78b462d7872d007e52.HD-1080p-2.5Mbps-90440523.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/35000c45b7434c78b462d7872d007e52.thumbnail.0000000000.jpg?v=1785503170&width=480",
+   "duration": 27,
+   "creator": "@cansinsonmez",
+   "reel": "https://www.instagram.com/cansinsonmez/reel/DIT6EpdiloL/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "ganos"
+   ],
+   "label": "Amorf tabla",
+   "id": "V029",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/58b441a20fa0434bbdd2d86a19164659/58b441a20fa0434bbdd2d86a19164659.HD-1080p-2.5Mbps-90440516.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/58b441a20fa0434bbdd2d86a19164659.thumbnail.0000000000.jpg?v=1785503172&width=480",
+   "duration": 27,
+   "creator": "@merveakaarr",
+   "reel": "https://www.instagram.com/merveakaarr/reel/DOQXRAtDOk_/"
+  },
+  {
+   "kind": "live",
+   "products": [
+    "cosmid"
+   ],
+   "label": "Modüler sehpa",
+   "id": "V030",
+   "source": "https://lagoma.com/cdn/shop/videos/c/vp/254461d020fb41c7b780921e6497fb9f/254461d020fb41c7b780921e6497fb9f.HD-1080p-2.5Mbps-90445150.mp4?v=0",
+   "poster": "https://lagoma.com/cdn/shop/files/preview_images/254461d020fb41c7b780921e6497fb9f.thumbnail.0000000000.jpg?v=1785506803&width=480",
+   "duration": 12,
+   "creator": "@seymikinblogu",
+   "reel": "https://www.instagram.com/seymikinblogu/reel/DY9CMW9hNpp/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "red"
+   ],
+   "label": "Kış dekorasyonu",
+   "id": "DhPf5BVIRT5",
+   "tag": false,
+   "check": "",
+   "date": "21 Aralık 2026",
+   "creator": "@guulkocak",
+   "reel": "https://www.instagram.com/guulkocak/reel/DhPf5BVIRT5/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "cosoak"
+   ],
+   "label": "Beş raflı kahve köşesi",
+   "id": "DguzeGutAQi",
+   "tag": false,
+   "check": "",
+   "date": "9 Aralık 2026",
+   "creator": "@houseofwithcat",
+   "reel": "https://www.instagram.com/houseofwithcat/reel/DguzeGutAQi/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "round"
+   ],
+   "label": "İki yuvarlak sehpa",
+   "id": "DgkQiXvRIML",
+   "tag": false,
+   "check": "Alt raf ve ayaklar katalogla tam örtüşmüyor. Yalnızca kategoriye bağlı.",
+   "date": "5 Aralık 2026",
+   "creator": "@cozywitheda",
+   "reel": "https://www.instagram.com/cozywitheda/reel/DgkQiXvRIML/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "oak"
+   ],
+   "label": "Konsolun ikinci çekimi",
+   "id": "DgQBAtWM-FV",
+   "tag": false,
+   "check": "",
+   "date": "27 Kasım 2026",
+   "creator": "@oguzrgul",
+   "reel": "https://www.instagram.com/oguzrgul/reel/DgQBAtWM-FV/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "tigris"
+   ],
+   "label": "Cam sehpanın farklı düzenleri",
+   "id": "Df7pTI_MPbz",
+   "tag": false,
+   "check": "",
+   "date": "19 Kasım 2026",
+   "creator": "@busranurshome",
+   "reel": "https://www.instagram.com/busranurshome/reel/Df7pTI_MPbz/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "red"
+   ],
+   "label": "Yılbaşı kahve köşesi",
+   "id": "Df7LIirIvv-",
+   "tag": false,
+   "check": "",
+   "date": "19 Kasım 2026",
+   "creator": "@cozywitheda",
+   "reel": "https://www.instagram.com/cozywitheda/reel/Df7LIirIvv-/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "red"
+   ],
+   "label": "Mor duvar ve çiçekler",
+   "id": "Df2NgS_sgmt",
+   "tag": false,
+   "check": "",
+   "date": "17 Kasım 2026",
+   "creator": "@gilmoresshome",
+   "reel": "https://www.instagram.com/gilmoresshome/reel/Df2NgS_sgmt/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "black"
+   ],
+   "label": "Siyah antre konsolu",
+   "id": "DfpJefKoBaD",
+   "tag": false,
+   "check": "",
+   "date": "12 Kasım 2026",
+   "creator": "@didemsisii",
+   "reel": "https://www.instagram.com/didemsisii/reel/DfpJefKoBaD/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "oak"
+   ],
+   "label": "Antalya evi",
+   "id": "DdYHc0uIpIE",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@minimalandso",
+   "reel": "https://www.instagram.com/minimalandso/reel/DdYHc0uIpIE/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "helsinki"
+   ],
+   "label": "Yemek ve çalışma alanı",
+   "id": "DWGne28sN8F",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@balikeremguney",
+   "reel": "https://www.instagram.com/balikeremguney/reel/DWGne28sN8F/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "coswal"
+   ],
+   "label": "Modüler vitrin kurulumu",
+   "id": "DVuzub2jAXR",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@voguhouse",
+   "reel": "https://www.instagram.com/voguhouse/reel/DVuzub2jAXR/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "avina"
+   ],
+   "label": "Açık meşe sehpa",
+   "id": "DTf1KXkDGnh",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@diilanseven",
+   "reel": "https://www.instagram.com/diilanseven/reel/DTf1KXkDGnh/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "walnut"
+   ],
+   "label": "Ceviz konsol",
+   "id": "DQhRxsDChhB",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@bahonest",
+   "reel": "https://www.instagram.com/bahonest/reel/DQhRxsDChhB/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "gside",
+    "pena"
+   ],
+   "label": "Sehpa ve puf köşesi",
+   "id": "DPRR-Gegq_i",
+   "tag": false,
+   "check": "Aynı mekândaki iki kurgu karşılaştırılmalı.",
+   "date": "",
+   "creator": "@icmimaridilsu",
+   "reel": "https://www.instagram.com/icmimaridilsu/reel/DPRR-Gegq_i/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "shelf"
+   ],
+   "label": "Beyaz metal ayaklı antre konsolu",
+   "id": "DDXfWNWo_7e",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@sezenyasacinar",
+   "reel": "https://www.instagram.com/sezenyasacinar/reel/DDXfWNWo_7e/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hmid"
+   ],
+   "label": "Halı iş birliği",
+   "id": "DBLWwrnA2On",
+   "tag": false,
+   "check": "Ürün arka planda. Ortak çekimi ve modeli kontrol et.",
+   "date": "",
+   "creator": "@coolhali",
+   "reel": "https://www.instagram.com/coolhali/reel/DBLWwrnA2On/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hmid"
+   ],
+   "label": "Harmonia salon çekimi",
+   "id": "C_AiLZ5Os2l",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@dekorevimicin",
+   "reel": "https://www.instagram.com/dekorevimicin/reel/C_AiLZ5Os2l/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hside"
+   ],
+   "label": "Siyah, çift katlı sehpa",
+   "id": "C-qNS18gwo-",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@homeanddudes",
+   "reel": "https://www.instagram.com/homeanddudes/reel/C-qNS18gwo-/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hside"
+   ],
+   "label": "Beyaz ayaklı sehpanın kurulumu",
+   "id": "C9rVYUiisYv",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@seymayadigar_",
+   "reel": "https://www.instagram.com/seymayadigar_/reel/C9rVYUiisYv/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hmid"
+   ],
+   "label": "Bayram çekimi",
+   "id": "C8EsduTMxwL",
+   "tag": false,
+   "check": "Videoda eski kampanya bilgisi var.",
+   "date": "",
+   "creator": "@damlannblogg",
+   "reel": "https://www.instagram.com/damlannblogg/reel/C8EsduTMxwL/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hmid"
+   ],
+   "label": "Salon değişikliği",
+   "id": "C1m7FgOtjvu",
+   "tag": false,
+   "check": "",
+   "date": "",
+   "creator": "@nacizanebiblog",
+   "reel": "https://www.instagram.com/nacizanebiblog/reel/C1m7FgOtjvu/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "red"
+   ],
+   "label": "Mutfaktaki bordo konsol",
+   "id": "Dftnx-1uiBI",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@guulkocak",
+   "reel": "https://www.instagram.com/guulkocak/reel/Dftnx-1uiBI/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "red"
+   ],
+   "label": "Pazar kahvesi",
+   "id": "De65F-4I8tA",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@cozywitheda",
+   "reel": "https://www.instagram.com/cozywitheda/reel/De65F-4I8tA/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "oak"
+   ],
+   "label": "Kahve alanı",
+   "id": "Deq8MQNMVIp",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@oguzrgul",
+   "reel": "https://www.instagram.com/oguzrgul/reel/Deq8MQNMVIp/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "red"
+   ],
+   "label": "Bordo konsolun ilk düzeni",
+   "id": "DeM2GuMO3sm",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@guulkocak",
+   "reel": "https://www.instagram.com/guulkocak/reel/DeM2GuMO3sm/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hbook"
+   ],
+   "label": "Ev turunda Harmonia kitaplık",
+   "id": "DX7DKdYs2a1",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@goncavuslateri",
+   "reel": "https://www.instagram.com/goncavuslateri/reel/DX7DKdYs2a1/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "helsinki"
+   ],
+   "label": "Hipicon · Yemek masası",
+   "id": "DVq3fTDiLL8",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@hip_icon",
+   "reel": "https://www.instagram.com/hip_icon/reel/DVq3fTDiLL8/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "cos"
+   ],
+   "label": "Hipicon · Kitaplık",
+   "id": "DRmqyL9CGPW",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@hip_icon",
+   "reel": "https://www.instagram.com/hip_icon/reel/DRmqyL9CGPW/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "velora"
+   ],
+   "label": "Cam sehpanın yeni düzeni",
+   "id": "DQyay4WjKw0",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@mutluoldugumseyler",
+   "reel": "https://www.instagram.com/mutluoldugumseyler/reel/DQyay4WjKw0/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "lucea"
+   ],
+   "label": "Evimdekiler nereden?",
+   "id": "DQhNJxmCAJh",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@ispanasliborek",
+   "reel": "https://www.instagram.com/ispanasliborek/reel/DQhNJxmCAJh/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hmid"
+   ],
+   "label": "Salon ürünleri",
+   "id": "DEMoY8oIXh5",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@damlannblogg",
+   "reel": "https://www.instagram.com/damlannblogg/reel/DEMoY8oIXh5/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hbook"
+   ],
+   "label": "Salonda kitaplık",
+   "id": "C9O0f05NPN4",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@ebru_urkmezz",
+   "reel": "https://www.instagram.com/ebru_urkmezz/reel/C9O0f05NPN4/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "book"
+   ],
+   "label": "Siyah kitaplık kurulumu",
+   "id": "C865_iqt5q6",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@ebru_urkmezz",
+   "reel": "https://www.instagram.com/ebru_urkmezz/reel/C865_iqt5q6/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hmid"
+   ],
+   "label": "Kampanyalı orta sehpa",
+   "id": "C2zdPn9M7y0",
+   "tag": true,
+   "check": "Eski kampanya bilgisi var.",
+   "date": "",
+   "creator": "@damlannblogg",
+   "reel": "https://www.instagram.com/damlannblogg/reel/C2zdPn9M7y0/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hmid"
+   ],
+   "label": "Orta sehpa kurulumu",
+   "id": "CyvSzesMjam",
+   "tag": true,
+   "check": "",
+   "date": "",
+   "creator": "@damlannblogg",
+   "reel": "https://www.instagram.com/damlannblogg/reel/CyvSzesMjam/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "mercan"
+   ],
+   "label": "Akşam dekorasyonu",
+   "id": "Df5B5i2qarV",
+   "tag": true,
+   "check": "Aynı hesabın diğer çekimlerine göre aday. Bu videoda ürün teyit edilmeli.",
+   "date": "",
+   "creator": "@homebytugba_",
+   "reel": "https://www.instagram.com/homebytugba_/reel/Df5B5i2qarV/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "mercan"
+   ],
+   "label": "Tadilat sonrası ev turu",
+   "id": "De4uhXNIHpf",
+   "tag": true,
+   "check": "Aynı hesabın diğer çekimlerine göre aday. Bu videoda ürün teyit edilmeli.",
+   "date": "",
+   "creator": "@homebytugba_",
+   "reel": "https://www.instagram.com/homebytugba_/reel/De4uhXNIHpf/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "red"
+   ],
+   "label": "Yağmurlu gün",
+   "id": "DehKbkboupe",
+   "tag": true,
+   "check": "Aynı hesabın diğer çekimlerine göre aday. Bu videoda ürün teyit edilmeli.",
+   "date": "",
+   "creator": "@cozywitheda",
+   "reel": "https://www.instagram.com/cozywitheda/reel/DehKbkboupe/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "cos"
+   ],
+   "label": "Salon turu",
+   "id": "DX7KXLvMmIA",
+   "tag": true,
+   "check": "Aynı hesabın diğer çekimlerine göre aday. Bu videoda ürün teyit edilmeli.",
+   "date": "",
+   "creator": "@voguhouse",
+   "reel": "https://www.instagram.com/voguhouse/reel/DX7KXLvMmIA/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "mercan"
+   ],
+   "label": "Ev alışverişi",
+   "id": "DXWWKWlDFiz",
+   "tag": true,
+   "check": "Aynı hesabın diğer çekimlerine göre aday. Bu videoda ürün teyit edilmeli.",
+   "date": "",
+   "creator": "@homebytugba_",
+   "reel": "https://www.instagram.com/homebytugba_/reel/DXWWKWlDFiz/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "velora"
+   ],
+   "label": "Eski ve yeni sehpa",
+   "id": "DPlbd7_DH_n",
+   "tag": true,
+   "check": "Aynı hesabın diğer çekimlerine göre aday. Bu videoda ürün teyit edilmeli.",
+   "date": "",
+   "creator": "@mutluoldugumseyler",
+   "reel": "https://www.instagram.com/mutluoldugumseyler/reel/DPlbd7_DH_n/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hmid"
+   ],
+   "label": "Salon turu",
+   "id": "DDJjaXfIqVl",
+   "tag": true,
+   "check": "Aynı hesabın diğer çekimlerine göre aday. Bu videoda ürün teyit edilmeli.",
+   "date": "",
+   "creator": "@damlannblogg",
+   "reel": "https://www.instagram.com/damlannblogg/reel/DDJjaXfIqVl/"
+  },
+  {
+   "kind": "instagram",
+   "products": [
+    "hbook"
+   ],
+   "label": "Salon detayları",
+   "id": "C9Ua3ektv7P",
+   "tag": true,
+   "check": "Aynı hesabın diğer çekimlerine göre aday. Bu videoda ürün teyit edilmeli.",
+   "date": "",
+   "creator": "@ebru_urkmezz",
+   "reel": "https://www.instagram.com/ebru_urkmezz/reel/C9Ua3ektv7P/"
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "cosmid"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A001",
+   "creator": "Şeyma Ç.",
+   "sku": "1343-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1m36kjDfeL4JfeVrf3E1bni16m6ge9eAf/view?usp=drivesdk",
+     "title": "AQPsaqES_LK4…cRYc.mp4",
+     "bytes": 1862420,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "alaca"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A002",
+   "creator": "Fatma Ö.",
+   "sku": "1321-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1iRCPMwG25JckxNev27El3cUIPp3X3cqb/view?usp=drivesdk",
+     "title": "AQMBfH0aQRye…tQww.mp4",
+     "bytes": 2792878,
+     "folder": "Reels"
+    }
+   ],
+   "check": "Klasörde tabla biçimi belirtilmemiş. Alaca koleksiyonuna bağlı."
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "mercan"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A003",
+   "creator": "Tuğba Ç.",
+   "sku": "1328-02",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/12pH7uwKJCh7MCXfgzemxapT58q9ZC36S/view?usp=drivesdk",
+     "title": "IMG_7434.mov",
+     "bytes": 81104200,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "delta",
+    "delta50",
+    "delta70"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A004",
+   "creator": "Yasemin B.",
+   "sku": "1376-01 · 3376-01 · 3377-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1Vyqn68BCiW988Ky2_bAxZBhLNusxARzI/view?usp=drivesdk",
+     "title": "IMG_4069.mov",
+     "bytes": 26277246,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1MqhS-3X3oD1WFGf6ZHId005nqykugXwL/view?usp=drivesdk",
+     "title": "IMG_4077.mov",
+     "bytes": 21410938,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1Xtu3vXDqXv0kjR6zRkXqRoayhTaMV262/view?usp=drivesdk",
+     "title": "IMG_4078.mov",
+     "bytes": 21233828,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1DaleWuk9LSTWIoWsdoShH4xl7q063Ccl/view?usp=drivesdk",
+     "title": "IMG_4185.mov",
+     "bytes": 553380931,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "lirya"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A005",
+   "creator": "Elif K.",
+   "sku": "1382-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1yCRE3n5CKYqVw_pWcqvdPQJwqp3MnYqU/view?usp=drivesdk",
+     "title": "Lirya Orta Sehpa .mp4",
+     "bytes": 66913792,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1fhu8SxPJyvjrolrGsoprnPT2p8Z-bkJ8/view?usp=drivesdk",
+     "title": "Orta Sehpa.mov",
+     "bytes": 60655747,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "avina"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A006",
+   "creator": "Dilan A.",
+   "sku": "1324-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1uJ4F6fgpMRT6pzvvNt6LIrnQBpdbYAvw/view?usp=drivesdk",
+     "title": "3e8330e2-abf…10c9.mp4",
+     "bytes": 4611186,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "cosarc"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A007",
+   "creator": "Fatma Ö.",
+   "sku": "4343-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1Ou6Fda24COaozkz11uF2QP9m8c5E_-7F/view?usp=drivesdk",
+     "title": "AQMQWRHB2u35…fOZ0.mp4",
+     "bytes": 5195322,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "cosarc"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A008",
+   "creator": "İrem Ö.",
+   "sku": "4343-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1ONfLK2p3dKQZkG6A-UoZHQp-yg4wH7wb/view?usp=drivesdk",
+     "title": "820ad471-c5f…404b.mp4",
+     "bytes": 12317018,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1xbnEu-IHBippj1tp9PDdYdxTPRelaBfv/view?usp=drivesdk",
+     "title": "kitaplık.mp4",
+     "bytes": 43542159,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "oak"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A009",
+   "creator": "Aliya E.",
+   "sku": "40001-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1eERN2KBBRSs4thrYx4mnpepZYAKiAGqK/view?usp=drivesdk",
+     "title": "3771a382-187…e13c.mp4",
+     "bytes": 10206402,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1iuxFUjiBoEguozbf2GG7vZhRYkr0BvUh/view?usp=drivesdk",
+     "title": "41485354-88c…bd37.mp4",
+     "bytes": 7460377,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/12raur6JzQ2xWfqzsfc86eoY0keuM-YVY/view?usp=drivesdk",
+     "title": "5d72e8c3-ed3…7ee5.mp4",
+     "bytes": 7076387,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1R-L2vrX49Acjwe2g9Bg__9B-Mp1Q-hhv/view?usp=drivesdk",
+     "title": "64253f64-6ab…5cb9.mp4",
+     "bytes": 10153647,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/15f5CjjtlMu76cZpbKits-J2Wo2tJU-vr/view?usp=drivesdk",
+     "title": "64d7300e-2d4…ab91.mp4",
+     "bytes": 15563182,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/10lcpZlzpOc2QtlKMMsctet6CYBf0a6hf/view?usp=drivesdk",
+     "title": "IMG_8563.mov",
+     "bytes": 10319238,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1QHRoapMldMEYEGUjtFJZDTcAz0LZkNYv/view?usp=drivesdk",
+     "title": "IMG_8588.mov",
+     "bytes": 2778279,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1GYeX_wqDmdP36rxJacyRjOAoH8Hqv4Rw/view?usp=drivesdk",
+     "title": "IMG_8591.mov",
+     "bytes": 8295218,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1UjlcsB5NTlbm_sJja2Fa3DR4nZW2cZzy/view?usp=drivesdk",
+     "title": "IMG_8595.mov",
+     "bytes": 14660457,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1aRs4wjB_L1tRejgRGXbRBLkIZuT4ewlB/view?usp=drivesdk",
+     "title": "c8c22aae-1c0…9cac.mp4",
+     "bytes": 4905446,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "helsinki"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A010",
+   "creator": "Bali G.",
+   "sku": "6010-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1v425c80Uvugu2C3GNS2Noe1TjjH1cOXE/view?usp=drivesdk",
+     "title": "5dcdb445-357…7f84.mp4",
+     "bytes": 8437274,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1i5iSIMG2IlOc-eu1Euni5_UdhktlvCMd/view?usp=drivesdk",
+     "title": "80006eb4-cfb…2e63.mp4",
+     "bytes": 3455974,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "lucea"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A011",
+   "creator": "Stüdyo arşivi",
+   "sku": "3385-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1g4b9Vq2EXkTGiB-Wcr7ZxbdxSexdccOi/view?usp=drivesdk",
+     "title": "copy_2EC9D81…FC75.mov",
+     "bytes": 178280195,
+     "folder": "Video"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "gside"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A012",
+   "creator": "İdilsu G.",
+   "sku": "3399-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1shltX48m4CHxeyJYh1PEs-OouPFkGlAk/view?usp=drivesdk",
+     "title": "1a2c8271-5dc…16e7.mp4",
+     "bytes": 6539013,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1dJNXq9Raxy91JW_9awmurszellBqipt4/view?usp=drivesdk",
+     "title": "591d68cb-7f8…c837.mp4",
+     "bytes": 5827055,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1J0BJwwpN_qWEg87nu_9-nBTL_fXCzJ2e/view?usp=drivesdk",
+     "title": "IMG_3276.mov",
+     "bytes": 8054181,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1njCJ1FWmV-5E6Al2lYvClSA5JJgMmJ1T/view?usp=drivesdk",
+     "title": "IMG_3277.mov",
+     "bytes": 18382789,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1EI7twELXc0copTwUxSTh3scUY805i4sW/view?usp=drivesdk",
+     "title": "IMG_3278.mov",
+     "bytes": 16159741,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1cs2OhteZbtLLqz17DqPj_S1fxFCm788F/view?usp=drivesdk",
+     "title": "IMG_3284.mov",
+     "bytes": 28604330,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1AmuZyy1WhuzKBh_ztElaqUpVWuJ9reHQ/view?usp=drivesdk",
+     "title": "IMG_3285.mov",
+     "bytes": 29647481,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1IhF-q_ow1SqNw68LWdDIR-d4yXUXouJQ/view?usp=drivesdk",
+     "title": "IMG_3286.mov",
+     "bytes": 27304306,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/18Pd4hWorOgfGrvtTc0ku0srepnTdeQJn/view?usp=drivesdk",
+     "title": "IMG_3287.mov",
+     "bytes": 26446329,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "ganos"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A013",
+   "creator": "Büşra G.",
+   "sku": "1399-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1F8H2GVl3RmSKQeEO7P_KDlUc7JT9DYsg/view?usp=drivesdk",
+     "title": "IMG_7105.mov",
+     "bytes": 255506154,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1k8S6dNLPHnJu-VFUBxJqsjFsk2bI6Uar/view?usp=drivesdk",
+     "title": "IMG_7274.mov",
+     "bytes": 194968079,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "ganos"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A014",
+   "creator": "Elif U.",
+   "sku": "1399-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1RzZ-Q1JH8xIfe5o3b1Av4il5G_5ILBWE/view?usp=drivesdk",
+     "title": "IMG_7536.MOV",
+     "bytes": 26142014,
+     "folder": "Fotoğraflar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1iN8iiyjPUmNkWOpIW6LVAgtzLvFOKKs3/view?usp=drivesdk",
+     "title": "IMG_7537.MOV",
+     "bytes": 6529367,
+     "folder": "Fotoğraflar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1dmxrThH7zooSnRCEw2sWCm6NHiCsMho6/view?usp=drivesdk",
+     "title": "E9246E26-423…9016.MP4",
+     "bytes": 43460095,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1fcIJyO96sZRXtnPbtdr60Dpe23dG9sXv/view?usp=drivesdk",
+     "title": "IMG_7522.MOV",
+     "bytes": 9241792,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1EDwUU3DRacSdnPNL8ccJYdoybS1fpqRJ/view?usp=drivesdk",
+     "title": "IMG_7536.MOV",
+     "bytes": 26142014,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1B_mp1s1FYJ2N4To7sPZoPqGy3qXsxrtc/view?usp=drivesdk",
+     "title": "IMG_7541.MOV",
+     "bytes": 14747715,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1jVX2PhszoUC1cJ-0pT3TwPNK_955kYi7/view?usp=drivesdk",
+     "title": "IMG_8599.MOV",
+     "bytes": 5673206,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1qY1dROtm57h5AOxqBx3hwbDCPPG1HqsB/view?usp=drivesdk",
+     "title": "IMG_8657.MOV",
+     "bytes": 6820472,
+     "folder": "Reels"
+    }
+   ],
+   "check": "İki IMG_7536.MOV dosyası aynı boyutta, içerik kayıtları farklı. İki kopya da korundu."
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "ganos"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A015",
+   "creator": "Umut Ö.",
+   "sku": "1399-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1f-On9wJB9WZBH9zSJQKJEaW-n_Fb52W7/view?usp=drivesdk",
+     "title": "Lagoma X Umut Özer.mp4",
+     "bytes": 49964090,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/14pLz0HGCo4vZJNqpGCxnB8V75YRf-x7c/view?usp=drivesdk",
+     "title": "Umut Özer x Lagoma.mov",
+     "bytes": 95940579,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "ganos"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A016",
+   "creator": "İrem C.",
+   "sku": "1399-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/17YhRTPQxJzfl_OYzYMkT6BXhr0GCJHzd/view?usp=drivesdk",
+     "title": "IMG_6273.MOV",
+     "bytes": 82646642,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "walnut"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A017",
+   "creator": "Büşra K.",
+   "sku": "40001-02",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1k5xo6qLe8sjU4GxES6RBaHUwAOMqNCUu/view?usp=drivesdk",
+     "title": "lv_0_20251029220541.mp4",
+     "bytes": 53928302,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1jh5UK2iIdTlwmQ6ZolVoY-oqVDGoJjkd/view?usp=drivesdk",
+     "title": "lv_0_20251029230735.mp4",
+     "bytes": 53945267,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "velora"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A018",
+   "creator": "Nihan S.",
+   "sku": "1390-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1xRjb_zXD5rmYSans-28e2ZHazn9L3g1d/view?usp=drivesdk",
+     "title": "copy_D40062F…B9A9.MOV",
+     "bytes": 76368699,
+     "folder": "Videolar"
+    }
+   ],
+   "check": "Arşivde siyah, güncel katalogda bronz cam olarak geçiyor."
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "rattan"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A019",
+   "creator": "Hatice D.",
+   "sku": "4344-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1V_2wrb9VHFm2qau-2QRR40HNVIagTy3X/view?usp=drivesdk",
+     "title": "IMG_2696.mov",
+     "bytes": 10535822,
+     "folder": "Videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/15TdlZNK7TAzjWsqYcfgBUc_2sK6QW_Nc/view?usp=drivesdk",
+     "title": "IMG_2697.mov",
+     "bytes": 8570559,
+     "folder": "Videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1kA8Bb9X5E01GTeYoZEfeF3Doo3Kw7e8Z/view?usp=drivesdk",
+     "title": "IMG_2698.mov",
+     "bytes": 17331053,
+     "folder": "Videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1fs7B6PAFvErkrqGyMHpguRQeL2jR74Gb/view?usp=drivesdk",
+     "title": "IMG_2701.mov",
+     "bytes": 8049097,
+     "folder": "Videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/15071zFBz8_rFeSTTWIogdTiNE8lTmmPK/view?usp=drivesdk",
+     "title": "IMG_2702.mov",
+     "bytes": 12611179,
+     "folder": "Videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1GFJmO2VH6wFrLgivrdEtwMetEj3QFBgS/view?usp=drivesdk",
+     "title": "IMG_2703.mov",
+     "bytes": 16850616,
+     "folder": "Videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1qsRBTtaM6Kaq3LDpvpxXIjfEH1ZdGK9G/view?usp=drivesdk",
+     "title": "IMG_2707.mov",
+     "bytes": 5057601,
+     "folder": "Videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1lVqj4oZYD-T5szULN-VSdX_g1zIIsLPp/view?usp=drivesdk",
+     "title": "video-output…8D4E.mov",
+     "bytes": 287980307,
+     "folder": "Videolar"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "book"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A020",
+   "creator": "Cansu C.",
+   "sku": "40005-03",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/12w4-7EiwHD8pQEQhYOxK8UDWfUmMW8Nz/view?usp=drivesdk",
+     "title": "lv_0_20250908122553.mp4",
+     "bytes": 44174984,
+     "folder": "Videolar"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "black"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A021",
+   "creator": "Ecem D.",
+   "sku": "40001-03",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1iYqkPzjf9lnGcH9fuvE2Q5YMR4NQVw39/view?usp=drivesdk",
+     "title": "Edits_2Lagoma_20250731_145608.MOV",
+     "bytes": 48370610,
+     "folder": "Videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/19g_YQzM8gyjOjjl08v7e_cTeS43t43bT/view?usp=drivesdk",
+     "title": "Edits_2Lagoma_20250731_145724.MOV",
+     "bytes": 48383974,
+     "folder": "Videolar"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "black"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A022",
+   "creator": "Sinem G.",
+   "sku": "40001-03",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1jU9oMHHVceEVIt3Cfv2txdkASjefYi0C/view?usp=drivesdk",
+     "title": "IMG_9656.mp4",
+     "bytes": 119318001,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "black"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A023",
+   "creator": "Yasemin A.",
+   "sku": "40001-03",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1i3YUvgJXABb34FvLXzRb6N5KIpambi1S/view?usp=drivesdk",
+     "title": "IMG_7344.mp4",
+     "bytes": 177550445,
+     "folder": "Reels"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1gBaRXgrZgrzyK_6W83SlqlQRZkrol9SE/view?usp=drivesdk",
+     "title": "IMG_9196.mp4",
+     "bytes": 157586689,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "black"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A024",
+   "creator": "Öykü B.",
+   "sku": "40001-03",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1XQ2BqPxMfz05wnHHQXa043uqPbCDnNcb/view?usp=drivesdk",
+     "title": "IMG_5658.mov",
+     "bytes": 42933193,
+     "folder": "Video"
+    },
+    {
+     "url": "https://drive.google.com/file/d/14K_bSfRr3PyZmv4v8fbW1AARu-C1jM3-/view?usp=drivesdk",
+     "title": "lagoma.MOV",
+     "bytes": 299393243,
+     "folder": "Video"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "bianca"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A025",
+   "creator": "Ebru A.",
+   "sku": "1388-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1e9aanQgzch3MQc3-3_8G10RIj6SejJsn/view?usp=drivesdk",
+     "title": "LAGOMA RV.MP4",
+     "bytes": 107492374,
+     "folder": "Reels"
+    }
+   ]
+  },
+  {
+   "kind": "raw",
+   "products": [
+    "bianca"
+   ],
+   "label": "Ham çekim",
+   "id": "A026",
+   "creator": "Ebru A.",
+   "sku": "1388-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/18AgQGzGorRafG7sFAUOC6DBWkGVbgN0t/view?usp=drivesdk",
+     "title": "IMG_7301.MP4",
+     "bytes": 10529178,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/16DI89rV1CvFLCG4vjEilE2bD6xKq6Q53/view?usp=drivesdk",
+     "title": "IMG_7302.MP4",
+     "bytes": 6647525,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/15P5ID_--JdDpX3Q6X2eRDrG3ThqqcgXp/view?usp=drivesdk",
+     "title": "IMG_7303.MP4",
+     "bytes": 17611354,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/14E8t051wefOhIF1XEssJYKndwQ55yEiS/view?usp=drivesdk",
+     "title": "IMG_7304.MP4",
+     "bytes": 3560340,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1X_xn9VFKrbL5T3fJm-Yq1mx5cjm5SoVt/view?usp=drivesdk",
+     "title": "IMG_7305.MP4",
+     "bytes": 16190168,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1wYf5qcSLvqv90GkvnyFha6yXTePyEnGh/view?usp=drivesdk",
+     "title": "IMG_7306.MP4",
+     "bytes": 2415869,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1hAEF4_YdXyAF6gaVXn859c96p4XWkI6P/view?usp=drivesdk",
+     "title": "IMG_7307.MP4",
+     "bytes": 19850634,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1ThN-Lre2sD97MJ4lldWkFuQJ0cyDmp9-/view?usp=drivesdk",
+     "title": "IMG_7308.MP4",
+     "bytes": 185937361,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1c9hLFr049vht6obLpNq8SX3i1ltWV3F8/view?usp=drivesdk",
+     "title": "IMG_7309.MP4",
+     "bytes": 2023278,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/14qoomqh2L3oOLKqXrD9htMJ60oj5TyVr/view?usp=drivesdk",
+     "title": "IMG_7310.MP4",
+     "bytes": 4540708,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/120aCGghDxy863Ap5UZJtsllJvXD6TLkT/view?usp=drivesdk",
+     "title": "IMG_7311.MP4",
+     "bytes": 7266712,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1-xdCYtg1JyAIpO6r0GwfFwMYxiDHCuUr/view?usp=drivesdk",
+     "title": "IMG_7312.MP4",
+     "bytes": 3683942,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1tfllR7foffa4d-MYVStMuasNBkbn9c6S/view?usp=drivesdk",
+     "title": "IMG_7313.MP4",
+     "bytes": 2418791,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1JRCVh2HxAJxeX4DmICVHTqxXyJFWmHvU/view?usp=drivesdk",
+     "title": "IMG_7314.MP4",
+     "bytes": 2873556,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1Gl7PP8VJ5Qav8JXDyETMdtHrLxocYOug/view?usp=drivesdk",
+     "title": "IMG_7315.MP4",
+     "bytes": 3532613,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1ZjmL_zBQRtf0U1SIetkSA8je1s5Z8sn7/view?usp=drivesdk",
+     "title": "IMG_7316.MP4",
+     "bytes": 15427688,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1OyrmbNhmC1zDgrLS9FF9ImjbYyya58pD/view?usp=drivesdk",
+     "title": "IMG_7317.MP4",
+     "bytes": 9085155,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1MVHhb52dbbld0_Ag3cdkIgtjp8clVhnM/view?usp=drivesdk",
+     "title": "IMG_7318.MP4",
+     "bytes": 4307480,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1Jhh16n_AEhAgrU4iZ5BQQGf4nyepARYb/view?usp=drivesdk",
+     "title": "IMG_7319.MP4",
+     "bytes": 3358165,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1eNMBuRbXD17zeY4vOD6a5uLGUp2Oarw-/view?usp=drivesdk",
+     "title": "IMG_7320.MP4",
+     "bytes": 5565134,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1b1854h6V0wAqHbHi8F-Sv4ZAJaqXZu9V/view?usp=drivesdk",
+     "title": "IMG_7321.MP4",
+     "bytes": 7443612,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1nzp-2_3BmN_7aacyKDyC0uNIaUQvYi0F/view?usp=drivesdk",
+     "title": "IMG_7322.MP4",
+     "bytes": 12872469,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1i_ItM9L3-DqtUTcimvHpVRqd6hTW6Ous/view?usp=drivesdk",
+     "title": "IMG_7323.MP4",
+     "bytes": 5337145,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1z7imPH32UA5l5XOqVF7AxbTeWxCMKAUJ/view?usp=drivesdk",
+     "title": "IMG_7324.MP4",
+     "bytes": 12467597,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1o3kLmJEkFb9XTKVxjkj7_-b82ufKGBrq/view?usp=drivesdk",
+     "title": "IMG_7325.MP4",
+     "bytes": 3161263,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1jeKaHJ6zRWhJuFovEiRVkWxaPeY8qxaY/view?usp=drivesdk",
+     "title": "IMG_7326.MP4",
+     "bytes": 3221856,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1AEsPtu-6i9E-mJX20PqzyGArMyDftHO-/view?usp=drivesdk",
+     "title": "IMG_7327.MP4",
+     "bytes": 3723416,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/16ozgaiBd8qjXY1CudMucBynvdDDmv4cz/view?usp=drivesdk",
+     "title": "IMG_7328.MP4",
+     "bytes": 2174998,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1v2HGywcqxUz62TlKVXgaNgLB2niQj9vo/view?usp=drivesdk",
+     "title": "IMG_7329.MP4",
+     "bytes": 2829799,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1XistM3kyufBxJyb_N6aDjB8qq3iyXojD/view?usp=drivesdk",
+     "title": "IMG_7330.MP4",
+     "bytes": 5362510,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1k_w6Zkfc2dynLUnHLvRx6LqCAdrso3nu/view?usp=drivesdk",
+     "title": "IMG_7331.MP4",
+     "bytes": 3406959,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1f7fY97vxQJ0DXsncUx2fRVs6Fyag34Iv/view?usp=drivesdk",
+     "title": "IMG_7332.MP4",
+     "bytes": 3825872,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1GFzMVnMU_XPuE_d2SOqKx4yEy8Twhg_R/view?usp=drivesdk",
+     "title": "IMG_7333.MP4",
+     "bytes": 2792432,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1zSH4G8AcbFGItnDzywrvq1Vz9FZCWlz7/view?usp=drivesdk",
+     "title": "IMG_7334.MP4",
+     "bytes": 4404050,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1uRcOqhnPnC0vl5eRwaxWgrBT2Sal2ndY/view?usp=drivesdk",
+     "title": "IMG_7335.MP4",
+     "bytes": 4570759,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1HoAROd8gjDhkC26mCQPrF4bvgBKFB7P2/view?usp=drivesdk",
+     "title": "IMG_7336.MP4",
+     "bytes": 2828917,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/19LbtnFnPt9v_8WtBavRBnOOaJEqNc0wm/view?usp=drivesdk",
+     "title": "IMG_7337.MP4",
+     "bytes": 3764330,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1hCk7yneICzjdss20EHzF8-JdR7Un8V0f/view?usp=drivesdk",
+     "title": "IMG_7338.MP4",
+     "bytes": 3548744,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1mofrdofjpuVzo7ccQF0ni_bh5Pp_Omeo/view?usp=drivesdk",
+     "title": "IMG_7339.MP4",
+     "bytes": 2996912,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1qGjtFVGFmXf54jIioW_c593ct7L4AWPf/view?usp=drivesdk",
+     "title": "IMG_7340.MP4",
+     "bytes": 2768230,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1TBJ9KDj3jMDN6uIhXypuG7HPN48SpfXb/view?usp=drivesdk",
+     "title": "IMG_7341.MP4",
+     "bytes": 2238145,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/17uPnVHzZNVcT_pXB7y4Md3UQBeGprzVH/view?usp=drivesdk",
+     "title": "IMG_7342.MP4",
+     "bytes": 2350542,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1DTmGrBYAL7VxdLddU1wCvGGJZE98pt9I/view?usp=drivesdk",
+     "title": "IMG_7343.MP4",
+     "bytes": 3152749,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1s3jh8EDzikdZyn5HH4cNwha6BDvOOClL/view?usp=drivesdk",
+     "title": "IMG_7344.MP4",
+     "bytes": 3767021,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1U0CDYTKDoSDSEzr4sNajSwN0XjGImtag/view?usp=drivesdk",
+     "title": "IMG_7345.MP4",
+     "bytes": 2841015,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1hXZ_gUtKb2-NLhSfMHKwelcY_efPUWkH/view?usp=drivesdk",
+     "title": "IMG_7346.MP4",
+     "bytes": 6404334,
+     "folder": "Ham videolar"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1hFV5a3zYLdPl_KufyG86XrAblp8fuLkC/view?usp=drivesdk",
+     "title": "IMG_7347.MP4",
+     "bytes": 3779645,
+     "folder": "Ham videolar"
+    }
+   ]
+  },
+  {
+   "kind": "drive",
+   "products": [
+    "bianca"
+   ],
+   "label": "Ürün çekimi",
+   "id": "A027",
+   "creator": "Mehtap D.",
+   "sku": "1388-01",
+   "files": [
+    {
+     "url": "https://drive.google.com/file/d/1SWD4qyna4UjVGwveTaQjkKnowtR4VKye/view?usp=drivesdk",
+     "title": "Edits_Lagoma…1439.MOV",
+     "bytes": 64172167,
+     "folder": "Videolar"
+    }
+   ]
+  }
+ ]
+}

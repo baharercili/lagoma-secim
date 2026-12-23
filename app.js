@@ -186,7 +186,20 @@ function cardFooter(card,x){
  if(k&&g){const badge=document.createElement('span');badge.className='conflict';badge.textContent='Oylar farklı';el.append(badge)}
  const t=document.createElement('span');t.textContent=action;el.append(t)
 }
+function setVideoLink(){
+ const selected=lucea?'Lucea':$('family').value;
+ const a=$('videoList');
+ const family=videoFamilies.has(selected)?selected:'';
+ a.href='./videolar.html?v=32'+(family?'&koleksiyon='+encodeURIComponent(family):'');
+ a.textContent=family?family+' videoları':'Influencer videoları';
+}
+const videoFamilies=new Set(['Alaca','Avina','Bianca','Cosmos','Delta','Ganos','Harmonia','Helsinki','Lirya','Lucea','Mercan','Pena','Rattan','Tigris','Velora']);
+function restoreFamily(){
+ const requested=params.get('koleksiyon');
+ if(requested&&[...$('family').options].some(x=>x.value===requested))$('family').value=requested;
+}
 function draw(){
+ setVideoLink();
  if(auditPage)return cutouts.draw();
  if(!synced||revisionPage&&!revisions.ready)return;
  $('grid').removeAttribute('aria-busy');
@@ -357,7 +370,7 @@ async function start(){
  if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)){token=hex(crypto.getRandomValues(new Uint8Array(32)));persist('visitor',token)}
  person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
  if(auditPage){
-  data=await cutouts.load();
+  data=await cutouts.load();restoreFamily();
   revisions.init();synced=true;draw();retry();
   setInterval(()=>{if(!document.hidden)retry()},20000);
   return
@@ -402,6 +415,7 @@ async function start(){
   for(const m of new Set(data.map(x=>x.model)))$('model').add(new Option(m,m));
   $('model').hidden=false;
  }else for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
+ if(library&&!inspiration)restoreFamily();
  if(coverPicker.active()&&params.get('secim')==='kapak')mode='covers';
  if(coverPicker.active()&&params.get('secim')==='banner')mode='banners';
  const code=(params.get('kod')||'').toUpperCase();
