@@ -372,7 +372,7 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=flow2412',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=amora2017',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
