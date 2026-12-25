@@ -3,7 +3,32 @@ const album=(()=>{
  const selected=new Map(),places=new Map(),busy=new Set();
  let fetching=false,ready=false,syncError='',saveError='';
  const keyOf=x=>x.copy||x.code;
- const groupId=x=>x.room||keyOf(x);
+ const groupId=x=>x.room||x.soloGroup||keyOf(x);
+ function groupSingles(pool){
+  const variants=new Map(),candidates=[];
+  const norm=t=>String(t||'').toLocaleLowerCase('tr-TR').normalize('NFC').replace(/[·.,–—-]+/g,' ').replace(/\s+/g,' ').trim();
+  const keys=new Map();
+  for(const x of pool.values()){
+   if(x.room||x.copy||x.kind!=='photo'||x.family?.length!==1||/takım|üçlü|ikili|\+| ve |Ana sayfa|Stilini tamamla|[0-9] üründe|[0-9] seçenekte/i.test(x.title+' '+(x.desc?.match(/^\d+ (?:üründe|seçenekte)/)?.[0]||'')))continue;
+   const name=norm(x.title),detail=norm(x.desc);
+   if(!name||!norm(x.family[0])||!name.startsWith(norm(x.family[0])))continue;
+   const label=name+'|'+detail;
+   if(x.cover){if(!keys.has(label))keys.set(label,new Set());keys.get(label).add(x.cover)}
+   candidates.push({x,label,detail})
+  }
+  for(const {x,label,detail} of candidates){
+   const matches=keys.get(label);
+   const sku=x.cover||(matches?.size===1?[...matches][0]:'');
+   if(!sku&&(!detail||/mekân fotoğrafı|mekan fotoğrafı|çekim|üründe|seçenekte|katalog|arşiv|takım/.test(detail)||matches?.size>1))continue;
+   const k='tekil/'+(sku||label);
+   if(!variants.has(k))variants.set(k,[]);
+   variants.get(k).push(x)
+  }
+  for(const [id,rows] of variants)if(rows.length>1){
+   const desc=rows.find(r=>!r.tags?.length&&r.desc&&!/üründe|seçenekte|mekân fotoğrafı/i.test(r.desc))?.desc;
+   for(const r of rows){r.soloGroup=id;r.soloLabel=desc||''}
+  }
+ }
  const blank={state:'',requested:false,version:0};
  const place=x=>places.get(keyOf(x))||blank;
  const node=(tag,cls,text)=>{
@@ -27,6 +52,7 @@ const album=(()=>{
   for(const codes of groups.copies){
    for(const code of codes)if(pool.has(code))pool.get(code).copy=codes[0]
   }
+  if(!inspiration&&!wowPage&&!revisionPage)groupSingles(pool);
   return [...pool.values()]
  }
  const accepted=x=>choices(x.code).some(r=>r.choice==='k');
@@ -48,9 +74,9 @@ const album=(()=>{
  let lastCode;
  function searchRoom(items,q){
   const target=/^[lg][0-9]{4}$/.test(q)?items.find(x=>x.code===q.toUpperCase()):null;
-  if(target?.room&&lastCode!==target.code)selected.set(target.room,target.code);
+  if(target&&(target.room||target.soloGroup)&&lastCode!==target.code)selected.set(groupId(target),target.code);
   lastCode=target?.code;
-  return target?.room
+  return target?.room||target?.soloGroup
  }
  function bySite(items){
   const rule=$('siteFilter').value;
@@ -62,6 +88,7 @@ const album=(()=>{
  }
  function filter(items,kind){
   if(!kind)return items;
+  if(kind==='room')return group(items).filter(a=>a.length>1&&(a[0].room||a[0].soloGroup)).flat();
   const property=kind==='room'?'room':'copy';
   const multiple=new Set(group(items).filter(a=>a.length>1).map(a=>a[0][property]));
   return items.filter(x=>x[property]&&multiple.has(x[property]))
@@ -70,6 +97,8 @@ const album=(()=>{
   const n=count(items),rooms=group(items).filter(a=>a.length>1&&a[0].room).length;
   const parts=[n+(inspiration?' ilham görseli':' fotoğraf')];
   if(rooms)parts.push(rooms+' mekân grubu');
+  const singles=group(items).filter(a=>a.length>1&&a[0].soloGroup).length;
+  if(singles)parts.push(singles+' tekil ürün grubu');
   if(items.length>n)parts.push((items.length-n)+' kopya birleştirildi');
   $('summary').textContent=parts.join(' · ');
  }
@@ -79,7 +108,7 @@ const album=(()=>{
  function strip(x,list,modal){
   const div=node('div','room');
   if(list.length<2)return div;
-  const title=x.room?x.room+' · '+list.length+' kare':'Aynı fotoğraf · '+list.length+' kayıt';
+  const title=x.room?x.room+' · '+list.length+' kare':x.soloGroup?'Tekil ürün · '+(x.soloLabel?x.soloLabel+' · ':'')+list.length+' kare':'Aynı fotoğraf · '+list.length+' kayıt';
   const bar=node('div','thumbs');
   bar.setAttribute('role','group');bar.setAttribute('aria-label',title);
   for(const y of list){

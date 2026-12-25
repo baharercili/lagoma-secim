@@ -216,7 +216,7 @@ function draw(){
  }
  if(lucea)$('summary').textContent=base.length+' fotoğraf · Aynı fotoğrafın tüm galerilerde tek kaydı var.';
  const room=library&&!inspiration&&!wowPage&&!revisionPage&&album.searchRoom(base,q);
- let all=base.filter(x=>matches(x)&&(!model||x.model===model)&&(!q||(room&&room===x.room)||x.search.includes(q)||revisions.notes(x).some(n=>fold(n).includes(q))));
+ let all=base.filter(x=>matches(x)&&(!model||x.model===model)&&(!q||(room&&(room===x.room||room===x.soloGroup))||x.search.includes(q)||revisions.notes(x).some(n=>fold(n).includes(q))));
  if(wowPage){
   all=all.map(x=>({x,...stats(x)})).filter(r=>r.wows&&!r.blocked&&!r.x.review)
    .sort((a,b)=>b.wows-a.wows||a.x.code.localeCompare(b.x.code)).map(r=>r.x);
@@ -372,7 +372,7 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=ravenOlcu2171',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=tekil2190',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
