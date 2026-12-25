@@ -28,13 +28,15 @@ function watch(row){
  video.play().catch(()=>{if(video.error)$('problem').hidden=false})
 }
 const videoItem=r=>({code:r.url?'VD-'+r.url.split('/d/')[1].split('/')[0]:'V-'+r.id});
-const toAdd=x=>infVotes.matches(videoItem(x),'k');
+const publishedReels=new Set(["DhPf5BVIRT5","DguzeGutAQi","DgQBAtWM-FV","Df7pTI_MPbz","Df7LIirIvv-","Df2NgS_sgmt","DfpJefKoBaD","DVuzub2jAXR","DTf1KXkDGnh","DQhRxsDChhB","DDXfWNWo_7e","C_AiLZ5Os2l","C-qNS18gwo-","C9rVYUiisYv","C1m7FgOtjvu","DeM2GuMO3sm","DQyay4WjKw0","CyvSzesMjam"]);
+const published=r=>r.kind==='live'||r.kind==='instagram'&&publishedReels.has(r.id);
+const toAdd=x=>!published(x)&&infVotes.matches(videoItem(x),'k');
 const requested=r=>r.kind==='instagram'?toAdd(r):r.kind==='drive'&&r.files.some(toAdd);
 const modes={
  tumu:['Tümü',r=>r.kind!=='raw','Ham çekimler üst menüde. Drive dosyaları aynı çekimin altında gruplanır.'],
- yok:['Sitede yok',r=>r.kind==='instagram'&&!r.check,'Ana sayfadaki 30 influencer videosu arasında bulunmayan, ürünü belirlenmiş Reels çekimleri.'],
+ yok:['Sitede yok',r=>r.kind==='instagram'&&!r.check&&!published(r),'Henüz yayımlanmamış ve ürünü belirlenmiş Reels çekimleri.'],
  eklensin:['Eklenecekler',requested,'Siteye eklenmesini istediğin videolar. Yayınlanana kadar isteğini geri alabilirsin.'],
- var:['Sitede var',r=>r.kind==='live','Ana sayfadaki videoları burada oynatabilirsin. Aynı çekimin Instagram bağlantısı kartında.'],
+ var:['Sitede var',published,'Ana sayfada ve ilgili ürünlerde gösterilen videolar. Reels çekimlerini Instagram bağlantısından açabilirsin.'],
  instagram:['Instagram',r=>!!r.reel,'Ortak gönderiler ve ürünle ilişkilendirilen etiketli çekimler. Reels bağlantıları Instagram’da açılır.'],
  drive:['Drive',r=>r.kind==='drive','Klasörlere göre gruplandı. Mağazadaki kurguyla aynı olabilecek dosyaların yayın durumu açık bırakıldı.'],
  kontrol:['Kontrol',r=>!!r.check,'Ürün, kurgu veya kampanya bilgisi kontrol bekliyor. Bu kayıtlar otomatik olarak Sitede yok listesine girmez.'],
@@ -97,10 +99,10 @@ function media(row){
 const photoGroups=new Map(),photoFamilies=new Set();
 function card(row,cat){
  const el=node('article','clip '+row.kind);el.dataset.id=row.id;
- const isStore=row.kind==='live';
+ const isStore=published(row);
  const caption=node('div','identity');
  const badge=row.files?(row.kind==='raw'?'Ham çekim':'Drive'):isStore?'Sitede var':row.check?'Kontrol':'Sitede yok';
- caption.append(node('span','state'+(row.check?' review':''),badge),node('span','meta',row.date||row.sku||(row.tag?'Etiketli':isStore?row.duration+' sn':'Ortak gönderi')));
+ caption.append(node('span','state'+(row.check?' review':''),badge),node('span','meta',row.date||row.sku||(row.tag?'Etiketli':row.kind==='live'?row.duration+' sn':'Ortak gönderi')));
  const content=node('div','info'),middle=node('div','clipBody');
  const title=node('h2','',row.creator);
  content.append(title,node('p','theme',row.label));
@@ -114,10 +116,10 @@ function card(row,cat){
  content.append(products);
  if(row.reel){
   const actions=node('div','actions');
-  if(isStore){
+  if(row.kind==='live'){
    const b=node('button','watch','▶ İzle');b.onclick=()=>watch(row);actions.append(b)
   }
-  actions.append(link(row.reel,isStore?'Instagram ↗':'Reels’i aç ↗','ig'));
+  actions.append(link(row.reel,row.kind==='live'?'Instagram ↗':'Reels’i aç ↗','ig'));
   if(row.repost)actions.append(link(row.repost,'Tekrar paylaşım ↗','repost'));
   content.append(actions);
   if(!isStore)content.append(infVotes.siteControl(videoItem(row)))
@@ -159,7 +161,7 @@ async function init(){
    if(shoot?.user)row.words+=' '+fold('@'+shoot.user)
   }
  }).catch(()=>{});
- const order=r=>r.kind==='raw'?5:r.kind==='drive'?4:r.kind==='live'?2:r.check?3:r.tag?1:0;
+ const order=r=>r.kind==='raw'?5:r.kind==='drive'?4:published(r)?2:r.check?3:r.tag?1:0;
  rows.sort((a,b)=>order(a)-order(b));
  const sum=(list)=>list.reduce((total,r)=>total+(r.files?.length||1),0);
  $('status').textContent=rows.filter(r=>r.reel).length+' Reels · '+sum(rows.filter(r=>r.files))+' Drive dosyası';
