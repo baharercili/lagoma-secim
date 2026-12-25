@@ -15,16 +15,14 @@ const date=p=>p.date?new Date(p.date+'T12:00:00').toLocaleDateString('tr',{day:'
 const ig='https://www.instagram.com/';
 const permalink=(g,p)=>ig+g.user+'/p/'+p.id+'/';
 const preview=(p,small=false)=>p.fromHome?(small?p.src:p.full):'./cekimler/'+(small?'mini/':'')+p.code+'.webp';
-const drive=p=>p.fromHome?p.full:'https://drive.google.com/file/d/'+p.drive+'/view';
+const drive=p=>p.igPost?ig+'p/'+p.igPost+'/':p.fromHome?p.full:'https://drive.google.com/file/d/'+p.drive+'/view';
 const count=(list,key)=>list.reduce((s,g)=>s+g[key].length,0);
 const modes={
  tumu:['Tümü','Çekim grupları ve etiketli hesaplar.'],
  ev:['Gerçek ev','İşaretlediğin kareler ve influencer fotoğrafları.'],
  kareler:['Tüm kareler','Her fotoğraf için karar ver. Seçimi geri almak için aynı düğmeye tekrar dokun.'],
  drive:['Drive','Önizlemeler herkese açık. Asıllar mevcut Drive izinleriyle açılır.'],
- instagram:['Instagram','Etiketli fotoğraf ve albümler. Bir albüm tek gönderi sayılır.'],
- ortak:['İki kaynak','Hem Drive’da çekimi hem Instagram’da etiketli gönderisi olan hesaplar.'],
- secimler:['Seçkiler','Dergi, tasarım, marka ve ürün seçkileri.'],
+ instagram:['Instagram','Yalnızca seçilen Instagram kareleri. Her fotoğrafı ayrı değerlendirebilirsin.'],
  kontrol:['Kontrol','Hesabı, ürünü veya yayın kararı kontrol bekleyen çekimler.']
 };
 let mode=Object.hasOwn(modes,qp.get('filtre'))?qp.get('filtre'):'tumu';
@@ -87,15 +85,16 @@ function navigate(index){
  help.replaceChildren();
  if(p.code){
   const img=thumb(p,label(active)+' · '+active.title+' · '+p.code,false);
-  img.loading='eager';img.onerror=()=>{if(img.parentElement===slide)slide.replaceChildren(el('p','','Önizleme açılamadı. Drive bağlantısını kullanabilirsin.'))};
-  slide.append(img);orig.href=drive(p);orig.textContent='Aslını Drive’da aç ↗';
+  img.loading='eager';img.onerror=()=>{if(img.parentElement===slide)slide.replaceChildren(el('p','','Önizleme açılamadı. Kaynak bağlantısını kullanabilirsin.'))};
+  slide.append(img);orig.href=drive(p);orig.textContent=p.igPost?'Instagram’da aç ↗':'Aslını Drive’da aç ↗';
   if(p.fromHome){
    orig.textContent='Tam boy aç ↗';orig.target='_blank';
    const move=button('Styling’e geri al','textLink',async()=>{move.disabled=true;try{
-    if(await infVotes.returnHome(p)){location.assign('./?v=ev43&kod='+p.code);return}
+    if(await infVotes.returnHome(p)){location.assign('./?v=ev47&kod='+p.code);return}
    }catch{}move.textContent='Kaydedilemedi · Yeniden dene';move.disabled=false});
    help.append(move)
-  }else if(p.styling)help.textContent='Aynı kare · '+p.styling;
+  }else if(p.igPost)help.textContent='Instagram · '+label(active);
+  else if(p.styling)help.textContent='Aynı kare · '+p.styling;
   else if(p.near&&frames.some(f=>f.code===p.near))help.append(button(p.near+' ile benzer · Diğer kareye git','textLink',()=>navigate(frames.findIndex(f=>f.code===p.near))));
   else help.textContent='Önizleme · Asıl dosya için Drive erişimi gerekir.'
  }else{
@@ -168,7 +167,7 @@ function postList(g){
 }
 function card(g,query){
  const a=el('article','shoot');a.dataset.id=g.id;
- const displayPhotos=g.photos.length&&!['instagram','secimler'].includes(mode);
+ const displayPhotos=g.photos.length>0;
  const idx=g.photos.findIndex(x=>query.some(q=>q&&[x.code,x.styling].includes(q.toUpperCase())));
  if(displayPhotos){
   const cover=g.photos[idx<0?0:idx];
@@ -214,14 +213,14 @@ function card(g,query){
   const term=g.videoHandles?'@'+g.user:g.id;
   foot.append(link('./videolar.html?v=ev42&ara='+encodeURIComponent(term),g.videoHandles?'Videoları →':'Drive videoları →'))
  }
- if(displayPhotos)foot.append(link(drive(g.photos[idx<0?0:idx]),g.fromHome?'Tam boy aç ↗':'Drive ↗'));
+ if(displayPhotos)foot.append(link(drive(g.photos[idx<0?0:idx]),g.igSelected?'Instagram ↗':g.fromHome?'Tam boy aç ↗':'Drive ↗'));
  if(foot.childElementCount)content.append(foot);
  a.append(content);return a
 }
 function subset(base,key){
- if(key==='drive')return base.filter(g=>g.photos.length&&!g.fromHome);
+ if(key==='drive')return base.filter(g=>g.photos.length&&!g.fromHome&&!g.igSelected);
  if(key==='ev'||key==='kareler')return base.filter(g=>g.photos.length);
- if(key==='instagram')return base.filter(g=>g.posts.length);
+ if(key==='instagram')return base.filter(g=>g.igSelected&&g.photos.length);
  if(key==='ortak')return base.filter(g=>g.common??(g.posts.length&&g.photos.length));
  if(key==='kontrol')return base.filter(g=>g.needsReview??(g.note||(!g.photos.length&&!g.feature)));
  if(key==='secimler')return base.map(g=>g.feature?g:{...g,posts:g.posts.filter(p=>p.editorial)}).filter(g=>g.posts.length);
@@ -240,7 +239,7 @@ async function loadHomes(groups){
  }while(after);
  if(!marked.length)return [];
  const [library,styles,sizes,colors,catalog,sets]=await Promise.all(['library','fotograflar','boyutlar','lucea','lucea-katalog','lucea-takimlar'].map(async file=>{
-  const r=await fetch('./'+file+'.json?v=ev43',{cache:'no-cache'});if(!r.ok)throw Error();return r.json()
+  const r=await fetch('./'+file+'.json?v=ev47',{cache:'no-cache'});if(!r.ok)throw Error();return r.json()
  }));
  const byId=new Map([...colors,...catalog,...sets,...library.images,...styles].map(x=>[x.code,x]));
  const out=[];
@@ -252,9 +251,12 @@ async function loadHomes(groups){
  return out
 }
 async function init(){
- const response=await fetch('./influencer.json?v=33',{cache:'no-cache'});
+ const response=await fetch('./influencer.json?v=ev47',{cache:'no-cache'});
  if(!response.ok)throw new Error('Fotoğraf listesi alınamadı');
- const {products,categories,groups}=await response.json();
+ const {products,categories,groups:sourceGroups}=await response.json();
+ Object.assign(products,{"lside":{"family":"Lirya","category":"y","name":"Lirya Yan Sehpa","url":"/products/lirya-yuvarlak-rafli-yan-sehpa","kind":"product"},"cos2":{"family":"Cosmos","category":"b","name":"Cosmos Kitaplık · 2 yan modül · Meşe","url":"/products/cosmos-ozellestirilebilir-moduler-kitaplik-2-modul-yan","kind":"product"}});
+ const selectedPosts=[{"id":"ig-DCMvNCzgMZU","user":"glamaison","title":"Ahşap raflar ve siyah çerçeve","products":["book"],"photos":[{"code":"F237","igPost":"DCMvNCzgMZU","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]},{"id":"ig-DfSPKosjPgr","user":"gilmoresshome","title":"Bordo konsol ve galeri duvarı","products":["red"],"photos":[{"code":"F238","igPost":"DfSPKosjPgr","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]},{"id":"ig-DgsKvAtiBdo","user":"cozywitheda","title":"Meşe sehpalarla sabah kahvesi","products":["lirya","lside"],"photos":[{"code":"F239","igPost":"DgsKvAtiBdo","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]},{"id":"ig-Dg4o7gzjSGn","user":"houseofwithcat","title":"Çerçeveler ve kahve köşesi","products":["cos2"],"photos":[{"code":"F240","igPost":"Dg4o7gzjSGn","realHome":true,"selectedIG":true},{"code":"F241","igPost":"Dg4o7gzjSGn","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]},{"id":"ig-DcMPc6xjAJ4","user":"sezenyasacinar","title":"Raflı konsol ve yuvarlak ayna","products":["shelf"],"photos":[{"code":"F242","igPost":"DcMPc6xjAJ4","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]},{"id":"ig-DSAJiXIjAXm","user":"icmimarsureyya","title":"Siyah sehpa ve gün ışığı","products":["delta"],"photos":[{"code":"F243","igPost":"DSAJiXIjAXm","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]},{"id":"ig-C_QKC9WCahE","user":"seymayadigar_","title":"Dergi ve kahve","products":["hside"],"photos":[{"code":"F244","igPost":"C_QKC9WCahE","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]},{"id":"ig-DBdqqanuisn","user":"dekorevimicin","title":"Siyah sehpa ve beyaz kanepe","products":["hmid"],"photos":[{"code":"F245","igPost":"DBdqqanuisn","realHome":true,"selectedIG":true},{"code":"F246","igPost":"DBdqqanuisn","realHome":true,"selectedIG":true},{"code":"F247","igPost":"DBdqqanuisn","realHome":true,"selectedIG":true},{"code":"F248","igPost":"DBdqqanuisn","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]},{"id":"ig-DIQrM2fo3bl","user":"damlannblogg","title":"Ahşap sehpa ve krem halı","products":["hmid"],"photos":[{"code":"F249","igPost":"DIQrM2fo3bl","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]},{"id":"ig-C71ivTOtSFV","user":"nacizanebiblog","title":"Işıklı salon ve ahşap sehpa","products":["hmid"],"photos":[{"code":"F250","igPost":"C71ivTOtSFV","realHome":true,"selectedIG":true},{"code":"F251","igPost":"C71ivTOtSFV","realHome":true,"selectedIG":true},{"code":"F252","igPost":"C71ivTOtSFV","realHome":true,"selectedIG":true}],"igSelected":true,"posts":[]}];
+ const groups=[...selectedPosts,...sourceGroups.filter(g=>g.photos.length).map(g=>({...g,posts:[],feature:false,common:false}))];
  let failedHomes=false;
  const fromStyle=await loadHomes(groups).catch(()=>{failedHomes=true;return []});
  for(const g of groups)for(const p of g.posts)p.realHome=!g.feature&&!p.editorial;
@@ -267,7 +269,7 @@ async function init(){
   g.matches=g.products.map(key=>products[key]);
   g.words=fold([g.id,g.title,g.creator,g.sku,label(g),...(g.families||[]),...g.posts.flatMap(p=>[p.id,p.date,p.label]),...g.photos.flatMap(p=>[p.code,p.styling]),...g.matches.flatMap(p=>[p.name,categories[p.category]])].join(' '))
  }
- $('status').textContent=count(groups,'photos')+' fotoğraf · '+count(groups,'posts')+' Instagram gönderisi'+(failedHomes?' · Gerçek ev işaretleri yüklenemedi. Yeniden dene.':'');
+ $('status').textContent=count(groups,'photos')+' fotoğraf · '+groups.filter(g=>g.igSelected).length+' Instagram gönderisi'+(failedHomes?' · Gerçek ev işaretleri yüklenemedi. Yeniden dene.':'');
  const tabs=new Map();
 
  decision.value=['pending','k','g','both'].includes(qp.get('karar'))?qp.get('karar'):'';
@@ -299,13 +301,13 @@ async function init(){
   for(const [k,b] of tabs){
    const list=subset(base,k);
    b.setAttribute('aria-pressed',String(mode===k));
-   b.lastElementChild.textContent=['drive','kareler','ev'].includes(k)?count(list,'photos'):['instagram','secimler'].includes(k)?count(list,'posts'):list.length
+   b.lastElementChild.textContent=['drive','kareler','ev','instagram'].includes(k)?count(list,'photos'):['instagram','secimler'].includes(k)?count(list,'posts'):list.length
   }
   let visible=subset(base,mode);
   if(['drive','kareler','ev'].includes(mode))visible=visible.map(g=>({...g,posts:[]}));
   const isIG=['instagram','secimler'].includes(mode);
   const shots=count(visible,'photos'),posts=count(visible,'posts');
-  $('count').textContent=visible.length?[f,visible.length+(isIG?' hesap':' grup'),!isIG&&shots&&shots+' fotoğraf',posts&&posts+' gönderi'].filter(Boolean).join(' · '):'Sonuç yok';
+  $('count').textContent=visible.length?[f,visible.length+(isIG?' hesap':' grup'),shots&&shots+' fotoğraf',posts&&posts+' gönderi'].filter(Boolean).join(' · '):'Sonuç yok';
   $('hint').textContent=modes[mode][1];
   $('related').hidden=!f;$('related').textContent=f+' · Styling seçimi →';
   $('related').href='./?v=33&koleksiyon='+encodeURIComponent(f);
@@ -317,7 +319,7 @@ async function init(){
    if(title)list.append(el('h2','sectionName',title));
    const grid=el('div','shootGrid');grid.append(...items.map(g=>card(g,q)));list.append(grid)
   }
-  if(mode==='kareler'||mode==='ev'){
+  if(mode==='kareler'||mode==='ev'||mode==='instagram'){
    list.append(...visible.map(g=>frameGrid(g)))
   }else if(isIG){
    const newest=g=>Math.max(...g.posts.map(p=>Number(p.date.replaceAll('-',''))||0));
