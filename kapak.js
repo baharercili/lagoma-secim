@@ -14,7 +14,7 @@ const coverPicker=(()=>{
  function index(catalog){
   // Mirror the styling gallery's finish names. Variant IDs stay as listed by the shop.
   products=catalog.map(p=>({...p,options:Object.fromEntries(
-   Object.entries(p.options).map(([id,name])=>[id,name.replaceAll('Ceviz','Koyu meşe')])
+   Object.entries(p.options).map(([id,name])=>[id,p.family==='Spil'?name:name.replaceAll('Ceviz','Koyu meşe')])
   )}));
   for(const p of products){
    for(const [id,name] of Object.entries(p.options))options.set(id,{...p,label:name})
