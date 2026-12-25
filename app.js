@@ -10,7 +10,7 @@ const wowPage=params.get('sekme')==='wow';
 const revisionPage=params.get('sekme')==='revize';
 const gallery=lucea&&['katalog','takimlar'].includes(params.get('galeri'))?params.get('galeri'):'renk';
 const teams=gallery==='takimlar';
-const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes','homes'];
+const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes'];
 let lib,hasText=false;
 if(library&&!wowPage&&!revisionPage)modes.push('reviewWow');
 if(coverPicker.active())modes.push('covers','banners');
@@ -190,10 +190,10 @@ function setVideoLink(){
  const selected=lucea?'Lucea':$('family').value;
  const a=$('videoList');
  const showPhotos=photoFamilies.has(selected);
- $('photoList').href='./influencer.html?v=33'+(showPhotos?'&koleksiyon='+encodeURIComponent(selected):'');
+ $('photoList').href='./influencer.html?v=ev43'+(showPhotos?'&koleksiyon='+encodeURIComponent(selected):'');
  $('photoList').textContent=showPhotos?selected+' influencer fotoğrafları':'Influencer fotoğrafları';
  const family=videoFamilies.has(selected)?selected:'';
- a.href='./videolar.html?v=33'+(family?'&koleksiyon='+encodeURIComponent(family):'');
+ a.href='./videolar.html?v=ev42'+(family?'&koleksiyon='+encodeURIComponent(family):'');
  a.textContent=family?family+' videoları':'Influencer videoları';
 }
 const photoFamilies=new Set(['Avina','Bianca','Cosmos','Delta','Ganos','Harmonia','Helsinki','Lirya','Lucea','Mercan','Rattan','Velora']);
@@ -205,11 +205,14 @@ function restoreFamily(){
 function draw(){
  setVideoLink();
  if(auditPage)return cutouts.draw();
- if(!synced||revisionPage&&!revisions.ready)return;
+ if(!synced||!revisions.ready)return;
  $('grid').removeAttribute('aria-busy');
  const q=fold($('q').value),f=$('family').value,model=$('model').value;
  const matches=x=>(!hasText||x.text)&&(!f||(teams?x.series===f||x.palette===f:lucea?x.desc===f:x.family.includes(f)));
- const base=library?data.filter(album.visible):data.filter(x=>!stats(x).blocked);
+ const marked=new Set(data.filter(x=>revisions.get(x).realHome||homeAliases.has(x.code)).map(x=>x.copy||x.code));
+ const base=data.filter(x=>!marked.has(x.copy||x.code)&&(library?album.visible(x):!stats(x).blocked));
+ const find=data.find(x=>x.code===q.toUpperCase()&&marked.has(x.copy||x.code));
+ if(find&&!dlg.open){location.replace('./influencer.html?v=ev43&ara='+encodeURIComponent(revisions.get(find).realHome?find.code:data.find(y=>(y.copy||y.code)===(find.copy||find.code)&&revisions.get(y).realHome)?.code||find.code));return}
  if(revisionPage){
   const n=base.reduce((sum,x)=>sum+revisions.get(x).marks.length,0);
   $('summary').textContent=base.length+' fotoğraf · '+n+' işaretli bölge';
@@ -242,7 +245,7 @@ function draw(){
    $(k).replaceChildren(modeName+' ',number)
   }else $(k).textContent=modeName+' '+count
  }
- $('homes').disabled=!revisions.ready;
+ $('homes').hidden=true;
  $('covers').hidden=!coverPicker.active();$('covers').disabled=!coverPicker.ready();
  $('banners').hidden=!coverPicker.active();$('banners').disabled=!bannerPicker.ready();
  $('undo').disabled=!historyStack.length;
@@ -372,10 +375,11 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=spilceviz',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=ev43',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
+const homeAliases=new Set(['L0247']);
 async function start(){
  if(params.get('sekme')==='eksik')return openMissing();
  const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');

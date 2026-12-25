@@ -20,9 +20,9 @@ const revisions=(()=>{
  function errors(){
   $('revAlert').textContent=saveError||loadError;
   $('revError').textContent=saveError||loadError;
-  if(revisionPage&&!ready&&loadError){
+  if(!auditPage&&!ready&&loadError){
    $('grid').removeAttribute('aria-busy');
-   $('summary').textContent='Revize listesi için bağlantı bekleniyor…'
+   $('summary').textContent='Görsel işaretleri için bağlantı bekleniyor…'
   }
  }
  async function sync(){
@@ -66,6 +66,12 @@ const revisions=(()=>{
    const row=await res.json();
    if(row.code!==code||row.version!==version+1)throw Error();
    apply(row);
+   if(change.action==='home'&&row.realHome){
+    if(active===x)dlg.close();
+    const n=$('homeFlash')||document.createElement('div');n.id='homeFlash';n.setAttribute('role','status');
+    const a=document.createElement('a');a.href='./influencer.html?v=ev43&ara='+code;a.textContent='Influencer fotoğraflarında gör →';
+    n.replaceChildren(code+' · Gerçek ev olarak işaretlendi. ',a);$('grid').before(n)
+   }
    if(active===x){
     if(['add','edit','remove'].includes(change.action))resetEditor();
     selected=change.action==='edit'?change.id:change.action==='add'?row.marks.at(-1).id:''

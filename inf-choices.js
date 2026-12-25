@@ -3,8 +3,8 @@
 const infVotes=(()=>{
  const api='https://lagoma-fotograf-notlari.createandgotr.chatgpt.site/api/';
  const prefix='lagoma-secim:1:', mine=new Map(), peers=new Map(), valid=new Set();
- const code=p=>'inf:'+(p.code||'IG-'+p.id);
- let storageOK=true,token,person,update=()=>{},since=0,lastId=0,busy=false,sending=false,offline=false,failed=false;
+ const code=p=>p.fromHome?p.code:'inf:'+(p.code||'IG-'+p.id);
+ let storageOK=true,token,person,update=()=>{},since=0,lastId=0,stylingSince=0,stylingId=0,busy=false,sending=false,offline=false,failed=false;
  const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');
  function read(key){try{return JSON.parse(localStorage.getItem(prefix+key))}catch{storageOK=false;return null}}
  function write(key,value){try{localStorage.setItem(prefix+key,JSON.stringify(value))}catch{storageOK=false}}
@@ -36,7 +36,7 @@ const infVotes=(()=>{
  function choose(key,choice){
   if(!valid.has(key))return;
   const prev=mine.get(key);
-  const row={choice:prev?.choice===choice?'':choice,version:Math.max(Date.now(),(prev?.version||0)+1),dirty:true};
+  const row={...prev,choice:prev?.choice===choice?'':choice,version:Math.max(Date.now(),(prev?.version||0)+1),dirty:true};
   mine.set(key,row);write(key,row);repaint();send()
  }
  function controls(p){
@@ -46,6 +46,9 @@ const infVotes=(()=>{
   for(const [value,title] of [['k','✓ Kalsın'],['g','× Gitsin']]){
    const b=document.createElement('button');b.type='button';b.textContent=title;b.dataset.choice=value;
    b.onclick=()=>choose(key,value);block.append(b)
+  }
+  if(p.realHome!==false){
+   const home=document.createElement('span');home.className='homeChecked';home.textContent='✓ Gerçek ev';home.setAttribute('role','checkbox');home.setAttribute('aria-checked','true');home.setAttribute('aria-readonly','true');block.append(home)
   }
   const s=document.createElement('small');s.className='otherVotes';block.append(s);
   paint(block);return block
@@ -59,7 +62,7 @@ const infVotes=(()=>{
     if(!batch.length)break;
     const result=await Promise.allSettled(batch.map(async([key,row])=>{
      const {version,choice}=row;
-     const r=await fetch(api+'secim',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,choice,version,code:key,note:''}),credentials:'omit',keepalive:true,signal:AbortSignal.timeout(15000)});
+     const r=await fetch(api+'secim',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,choice,version,code:key,note:row.note||''}),credentials:'omit',keepalive:true,signal:AbortSignal.timeout(15000)});
      if(!r.ok)throw Error();
      const data=await r.json();
      if(!data.saved||data.code!==key||data.version!==version)throw Error();
@@ -74,18 +77,20 @@ const infVotes=(()=>{
   if(busy||document.hidden||!person)return;
   busy=true;let changed=false;
   try{
+   for(const secondary of [false,true]){
+   if(secondary&&![...valid].some(k=>!k.startsWith('inf:')))continue;
    let more=true;
    while(more){
-    const r=await fetch(api+'ortak?scope=influencer&since='+since+'&id='+lastId,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)});
+    const r=await fetch(api+'ortak?'+(secondary?'':'scope=influencer&')+'since='+(secondary?stylingSince:since)+'&id='+(secondary?stylingId:lastId),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)});
     if(!r.ok)throw Error();
     const page=await r.json();
     for(const row of page.rows){
-     const key=row.code;since=row.updated;lastId=row.id;
+     const key=row.code;if(secondary){stylingSince=row.updated;stylingId=row.id}else{since=row.updated;lastId=row.id}
      if(!valid.has(key))continue;
      if(row.person===person){
       const local=mine.get(key);
       if(!local||row.version>local.version){
-       const v={choice:row.choice,version:row.version,dirty:false};
+       const v={choice:row.choice,version:row.version,dirty:false,...(secondary?{note:row.note||'',wow:!!row.wow}:{})};
        mine.set(key,v);write(key,v);changed=true
       }
      }else{
@@ -96,6 +101,7 @@ const infVotes=(()=>{
      }
     }
     more=page.more&&page.rows.length>0
+   }
    }
    offline=false
   }catch{offline=true}finally{busy=false;if(changed)repaint();else status()}
@@ -119,5 +125,10 @@ const infVotes=(()=>{
   window.addEventListener('online',retry);document.addEventListener('visibilitychange',retry);
   setInterval(retry,25000);retry()
  }
- return {init,controls,code,paint,status,matches:(p,s)=>!s||state(code(p))===s}
+ async function returnHome(p){
+  if(!p.fromHome||!token)return false;
+  const r=await fetch(api+'revize',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'home',realHome:false,code:p.code,version:p.version}),credentials:'omit'});
+  return r.ok&&(await r.json()).realHome===false
+ }
+ return {init,controls,code,paint,status,returnHome,matches:(p,s)=>!s||state(code(p))===s}
 })();

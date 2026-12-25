@@ -14,11 +14,12 @@ const unique=arr=>[...new Set(arr)];
 const date=p=>p.date?new Date(p.date+'T12:00:00').toLocaleDateString('tr',{day:'numeric',month:'short',year:'numeric'}):p.label||'Gönderi';
 const ig='https://www.instagram.com/';
 const permalink=(g,p)=>ig+g.user+'/p/'+p.id+'/';
-const preview=(p,small=false)=>'./cekimler/'+(small?'mini/':'')+p.code+'.webp';
-const drive=p=>'https://drive.google.com/file/d/'+p.drive+'/view';
+const preview=(p,small=false)=>p.fromHome?(small?p.src:p.full):'./cekimler/'+(small?'mini/':'')+p.code+'.webp';
+const drive=p=>p.fromHome?p.full:'https://drive.google.com/file/d/'+p.drive+'/view';
 const count=(list,key)=>list.reduce((s,g)=>s+g[key].length,0);
 const modes={
  tumu:['Tümü','Çekim grupları ve etiketli hesaplar.'],
+ ev:['Gerçek ev','İşaretlediğin kareler ve influencer fotoğrafları.'],
  kareler:['Tüm kareler','Her fotoğraf için karar ver. Seçimi geri almak için aynı düğmeye tekrar dokun.'],
  drive:['Drive','Önizlemeler herkese açık. Asıllar mevcut Drive izinleriyle açılır.'],
  instagram:['Instagram','Etiketli fotoğraf ve albümler. Bir albüm tek gönderi sayılır.'],
@@ -88,7 +89,13 @@ function navigate(index){
   const img=thumb(p,label(active)+' · '+active.title+' · '+p.code,false);
   img.loading='eager';img.onerror=()=>{if(img.parentElement===slide)slide.replaceChildren(el('p','','Önizleme açılamadı. Drive bağlantısını kullanabilirsin.'))};
   slide.append(img);orig.href=drive(p);orig.textContent='Aslını Drive’da aç ↗';
-  if(p.styling)help.append(link('./?v=33&kod='+p.styling,'Styling seçiminde de var · '+p.styling+' →'));
+  if(p.fromHome){
+   orig.textContent='Tam boy aç ↗';orig.target='_blank';
+   const move=button('Styling’e geri al','textLink',async()=>{move.disabled=true;try{
+    if(await infVotes.returnHome(p)){location.assign('./?v=ev43&kod='+p.code);return}
+   }catch{}move.textContent='Kaydedilemedi · Yeniden dene';move.disabled=false});
+   help.append(move)
+  }else if(p.styling)help.textContent='Aynı kare · '+p.styling;
   else if(p.near&&frames.some(f=>f.code===p.near))help.append(button(p.near+' ile benzer · Diğer kareye git','textLink',()=>navigate(frames.findIndex(f=>f.code===p.near))));
   else help.textContent='Önizleme · Asıl dosya için Drive erişimi gerekir.'
  }else{
@@ -183,11 +190,11 @@ function card(g,query){
   else if(!displayPhotos)products.append(el('span','meta','Drive çekimi'));
   for(const item of g.matches)products.append(link('https://lagoma.com'+item.url,item.name+' ↗','modelLink'));
   content.append(products)
- }else if(!g.feature&&!g.matches.length)content.append(el('p','note','Ürün belirlenmedi.'));
+ }else if(!g.feature&&!g.matches.length&&!g.fromHome)content.append(el('p','note','Ürün belirlenmedi.'));
  if(g.note)content.append(el('p','note',g.note));
  if(displayPhotos&&g.photos.some(p=>p.styling)){
   const p=g.photos.find(p=>p.styling);
-  content.append(link('./?v=33&kod='+p.styling,p.code+' · Styling seçiminde '+p.styling+' →','match'))
+  content.append(el('span','match',p.code+' · '+p.styling+' ile aynı kare'))
  }
  if(g.posts.length){
   if(displayPhotos){
@@ -205,33 +212,62 @@ function card(g,query){
  if(displayPhotos)foot.append(button('Albümü aç','albumLink',()=>openAlbum(g,g.photos,idx<0?0:idx)));
  if(g.videoHandles||g.id.startsWith('A')){
   const term=g.videoHandles?'@'+g.user:g.id;
-  foot.append(link('./videolar.html?v=33&ara='+encodeURIComponent(term),g.videoHandles?'Videoları →':'Drive videoları →'))
+  foot.append(link('./videolar.html?v=ev42&ara='+encodeURIComponent(term),g.videoHandles?'Videoları →':'Drive videoları →'))
  }
- if(displayPhotos)foot.append(link(drive(g.photos[idx<0?0:idx]),'Drive ↗'));
+ if(displayPhotos)foot.append(link(drive(g.photos[idx<0?0:idx]),g.fromHome?'Tam boy aç ↗':'Drive ↗'));
  if(foot.childElementCount)content.append(foot);
  a.append(content);return a
 }
 function subset(base,key){
- if(key==='drive'||key==='kareler')return base.filter(g=>g.photos.length);
+ if(key==='drive')return base.filter(g=>g.photos.length&&!g.fromHome);
+ if(key==='ev'||key==='kareler')return base.filter(g=>g.photos.length);
  if(key==='instagram')return base.filter(g=>g.posts.length);
  if(key==='ortak')return base.filter(g=>g.common??(g.posts.length&&g.photos.length));
  if(key==='kontrol')return base.filter(g=>g.needsReview??(g.note||(!g.photos.length&&!g.feature)));
  if(key==='secimler')return base.map(g=>g.feature?g:{...g,posts:g.posts.filter(p=>p.editorial)}).filter(g=>g.posts.length);
  return base
 }
+async function loadHomes(groups){
+ const known=new Set(groups.flatMap(g=>g.photos.map(x=>x.styling)).filter(Boolean));
+ let after='',marked=[];
+ do{
+  const res=await fetch('https://lagoma-fotograf-notlari.createandgotr.chatgpt.site/api/revize?after='+after,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(14000)});
+  if(!res.ok)throw Error();
+  const page=await res.json();
+  marked.push(...page.rows.filter(x=>x.realHome&&!known.has(x.code)));
+  if(page.next&&(!/^[LG]\d{4}$/.test(page.next)||page.next<=after))throw Error();
+  after=page.next
+ }while(after);
+ if(!marked.length)return [];
+ const [library,styles,sizes,colors,catalog,sets]=await Promise.all(['library','fotograflar','boyutlar','lucea','lucea-katalog','lucea-takimlar'].map(async file=>{
+  const r=await fetch('./'+file+'.json?v=ev43',{cache:'no-cache'});if(!r.ok)throw Error();return r.json()
+ }));
+ const byId=new Map([...colors,...catalog,...sets,...library.images,...styles].map(x=>[x.code,x]));
+ const out=[];
+ for(const row of marked){
+  const x=byId.get(row.code);if(!x?.src)continue;
+  const photos=[{code:x.code,src:x.src,full:sizes[x.code]?.url||x.src,fromHome:true,version:row.version}];
+  out.push({id:'ev-'+x.code,creator:x.title,title:[x.desc,x.scene,x.code].filter(Boolean).join(' · '),photos,posts:[],products:[],fromHome:true,families:x.family||[]})
+ }
+ return out
+}
 async function init(){
  const response=await fetch('./influencer.json?v=33',{cache:'no-cache'});
  if(!response.ok)throw new Error('Fotoğraf listesi alınamadı');
  const {products,categories,groups}=await response.json();
+ let failedHomes=false;
+ const fromStyle=await loadHomes(groups).catch(()=>{failedHomes=true;return []});
+ for(const g of groups)for(const p of g.posts)p.realHome=!g.feature&&!p.editorial;
+ groups.unshift(...fromStyle);
  const fam=$('family'),cat=$('category'),search=$('search');
  const ordered=list=>list.sort((a,b)=>a.localeCompare(b,'tr'));
- for(const f of ordered(unique(Object.values(products).map(p=>p.family).filter(Boolean))))fam.add(new Option(f,f));
+ for(const f of ordered(unique([...Object.values(products).map(p=>p.family),...fromStyle.flatMap(g=>g.families)].filter(Boolean))))fam.add(new Option(f,f));
  for(const k of Object.keys(categories).sort((a,b)=>categories[a].localeCompare(categories[b],'tr')))cat.add(new Option(categories[k],k));
  for(const g of groups){
   g.matches=g.products.map(key=>products[key]);
-  g.words=fold([g.id,g.title,g.creator,g.sku,label(g),...g.posts.flatMap(p=>[p.id,p.date,p.label]),...g.photos.flatMap(p=>[p.code,p.styling]),...g.matches.flatMap(p=>[p.name,categories[p.category]])].join(' '))
+  g.words=fold([g.id,g.title,g.creator,g.sku,label(g),...(g.families||[]),...g.posts.flatMap(p=>[p.id,p.date,p.label]),...g.photos.flatMap(p=>[p.code,p.styling]),...g.matches.flatMap(p=>[p.name,categories[p.category]])].join(' '))
  }
- $('status').textContent=count(groups,'photos')+' fotoğraf · '+count(groups,'posts')+' Instagram gönderisi';
+ $('status').textContent=count(groups,'photos')+' fotoğraf · '+count(groups,'posts')+' Instagram gönderisi'+(failedHomes?' · Gerçek ev işaretleri yüklenemedi. Yeniden dene.':'');
  const tabs=new Map();
 
  decision.value=['pending','k','g','both'].includes(qp.get('karar'))?qp.get('karar'):'';
@@ -252,28 +288,28 @@ async function init(){
  }
  function refresh(event){
   const f=fam.value,c=cat.value,q=fold(search.value).split(/\s+/);
-  let base=groups.filter(g=>(!f&&!c||g.matches.some(p=>(!f||f===p.family)&&(!c||c===p.category)))&&q.every(term=>g.words.includes(term)));
+  let base=groups.filter(g=>(!f&&!c||g.fromHome&&(!f||g.families.includes(f))&&(!c||fold(g.creator).includes(fold(categories[c])))||g.matches.some(p=>(!f||f===p.family)&&(!c||c===p.category)))&&q.every(term=>g.words.includes(term)));
   // Match individual frame codes without changing account and product searches.
-  const wanted=q.filter(w=>/^f[0-9]{3}$/.test(w));
+  const wanted=q.filter(w=>/^(?:f\d{3}|[lg]\d{4})$/.test(w));
   if(wanted.length||decision.value)base=base.map(g=>({...g,
-   photos:g.photos.filter(p=>(!wanted.length||wanted.includes(p.code.toLowerCase()))&&infVotes.matches(p,decision.value)),
+   photos:g.photos.filter(p=>(!wanted.length||wanted.includes(p.code.toLowerCase())||wanted.includes(p.styling?.toLowerCase()))&&infVotes.matches(p,decision.value)),
    posts:wanted.length?[]:g.posts.filter(p=>infVotes.matches(p,decision.value)),
    driveGroup:g.photos.length>0,needsReview:g.note||(!g.photos.length&&!g.feature),common:g.photos.length&&g.posts.length
   })).filter(g=>g.photos.length||g.posts.length);
   for(const [k,b] of tabs){
    const list=subset(base,k);
    b.setAttribute('aria-pressed',String(mode===k));
-   b.lastElementChild.textContent=['drive','kareler'].includes(k)?count(list,'photos'):['instagram','secimler'].includes(k)?count(list,'posts'):list.length
+   b.lastElementChild.textContent=['drive','kareler','ev'].includes(k)?count(list,'photos'):['instagram','secimler'].includes(k)?count(list,'posts'):list.length
   }
   let visible=subset(base,mode);
-  if(['drive','kareler'].includes(mode))visible=visible.map(g=>({...g,posts:[]}));
+  if(['drive','kareler','ev'].includes(mode))visible=visible.map(g=>({...g,posts:[]}));
   const isIG=['instagram','secimler'].includes(mode);
   const shots=count(visible,'photos'),posts=count(visible,'posts');
   $('count').textContent=visible.length?[f,visible.length+(isIG?' hesap':' grup'),!isIG&&shots&&shots+' fotoğraf',posts&&posts+' gönderi'].filter(Boolean).join(' · '):'Sonuç yok';
   $('hint').textContent=modes[mode][1];
   $('related').hidden=!f;$('related').textContent=f+' · Styling seçimi →';
   $('related').href='./?v=33&koleksiyon='+encodeURIComponent(f);
-  $('videoList').href='./videolar.html?v=33'+(f?'&koleksiyon='+encodeURIComponent(f):'');
+  $('videoList').href='./videolar.html?v=ev42'+(f?'&koleksiyon='+encodeURIComponent(f):'');
   $('blank').hidden=!!visible.length;
   const list=$('groups');list.replaceChildren();
   function render(items,title){
@@ -281,7 +317,7 @@ async function init(){
    if(title)list.append(el('h2','sectionName',title));
    const grid=el('div','shootGrid');grid.append(...items.map(g=>card(g,q)));list.append(grid)
   }
-  if(mode==='kareler'){
+  if(mode==='kareler'||mode==='ev'){
    list.append(...visible.map(g=>frameGrid(g)))
   }else if(isIG){
    const newest=g=>Math.max(...g.posts.map(p=>Number(p.date.replaceAll('-',''))||0));
