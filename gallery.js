@@ -25,7 +25,7 @@ const album=(()=>{
    variants.get(k).push(x)
   }
   for(const [id,rows] of variants)if(rows.length>1){
-   const desc=rows.find(r=>!r.tags?.length&&r.desc&&!/üründe|seçenekte|mekân fotoğrafı/i.test(r.desc))?.desc;
+   const desc=rows.find(r=>!r.tags?.length&&r.desc&&!r.desc.includes(' · ')&&!/üründe|seçenekte|mekân fotoğrafı/i.test(r.desc))?.desc||rows.find(r=>!r.tags?.length&&r.desc&&!/üründe|seçenekte|mekân fotoğrafı/i.test(r.desc))?.desc;
    for(const r of rows){r.soloGroup=id;r.soloLabel=desc||''}
   }
  }

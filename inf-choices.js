@@ -26,11 +26,14 @@ const infVotes=(()=>{
   for(const b of node.querySelectorAll('button[data-choice]')){
    const picked=value===b.dataset.choice;
    b.setAttribute('aria-pressed',String(picked));
-   b.title=picked?'Seçimimi kaldır':b.textContent
+   if(node.classList.contains('siteControl')){
+    b.textContent=picked?'✓ Siteye eklensin':'Siteye eklensin';
+    b.title=picked?'Ekleme isteğimi geri al':'Yayın listesine ekle'
+   }else b.title=picked?'Seçimimi kaldır':b.textContent
   }
   const other=node.querySelector('.otherVotes');
   if(other){other.textContent=group==='both'?'Çakışan kararlar':!value&&group!=='pending'?'Ortak seçim · '+(group==='k'?'Kalsın':'Gitsin'):'';
-   other.hidden=!other.textContent}
+   if(node.classList.contains('siteControl')&&other.textContent)other.textContent='Ortak seçim · Eklensin';other.hidden=!other.textContent}
  }
  function repaint(){document.querySelectorAll('[data-inf]').forEach(paint);status();update()}
  function choose(key,choice){
@@ -38,6 +41,14 @@ const infVotes=(()=>{
   const prev=mine.get(key);
   const row={...prev,choice:prev?.choice===choice?'':choice,version:Math.max(Date.now(),(prev?.version||0)+1),dirty:true};
   mine.set(key,row);write(key,row);repaint();send()
+ }
+ function siteControl(p){
+  const key=code(p),block=document.createElement('div');
+  block.dataset.inf=key;block.className='siteControl';
+  const b=document.createElement('button');b.type='button';b.dataset.choice='k';b.textContent='Siteye eklensin';
+  b.onclick=()=>choose(key,'k');block.append(b);
+  const s=document.createElement('small');s.className='otherVotes';block.append(s);
+  paint(block);return block
  }
  function controls(p){
   const key=code(p),block=document.createElement('div');
@@ -130,5 +141,5 @@ const infVotes=(()=>{
   const r=await fetch(api+'revize',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'home',realHome:false,code:p.code,version:p.version}),credentials:'omit'});
   return r.ok&&(await r.json()).realHome===false
  }
- return {init,controls,code,paint,status,returnHome,matches:(p,s)=>!s||state(code(p))===s}
+ return {init,siteControl,controls,code,paint,status,returnHome,matches:(p,s)=>!s||state(code(p))===s}
 })();
