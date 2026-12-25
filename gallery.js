@@ -154,12 +154,14 @@ const album=(()=>{
   const multiple=new Set(group(items).filter(a=>a.length>1).map(a=>a[0][property]));
   return items.filter(x=>x[property]&&multiple.has(x[property]))
  }
- function summary(items){
+ function summary(items,kind){
   const n=count(items),rooms=group(items).filter(a=>a.length>1&&a[0].room).length;
   const parts=[n+(inspiration?' ilham görseli':' fotoğraf')];
-  if(rooms)parts.push(rooms+' mekân grubu');
+  if(kind==='teams')parts.unshift(group(items).length+' takım kartı');
+  else if(rooms)parts.push(rooms+' mekân grubu');
   const singles=group(items).filter(a=>a.length>1&&a[0].soloGroup).length;
-  if(singles)parts.push(singles+' tekil ürün grubu');
+  if(kind==='solo')parts.unshift(group(items).length+' ürün kartı');
+  else if(singles)parts.push(singles+' tekil ürün grubu');
   if(items.length>n)parts.push((items.length-n)+' kopya birleştirildi');
   $('summary').textContent=parts.join(' · ');
  }
@@ -297,31 +299,6 @@ const album=(()=>{
   if((places.get(row.code)?.version||0)>=row.version)return false;
   places.set(row.code,row);return true
  }
- let audit26=false;
- async function reconcile26(){
-  if(audit26||new URLSearchParams(location.search).get('yayinKontrol')!=='26aralik')return;
-  audit26=true;
-  const list=[["L2018","var",4],["L1907","var",1],["L1861","var",5],["L1883","var",4],["L1929","var",1],["L1934","var",1],["L2192","var",0],["L2172","var",1],["L1843","var",2],["L1949","var",2],["L1915","var",1],["L2002","var",2],["L1986","var",1],["G0650","var",1],["G0477","yok",1],["L0046","yok",1],["L0043","yok",1],["L0052","yok",1],["L0059","yok",1],["L0056","yok",1],["L0060","yok",1],["L0055","yok",1],["L0075","yok",1],["L0089","yok",1],["L0094","yok",1],["L0096","yok",1],["L0102","yok",1],["L0108","yok",1],["L0125","yok",1],["L0129","yok",1],["L0131","yok",1],["L0140","yok",1],["L0147","yok",1],["L0137","yok",1],["L0152","yok",1],["L0174","yok",1],["L0195","yok",1],["L0191","yok",1],["L0197","yok",1],["L0206","yok",1],["L0443","yok",1],["L0444","yok",1],["L0454","yok",1],["L0452","yok",1],["L0566","yok",1],["L0603","yok",1],["L1449","yok",1],["L1461","yok",1],["L1477","yok",1],["L1486","yok",1],["L1478","yok",1],["L1493","yok",1],["L1489","yok",1],["L1529","yok",1],["L1705","yok",1]];
-  const control=node('button','', 'Yayın durumlarını eşitle · 26 Aralık');
-  control.type='button';$('summary').after(control);
-  control.onclick=async()=>{
-   control.disabled=true;let count=0,done=0;
-   async function work(){
-    while(list.length){
-     const [code,state,version]=list.shift(),record=places.get(code)||blank;
-     if(record.state===state&&!record.requested){count++}
-     else if(record.version===version&&!busy.has(code)){
-      try{
-       const response=await fetch(api+'yayin',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',body:JSON.stringify({code,state,requested:false,version}),signal:AbortSignal.timeout(18000)});
-       if(response.ok){const row=await response.json();if(row.code===code&&row.version===version+1&&row.state===state){apply(row);count++}}
-      }catch{}
-     }
-     control.textContent='Yayın kontrolü · '+count+' doğrulandı · '+(++done)+' incelendi'
-    }
-   }
-   await Promise.all([work(),work(),work()]);repaint()
-  }
- }
  async function sync(){
   if(inspiration||fetching||document.hidden||!data.length)return;
   fetching=true;
@@ -331,7 +308,7 @@ const album=(()=>{
    if(!res.ok)throw Error();
    const out=await res.json();
    for(const p of out.rows)if(apply(p))changed=true;
-   ready=true;syncError='';reconcile26()
+   ready=true;syncError=''
   }catch{syncError='Site durumları güncellenemedi.';changed=true}
   finally{fetching=false;if(changed)repaint()}
  }

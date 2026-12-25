@@ -233,7 +233,7 @@ function draw(){
   if(lists.banners)lists.banners=bannerPicker.list(lists.all);
   if(lists.covers)lists.covers=lists.all.filter(coverPicker.selected)
  }
- if(library&&!wowPage&&!revisionPage)album.summary(lib.grouping||q?lists[mode]:base);
+ if(library&&!wowPage&&!revisionPage)album.summary(lib.grouping||q?lists[mode]:base,lib.grouping);
  const grouped=library?album.group(lists[mode]):lists[mode].map(x=>[x]);
  view=grouped.flat();
  for(const k of modes){
@@ -375,7 +375,7 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=ev50',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=ev53',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
