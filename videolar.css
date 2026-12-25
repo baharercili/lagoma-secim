@@ -82,3 +82,13 @@ video{width:100%;height:min(70vh,740px);height:min(70dvh,740px);display:block;ba
  #films{gap:12px}
 }
 @media(max-width:420px){.clipBody{grid-template-columns:32% minmax(0,1fr)}.tile{min-height:154px}.info h2{font-size:16px}.tile.model .ref{font-size:10px}}
+
+.instagram .clipBody{grid-template-columns:clamp(108px,32%,162px) minmax(0,1fr)}
+.tile.reelPoster{aspect-ratio:9/16;min-height:0;width:100%;align-self:center;isolation:isolate;background:#eee9df}
+.tile.reelPoster img{object-fit:cover}
+.tile.reelPoster .play{position:absolute;bottom:8px;left:8px;top:auto;width:28px;height:28px;font-size:12px;transform:none;color:white;background:#13241b99;border-radius:50%;display:grid;place-items:center}
+#views[hidden]{display:none}
+.tile.reelPoster{container-type:inline-size}
+.embeddedCover{position:absolute;inset:-19cqw auto auto 0;width:340px;height:735px;transform-origin:top left;transform:scale(.4);border:0;pointer-events:none}
+@supports (zoom:calc(100cqw / 340px)){.embeddedCover{transform:scale(calc(100cqw / 340px))}}
+@media(max-width:760px){#views button:nth-child(n+4){grid-column:span 4}}

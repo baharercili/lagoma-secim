@@ -70,7 +70,7 @@ const cutouts=(()=>{
   $('cutoutList').setAttribute('aria-current','page');
   $('pageTitle').textContent='Dekupe denetimi';
   document.title='Lagoma · Dekupe denetimi';
-  $('wowIntro').textContent='Görseli açıp hatalı bölgeyi işaretle. Not eklediğinde görsel Hatalı listesine girer. Sorunsuz seçersen notlar korunur.';
+  $('wowIntro').textContent='Küçük görsellerden renk veya açı seç. İşaretin yalnızca seçtiğin kareye uygulanır.';
   $('wowIntro').nextElementSibling.textContent='İşaretler ekipçe görünür. Mağazadaki görseller değişmez.';
   const items=await readGallery('dekupe');
   for(const x of items){
@@ -117,6 +117,47 @@ const cutouts=(()=>{
   el.append(sources(x));
   return el
  }
+ const picks=new Map();
+ const canonical=t=>fold(t).replace(/\s+/g,' ').trim();
+ function productName(x){
+  const direct=x.sources.find(s=>s.area==='Ürün'||s.area==='Yedek parça');
+  if(direct)return direct.title;
+  const collection=x.sources.find(s=>s.area==='Koleksiyon'&&s.title&&!/takım|koleksiyon/i.test(s.title));
+  if(collection)return collection.title;
+  const set=x.sources.find(s=>s.area==='Takım'&&s.label?.includes(' · '));
+  if(set){const title=set.label.split(' · ')[0].trim();return (canonical(title).startsWith(canonical(x.family))?'':x.family+' ')+title}
+  return x.title
+ }
+ function productGroups(items){
+  const byName=new Map();
+  for(const x of items){
+   const title=productName(x),key=canonical(x.family)+'/'+canonical(title);
+   if(!byName.has(key))byName.set(key,{title,key,items:[]});
+   byName.get(key).items.push(x)
+  }
+  return [...byName.values()]
+ }
+ function productCard(group){
+  const {key,title,items}=group;
+  const x=items.find(y=>y.code===picks.get(key))||items[0],el=card(x);
+  el.querySelector('.name').textContent=title;
+  el.dataset.product=key;
+  if(items.length<2)return el;
+  const row=node('div','dekupeStrip thumbs'),index=items.indexOf(x);
+  const summary=node('div','dekupeCount',(index+1)+' / '+items.length+' görsel');
+  const bad=items.filter(y=>state(y)==='error').length;
+  if(bad)summary.append(node('span','dekupeBad',bad+' hatalı'));
+  row.setAttribute('role','group');row.setAttribute('aria-label',title+' görselleri');
+  for(const y of items){
+   const b=node('button','thumb');b.type='button';b.setAttribute('aria-pressed',String(x===y));
+   b.dataset.quality=state(y);b.title=[y.desc,y.code,statuses[state(y)]].filter(Boolean).join(' · ');b.setAttribute('aria-label',b.title);
+   const im=node('img','');im.alt='';im.loading='lazy';im.src=y.full+'?width=140';b.append(im);
+   b.onclick=()=>{picks.set(key,y.code);const next=productCard(group);el.replaceWith(next);next.querySelector('.thumb[aria-pressed=true]').focus({preventScroll:true})};
+   row.append(b)
+  }
+  el.querySelector('.photo').after(summary,row);
+  return el
+ }
  function draw(){
   if(!synced)return;
   const f=$('family').value,surface=$('model').value,q=fold($('q').value);
@@ -131,10 +172,12 @@ const cutouts=(()=>{
    b.disabled=!ready;
    b.setAttribute('aria-pressed',String(filter===k))
   }
-  view=lists[filter];
+  const groups=productGroups(lists[filter]);
+  view=groups.flatMap(g=>g.items);
+  $('summary').textContent=groups.length+' ürün kartı · '+view.length+' görsel';
   $('status').textContent=revisions.ready?(data.filter(x=>state(x)!=='pending').length+' / '+data.length+' denetlendi'):'İşaretler yükleniyor…';
-  $('grid').replaceChildren(...view.slice(0,shown).map(card));
-  $('more').hidden=view.length<=shown;
+  $('grid').replaceChildren(...groups.slice(0,shown).map(productCard));
+  $('more').hidden=groups.length<=shown;
   $('empty').textContent=filter==='error'&&!q&&!surface&&!f?'Henüz hatalı olarak işaretlenen görsel yok.':'Bu filtreye uygun görsel bulunamadı.';
   $('empty').hidden=!!view.length
  }

@@ -603,3 +603,13 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
  .lists a,.lists a:last-child{grid-column:auto;justify-content:center;text-align:center;text-wrap:balance;line-height:1.16;min-height:40px;font-size:13px}
 }
 @media(max-width:380px){.lists a,.lists a:last-child{font-size:12px}}
+
+.audit .dekupeCount{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:13px;color:var(--muted)}
+.audit .dekupeBad{color:var(--red);font-weight:600}
+.audit #grid .dekupeStrip{margin:3px -2px 6px;gap:5px}
+.audit #grid .dekupeStrip .thumb{width:calc((100% - 25px) / 6);max-width:58px;aspect-ratio:1;height:auto;position:relative}
+.audit .dekupeStrip .thumb img{object-fit:contain}
+.audit .dekupeStrip .thumb:after{position:absolute;right:3px;bottom:3px;width:7px;height:7px;border-radius:50%;border:1px solid white}
+.audit .dekupeStrip [data-quality=error]:after{content:"";background:var(--red)}
+.audit .dekupeStrip [data-quality=ok]:after{content:"";background:var(--forest)}
+#homes[hidden]{display:none!important}
