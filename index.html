@@ -8,17 +8,17 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://lagoma.com https://cdn.shopify.com; connect-src 'self' https://lagoma.com https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=ev48">
+<link rel="stylesheet" href="./style.css?v=ev54">
 <script src="./library.js?v=ev48" defer></script>
 <script src="./eksik.js?v=32" defer></script>
 <script src="./kapak.js?v=ev48" defer></script>
 <script src="./banner.js?v=32" defer></script>
 <script src="./inf-choices.js?v=ev46" defer></script>
-<script src="./gallery.js?v=ev53" defer></script>
+<script src="./gallery.js?v=ev54" defer></script>
 <script src="./download.js?v=32" defer></script>
 <script src="./revision.js?v=ev46" defer></script>
 <script src="./audit.js?v=ev48" defer></script>
-<script src="./app.js?v=ev53" defer></script>
+<script src="./app.js?v=ev54" defer></script>
 </head>
 <body>
 <div id="app">
@@ -48,11 +48,12 @@
    <p>Kararlar, işaretler ve notlar bağlantıyı açan herkese görünür.</p>
   </div>
  </div>
- <div id="stylingTypes" class="wrap" role="group" aria-label="Styling türü" hidden>
+ <div class="styleMenu wrap"><div id="stylingTypes" class="wrap" role="group" aria-label="Styling türü" hidden>
   <button type="button" data-group="" aria-pressed="true">Tümü</button>
   <button type="button" data-group="solo" aria-pressed="false">Tekiller</button>
   <button type="button" data-group="teams" aria-pressed="false">Takımlar</button>
  </div>
+ <select id="styleShade" aria-label="Renk" hidden></select></div>
  <header hidden id="tools"><div class="wrap controls">
   <div id="modes" class="pair" hidden><button id="pending" aria-pressed="true">Bekleyen</button><button id="keep" aria-pressed="false">Kalsın</button><button id="reviewWow" aria-pressed="false" hidden>WOW</button><button id="homes" hidden aria-pressed="false">Gerçek ev</button><button id="covers" aria-pressed="false" hidden>Kapaklar</button><button id="banners" aria-pressed="false" hidden>Bannerlar</button></div>
   <div id="auditModes" class="pair" role="group" aria-label="Denetim durumu" hidden></div>
