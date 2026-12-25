@@ -177,7 +177,7 @@ const album=(()=>{
   })
  }
  function filter(items,kind){
-  if(kind==='teams'||kind==='solo')return items.filter(x=>kind==='teams'?x.isTeam:!x.isTeam);
+  if(kind==='teams'||kind==='solo')return items.filter(x=>(kind==='teams')===Boolean(x.isTeam||x.setKey||x.teamScene||x.teamPath));
   if(!kind)return items;
   if(kind==='room')return group(items).filter(a=>a.length>1&&(a[0].room||a[0].soloGroup)).flat();
   const property=kind==='room'?'room':'copy';
@@ -334,8 +334,8 @@ const album=(()=>{
 // Begin sync55
  let attempted55=false;
  function reconciliation55(){
- if(attempted55||new URLSearchParams(location.search).get('yayinKontrol')!=='ek57')return;
- attempted55=true;const list=[["L1888",3],["L0040",1],["L1253",1],["L1258",1],["L1261",1],["L1266",1],["L1295",1],["L1298",1],["L1302",1],["L1303",1],["L1305",1],["L1325",1],["L1326",1],["L1341",1],["L1342",1],["L1345",1],["L1364",1],["L1366",1],["L1367",1],["L1368",1],["L1369",1],["L1370",1],["L1373",1],["L1374",1],["L1376",1],["L1379",1],["L1380",1],["L1383",1],["L0010",1],["L1418",1],["L0015",1],["G0048",2],["G0698",1]],b=node('button','','Kaldırılanları eşitle');b.type='button';$('summary').after(b);
+ if(attempted55||new URLSearchParams(location.search).get('yayinKontrol')!=='ek58')return;
+ attempted55=true;const list=[["L1888",3],["L0040",1],["L1253",1],["L1258",1],["L1261",1],["L1266",1],["L1295",1],["L1298",1],["L1302",1],["L1303",1],["L1305",1],["L1325",1],["L1326",1],["L1341",1],["L1342",1],["L1345",1],["L1364",1],["L1366",1],["L1367",1],["L1368",1],["L1369",1],["L1370",1],["L1373",1],["L1374",1],["L1376",1],["L1379",1],["L1380",1],["L1383",1],["L0010",1],["L1418",1],["L0015",1],["G0048",2],["G0698",1],["L2150",1],["L2151",1],["L2152",1],["L0198",1],["L0185",1],["L0213",1],["L0228",2],["L0017",1],["L1231",1]],b=node('button','','Kaldırılanları eşitle');b.type='button';$('summary').after(b);
  b.onclick=async()=>{b.disabled=true;let n=0,j=0;
  async function work(){while(list.length){let [code,version]=list.shift(),record=places.get(code)||blank;
  if(record.state==='yok'&&!record.requested)n++;else if(record.version===version&&!busy.has(code)){
