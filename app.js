@@ -372,7 +372,7 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=tekil2190',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=duvar2157',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
