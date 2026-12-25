@@ -4,6 +4,22 @@ const album=(()=>{
  let fetching=false,ready=false,syncError='',saveError='';
  const keyOf=x=>x.copy||x.code;
  const groupId=x=>x.room||x.soloGroup||keyOf(x);
+ const liveTeams={"L2111":"focus-rattan-ve-cosmos-uclu-yemek-odasi-takimi-l2111","L2114":"ganos-ve-cosmos-uclu-takim-bej-grej-ve-mese-l2114","L2108":"nebula-ve-cosmos-uclu-takim-grej-ve-mese-l2108","L2105":"cosmos-uclu-takim-orta-sehpa-yan-sehpa-ve-kitaplik-l2105","L2102":"alaca-ve-cosmos-uclu-takim-traverten-ve-ceviz-l2102","L2099":"madra-ve-cosmos-uclu-takim-kare-yan-ve-kitaplik-l2099","L2096":"elvora-rattan-ve-cosmos-uclu-takim-siyah-cam-ve-ceviz-l2096","L2093":"atlas-ganos-ve-harmonia-uclu-takim-siyah-mese-ve-grej-l2093","L2070":"vista-ve-menora-uclu-takim-orta-sehpa-yan-sehpa-ve-puf","L2018":"amora-sehpa-takimi","L1861":"alaca-sehpa-takimi","L1862":"mercan-i%CC%87kili-sehpa-takimi-ceviz","L2063":"kuvars-sehpa-takimi?mekan=L2063","L2060":"delta-uclu-sehpa-takimi-orta-70-ve-50-cm-ahsap-yan?mekan=L2060","L2040":"lucea-sehpa-takimi?mekan=L2040","L2007":"lucea-sehpa-takimi?mekan=L2007","L1875":"alaca-i%CC%87kili-sehpa-takimi-dikdortgen-ve-yan?mekan=L1875","L1864":"addis-sehpa-takimi?mekan=L1864","L1851":"addis-sehpa-takimi?mekan=L1851","L1853":"amora-sehpa-takimi?mekan=L1853"};
+ const teamKey=x=>({code:'T-'+x.teamScene});
+ function prepareTeams(pool,rooms){
+  const candidates=new Map();
+  for(const x of pool.values()){
+   if(x.kind!=='photo')continue;
+   const scene=rooms[x.room]||[keyOf(x)],live=scene.find(c=>Object.hasOwn(liveTeams,c))||(Object.hasOwn(liveTeams,x.code)?x.code:'');
+   if(!live&&!(/takım|ikili|üçlü|dörtlü|\+|sehpa.*sehpa|sehpa.*kitaplık|konsol.*kitaplık|kuvars i .*kuvars ii/i.test(x.title)||/takım|[İi]kili|üçlü|dörtlü/i.test([x.room,x.tags?.join(' ')].join(' ')))&&!(x.family?.length>1&&/masa|sehpa|kitaplık|konsol/i.test(x.title)))continue;
+   x.teamScene=live||scene[0];
+   if(live)x.teamPath=liveTeams[live];
+   else candidates.set(x.teamScene,teamKey(x))
+  }
+  if(candidates.size)infVotes.init([{photos:[...candidates.values()],posts:[]}],()=>{
+   if($('siteFilter').value==='teamQueue'&&synced)draw()
+  })
+ }
  function groupSingles(pool){
   const variants=new Map(),candidates=[];
   const norm=t=>String(t||'').toLocaleLowerCase('tr-TR').normalize('NFC').replace(/[·.,–—-]+/g,' ').replace(/\s+/g,' ').trim();
@@ -47,12 +63,13 @@ const album=(()=>{
     family:[...new Set([...x.family,...(first?.family||[])])]})
   }
   for(const [room,codes] of Object.entries(groups.rooms)){
-   for(const code of codes)if(pool.has(code))pool.get(code).room=room
+   for(const code of codes)if(pool.has(code)&&!(codes.length===1&&pool.get(code).cover&&pool.get(code).family?.length===1&&!/takım|\+| ve /i.test(pool.get(code).title)))pool.get(code).room=room
   }
   for(const codes of groups.copies){
    for(const code of codes)if(pool.has(code))pool.get(code).copy=codes[0]
   }
   if(!inspiration&&!wowPage&&!revisionPage)groupSingles(pool);
+  if(!inspiration&&typeof infVotes!=='undefined')prepareTeams(pool,groups.rooms);
   return [...pool.values()]
  }
  const accepted=x=>choices(x.code).some(r=>r.choice==='k');
@@ -83,7 +100,9 @@ const album=(()=>{
   if(!rule)return items;
   return items.filter(x=>{
    const p=place(x);
-   return rule==='add'?p.requested:rule==='none'?!p.state:p.state===rule
+   if(rule==='teamQueue')return !!x.teamScene&&!x.teamPath&&infVotes.matches(teamKey(x),'k');
+   if(rule==='teamOpen')return !!x.teamPath;
+   return rule==='add'?p.requested&&p.state==='yok':rule==='none'?!p.state:p.state===rule
   })
  }
  function filter(items,kind){
@@ -138,15 +157,21 @@ const album=(()=>{
   const p=place(x),code=keyOf(x),el=node('div','placement');
   el.setAttribute('role','group');el.setAttribute('aria-label',x.code+' · Site durumu');
   for(const [key,label] of [['var','Sitede var'],['yok','Yok'],['add','Eklensin']]){
+   if(key==='add'&&p.state!=='yok')continue;
    const b=node('button',key,label);
    const active=key==='add'?p.requested:p.state===key;
    b.setAttribute('aria-pressed',String(active));
-   b.title=key==='add'?(active?'Ekleme listesinden çıkar':'Sitede yok olarak işaretle ve ekleme listesine al'):active?'İşareti kaldır':key==='var'?label:'Sitede yok';
+   b.title=key==='add'?(active?'Ekleme listesinden çıkar':'Ekleme listesine al'):active?'İşareti kaldır':key==='var'?label:'Sitede yok';
    b.disabled=!ready||busy.has(code);
    b.onclick=()=>savePlace(x,key);
    el.append(b)
   }
   if(coverPicker.eligible(x))el.append(coverPicker.button(x),bannerPicker.button(x));
+  if(x.teamPath){
+   const a=node('a','teamOpen','Takım açık ↗');
+   a.href='https://lagoma.com/products/'+x.teamPath;a.target='_blank';a.rel='noopener noreferrer';a.title=x.teamScene+' · Mağazadaki takımı aç';
+   el.append(a)
+  }else if(x.teamScene)el.append(infVotes.siteControl(teamKey(x)));
   return el
  }
  function decorate(el,x,list){
@@ -245,7 +270,7 @@ const album=(()=>{
  }
  async function savePlace(x,key){
   const code=keyOf(x),old=place(x);
-  if(!ready||busy.has(code))return;
+  if(!ready||busy.has(code)||(key==='add'&&old.state!=='yok'))return;
   const state=key==='add'?'yok':old.state===key?'':key;
   const requested=key==='add'&&!old.requested;
   busy.add(code);saveError='';repaint();

@@ -613,3 +613,11 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 .audit .dekupeStrip [data-quality=error]:after{content:"";background:var(--red)}
 .audit .dekupeStrip [data-quality=ok]:after{content:"";background:var(--forest)}
 #homes[hidden]{display:none!important}
+
+.placement:not(:has(>.add)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.placement:not(:has(>.add))>button{grid-column:span 1}
+.placement>.teamOpen,.placement>.siteControl{grid-column:1/-1}
+.placement>.teamOpen,.placement>.siteControl button{display:flex;align-items:center;justify-content:center;min-height:36px;width:100%;font:inherit;font-size:14px;font-weight:620;border:1px solid #b8cdbf;border-radius:7px;background:#fbfdf8;color:var(--forest);text-decoration:none}
+.placement>.teamOpen,.placement>.siteControl button[aria-pressed=true]{background:#e0eee5;color:#214635}
+.placement>.siteControl button:disabled{opacity:.85}
+.placement>.teamOpen:hover,.placement>.siteControl button:hover{background:#d4e7db}

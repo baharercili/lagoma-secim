@@ -8,16 +8,17 @@
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: https://lagoma.com https://cdn.shopify.com; connect-src 'self' https://lagoma.com https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Styling seçimi</title>
-<link rel="stylesheet" href="./style.css?v=ev42">
-<script src="./library.js?v=32" defer></script>
+<link rel="stylesheet" href="./style.css?v=ev46">
+<script src="./library.js?v=ev46" defer></script>
 <script src="./eksik.js?v=32" defer></script>
 <script src="./kapak.js?v=spilceviz" defer></script>
 <script src="./banner.js?v=32" defer></script>
-<script src="./gallery.js?v=inf45" defer></script>
+<script src="./inf-choices.js?v=ev46" defer></script>
+<script src="./gallery.js?v=ev46" defer></script>
 <script src="./download.js?v=32" defer></script>
-<script src="./revision.js?v=ev43" defer></script>
-<script src="./audit.js?v=ev42" defer></script>
-<script src="./app.js?v=ev43" defer></script>
+<script src="./revision.js?v=ev46" defer></script>
+<script src="./audit.js?v=ev46" defer></script>
+<script src="./app.js?v=ev46" defer></script>
 </head>
 <body>
 <div id="app">
@@ -32,9 +33,9 @@
     <a id="wowList" href="./?v=33&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
     <a id="revisionList" href="./?v=33&amp;sekme=revize">Revize edilecek</a>
     <a id="cutoutList" href="./?v=33&amp;sekme=dekupe">Dekupe denetimi</a>
-    <a id="videoList" href="./videolar.html?v=inf45">Influencer videoları</a>
-    <a id="rawList" href="./videolar.html?v=inf45&amp;filtre=ham">Ham çekimler</a>
-    <a id="photoList" href="./influencer.html?v=ev43">Influencer fotoğrafları</a>
+    <a id="videoList" href="./videolar.html?v=ev46">Influencer videoları</a>
+    <a id="rawList" href="./videolar.html?v=ev46&amp;filtre=ham">Ham çekimler</a>
+    <a id="photoList" href="./influencer.html?v=ev46">Influencer fotoğrafları</a>
    </nav>
    <h1 id="pageTitle">Styling seçimi</h1>
    <nav id="luceaGalleries" aria-label="Lucea galerileri" hidden>
@@ -58,7 +59,7 @@
    <button id="copiesToggle" type="button" data-group="copies" aria-pressed="false" aria-controls="grid" title="Aynı fotoğrafın tekrarlanan kayıtlarını göster">Tekrarlar</button>
   </div>
   <select id="siteFilter" aria-label="Site durumu" hidden>
-   <option value="">Site durumu</option><option value="var">Sitede var</option><option value="yok">Sitede yok</option><option value="add">Eklensin</option><option value="none">İşaretlenmemiş</option>
+   <option value="">Site durumu</option><option value="var">Sitede var</option><option value="yok">Sitede yok</option><option value="add">Eklensin</option><option value="none">İşaretlenmemiş</option><option value="teamOpen">Açık takımlar</option><option value="teamQueue">Takım açma listesi</option>
   </select>
   <button id="withText" aria-pressed="false" hidden>Promptlu</button>
   <button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>

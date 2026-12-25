@@ -190,10 +190,10 @@ function setVideoLink(){
  const selected=lucea?'Lucea':$('family').value;
  const a=$('videoList');
  const showPhotos=photoFamilies.has(selected);
- $('photoList').href='./influencer.html?v=ev43'+(showPhotos?'&koleksiyon='+encodeURIComponent(selected):'');
+ $('photoList').href='./influencer.html?v=ev46'+(showPhotos?'&koleksiyon='+encodeURIComponent(selected):'');
  $('photoList').textContent=showPhotos?selected+' influencer fotoğrafları':'Influencer fotoğrafları';
  const family=videoFamilies.has(selected)?selected:'';
- a.href='./videolar.html?v=ev42'+(family?'&koleksiyon='+encodeURIComponent(family):'');
+ a.href='./videolar.html?v=ev46'+(family?'&koleksiyon='+encodeURIComponent(family):'');
  a.textContent=family?family+' videoları':'Influencer videoları';
 }
 const photoFamilies=new Set(['Avina','Bianca','Cosmos','Delta','Ganos','Harmonia','Helsinki','Lirya','Lucea','Mercan','Rattan','Velora']);
@@ -212,7 +212,7 @@ function draw(){
  const marked=new Set(data.filter(x=>revisions.get(x).realHome||homeAliases.has(x.code)).map(x=>x.copy||x.code));
  const base=data.filter(x=>!marked.has(x.copy||x.code)&&(library?album.visible(x):!stats(x).blocked));
  const find=data.find(x=>x.code===q.toUpperCase()&&marked.has(x.copy||x.code));
- if(find&&!dlg.open){location.replace('./influencer.html?v=ev43&ara='+encodeURIComponent(revisions.get(find).realHome?find.code:data.find(y=>(y.copy||y.code)===(find.copy||find.code)&&revisions.get(y).realHome)?.code||find.code));return}
+ if(find&&!dlg.open){location.replace('./influencer.html?v=ev46&ara='+encodeURIComponent(revisions.get(find).realHome?find.code:data.find(y=>(y.copy||y.code)===(find.copy||find.code)&&revisions.get(y).realHome)?.code||find.code));return}
  if(revisionPage){
   const n=base.reduce((sum,x)=>sum+revisions.get(x).marks.length,0);
   $('summary').textContent=base.length+' fotoğraf · '+n+' işaretli bölge';
@@ -375,7 +375,7 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=ev43',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=ev46',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }

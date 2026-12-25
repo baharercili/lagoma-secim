@@ -2,7 +2,7 @@
 // Use the same participant as Styling, with separate decisions for each archive frame / Instagram post.
 const infVotes=(()=>{
  const api='https://lagoma-fotograf-notlari.createandgotr.chatgpt.site/api/';
- const prefix='lagoma-secim:1:', mine=new Map(), peers=new Map(), valid=new Set();
+ const prefix='lagoma-secim:1:', mine=new Map(), peers=new Map(), valid=new Set(), selectedIG=new Set();
  const code=p=>p.fromHome?p.code:'inf:'+(p.code||'IG-'+p.id);
  let storageOK=true,token,person,update=()=>{},since=0,lastId=0,stylingSince=0,stylingId=0,busy=false,sending=false,offline=false,failed=false;
  const hex=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');
@@ -15,7 +15,7 @@ const infVotes=(()=>{
    x.textContent=msg;x.hidden=!msg;x.classList.toggle('error',failed||offline||!storageOK)
   }
  }
- const own=key=>mine.get(key)?.choice||'';
+ const own=key=>mine.get(key)?.choice??(selectedIG.has(key)?'k':'');
  function state(key){
   const vals=new Set([own(key),...(peers.get(key)?.values()||[])]);
   return vals.has('k')?(vals.has('g')?'both':'k'):vals.has('g')?'g':'pending'
@@ -26,27 +26,34 @@ const infVotes=(()=>{
   for(const b of node.querySelectorAll('button[data-choice]')){
    const picked=value===b.dataset.choice;
    b.setAttribute('aria-pressed',String(picked));
-   if(node.classList.contains('siteControl')){
+   if(key.startsWith('inf:T-')){
+    const wait=mine.get(key)?.dirty,added=group==='k';
+    b.textContent=wait?(failed?'Kaydedilemedi · Tekrar dene':'Kaydediliyor…'):added?'✓ Eklendi · Takım listesi':'Takım olarak aç · Ekle';
+    b.disabled=!!(wait&&!failed||added&&!picked);
+    b.title=wait?'Ortak kayıt bekleniyor':added?(picked?'Takım açma isteğimi geri al':'Takım açma listesine eklendi'):'Bu sahneyi takım açma listesine ekle';
+    b.setAttribute('aria-pressed',String(added&&!wait))
+   }else if(node.classList.contains('siteControl')){
     b.textContent=picked?'✓ Siteye eklensin':'Siteye eklensin';
     b.title=picked?'Ekleme isteğimi geri al':'Yayın listesine ekle'
    }else b.title=picked?'Seçimimi kaldır':b.textContent
   }
   const other=node.querySelector('.otherVotes');
   if(other){other.textContent=group==='both'?'Çakışan kararlar':!value&&group!=='pending'?'Ortak seçim · '+(group==='k'?'Kalsın':'Gitsin'):'';
+   if(key.startsWith('inf:T-'))other.textContent='';
    if(node.classList.contains('siteControl')&&other.textContent)other.textContent='Ortak seçim · Eklensin';other.hidden=!other.textContent}
  }
  function repaint(){document.querySelectorAll('[data-inf]').forEach(paint);status();update()}
  function choose(key,choice){
   if(!valid.has(key))return;
   const prev=mine.get(key);
-  const row={...prev,choice:prev?.choice===choice?'':choice,version:Math.max(Date.now(),(prev?.version||0)+1),dirty:true};
+  const row={...prev,choice:own(key)===choice?'':choice,version:Math.max(Date.now(),(prev?.version||0)+1),dirty:true};
   mine.set(key,row);write(key,row);repaint();send()
  }
  function siteControl(p){
   const key=code(p),block=document.createElement('div');
   block.dataset.inf=key;block.className='siteControl';
   const b=document.createElement('button');b.type='button';b.dataset.choice='k';b.textContent='Siteye eklensin';
-  b.onclick=()=>choose(key,'k');block.append(b);
+  b.onclick=()=>{if(key.startsWith('inf:T-')&&mine.get(key)?.dirty){send();return}choose(key,'k')};block.append(b);
   const s=document.createElement('small');s.className='otherVotes';block.append(s);
   paint(block);return block
  }
@@ -82,7 +89,7 @@ const infVotes=(()=>{
     if(result.some(r=>r.status==='rejected'))throw Error()
    }
    failed=false
-  }catch{failed=true}finally{sending=false;status()}
+  }catch{failed=true}finally{sending=false;status();if([...valid].some(k=>k.startsWith('inf:T-')))repaint()}
  }
  async function refresh(){
   if(busy||document.hidden||!person)return;
@@ -124,7 +131,7 @@ const infVotes=(()=>{
    token=hex(crypto.getRandomValues(new Uint8Array(32)));write('visitor',token)
   }
   for(const g of groups)for(const p of [...g.photos,...g.posts]){
-   const key=code(p),v=read(key);valid.add(key);
+   const key=code(p),v=read(key);valid.add(key);if(p.selectedIG)selectedIG.add(key);
    if(v&&['','k','g'].includes(v.choice)&&Number.isSafeInteger(v.version))mine.set(key,v)
   }
   person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
