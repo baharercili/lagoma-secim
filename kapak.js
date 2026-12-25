@@ -13,7 +13,7 @@ const coverPicker=(()=>{
  const label=id=>{const t=options.get(id);return t?t.name+' · '+t.label:''};
  function index(catalog){
   // Mirror the styling gallery's finish names. Variant IDs stay as listed by the shop.
-  products=catalog.map(p=>({...p,options:Object.fromEntries(
+  products=catalog.map(p=>({...p,name:lagomaProducts.title(p.id,p.name),options:Object.fromEntries(
    Object.entries(p.options).map(([id,name])=>[id,p.family==='Spil'?name:name.replaceAll('Ceviz','Koyu meşe')])
   )}));
   for(const p of products){

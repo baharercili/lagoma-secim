@@ -375,7 +375,7 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v=ev46',{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v=ev48',{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
@@ -417,7 +417,7 @@ async function start(){
  }
  const sizes=await files;
  for(const x of data)x.asset=sizes[x.code];
- for(const x of data){x.search=fold([x.title,x.desc,x.code,...x.family,x.ref,x.series,x.palette,x.scene,x.summary,x.layout,x.vibe,x.tags?.join(' '),x.room,x.info?.name,x.info?.description,x.info?.styles?.join(' '),x.text&&lib?.texts[x.text]].join(' '));loadRecord(x.code)}
+ for(const x of data){x.search=fold([x.title,x.originalTitle,x.desc,x.code,...x.family,x.ref,x.series,x.palette,x.scene,x.summary,x.layout,x.vibe,x.tags?.join(' '),x.room,x.info?.name,x.info?.description,x.info?.styles?.join(' '),x.text&&lib?.texts[x.text]].join(' '));loadRecord(x.code)}
  if(lucea){
   shown=data.length;
   $('app').classList.add('lucea');

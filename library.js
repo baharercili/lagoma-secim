@@ -27,19 +27,25 @@ async function openLibrary(){
   const intro=$('wowIntro').textContent;
   scope.hidden=false;
   $('copiesToggle').hidden=inspiration;
-  if(styling&&params.get('grup')==='mekan')grouping='room';
+  const groupCodes={room:'mekan',solo:'tekil',teams:'takim',copies:'tekrar'};
+  $('stylingTypes').hidden=!styling;
+  if(styling)grouping=Object.keys(groupCodes).find(k=>groupCodes[k]===params.get('grup'))||'';
+  function markType(){
+   for(const b of $('stylingTypes').children)b.setAttribute('aria-pressed',String(b.dataset.group===(['solo','teams'].includes(grouping)?grouping:'')))
+  }
   function showGroup(){
+   markType();
    for(const b of scope.children)b.setAttribute('aria-pressed',String(b.dataset.group===grouping));
    if(styling)$('wowIntro').textContent=grouping==='room'
     ?'Diğer açılara geçmek için fotoğrafın altındaki küçük karelere dokun. Her karenin seçimi ve notları ayrı kaydedilir.'
     :intro
   }
   showGroup();
-  for(const btn of scope.children)btn.onclick=()=>{
-   grouping=grouping===btn.dataset.group?'':btn.dataset.group;
+  for(const btn of [...scope.children,...$('stylingTypes').children])btn.onclick=()=>{
+   grouping=grouping===btn.dataset.group&&btn.parentElement===scope?'':btn.dataset.group;
    if(styling){
     const url=new URL(location.href);
-    if(grouping==='room')url.searchParams.set('grup','mekan');
+    if(grouping)url.searchParams.set('grup',groupCodes[grouping]);
     else url.searchParams.delete('grup');
     history.replaceState(null,'',url)
    }

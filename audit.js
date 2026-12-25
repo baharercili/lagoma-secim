@@ -1,11 +1,12 @@
 'use strict';
 const cutouts=(()=>{
+ const flagged=new Set(["D471BE615","DBC71538A","DA001127F","DD6FA72F4","DE66641B2","D1387DAD6"]);
  const statuses={all:'Tümü',pending:'Bekleyen',error:'Hatalı',ok:'Sorunsuz',covers:'Kapaklar',banners:'Bannerlar'};
  const buttons=new Map();
  let filter='all';
  function state(x){
   const r=revisions.get(x);
-  return r.requested?'error':r.checked?'ok':'pending'
+  return (r.requested||(flagged.has(x.code)&&r.version<=1))?'error':r.checked?'ok':'pending'
  }
  function node(tag,cls,text){
   const el=document.createElement(tag);el.className=cls;
@@ -71,12 +72,19 @@ const cutouts=(()=>{
   $('pageTitle').textContent='Dekupe denetimi';
   document.title='Lagoma · Dekupe denetimi';
   $('wowIntro').textContent='Küçük görsellerden renk veya açı seç. İşaretin yalnızca seçtiğin kareye uygulanır.';
-  $('wowIntro').nextElementSibling.textContent='İşaretler ekipçe görünür. Mağazadaki görseller değişmez.';
+  $('wowIntro').nextElementSibling.textContent='Her açı ve renk ayrı değerlendirilir. Fon hataları Hatalı bölümünde de görünür.';
   const items=await readGallery('dekupe');
   for(const x of items){
    x.full='https://lagoma.com/cdn/shop/files/'+encodeURIComponent(x.file);
    x.src=x.full+'?width=640';
-   x.search=fold([x.code,x.title,x.desc,x.file,...x.sources.flatMap(s=>[s.title,s.label])].join(' '))
+   const [group,title]=lagomaProducts.resolve(x,true);
+   x.productGroup=group;x.productTitle=title;
+   if(/^harmonia (orta|yan)$/.test(group)){
+    x.productGroup='harmonia yuvarlak '+group.split(' ')[1]+' sehpa';
+    x.productTitle=group.endsWith('yan')?'Harmonia Yuvarlak Yan Sehpa':'Harmonia Yuvarlak Orta Sehpa';
+    if(!x.desc)x.desc=x.title.split(' - ').pop().split(' yuvarlak ')[0]
+   }
+   x.search=fold([x.code,x.productTitle,x.title,x.desc,x.file,...x.sources.flatMap(s=>[s.title,s.label])].join(' '))
   }
   for(const [key,text] of Object.entries(statuses)){
    const b=node('button','',text);b.dataset.state=key;
@@ -104,6 +112,7 @@ const cutouts=(()=>{
   photo.setAttribute('aria-label',image.alt+' · '+x.code+' · Denetle');
   photo.onclick=()=>zoom(x);
   const status=node('span','auditState '+(revisions.ready?state(x):''),revisions.ready?statuses[state(x)]:'…');
+  if(flagged.has(x.code)&&state(x)==='error')status.textContent='Fon hatası';
   photo.append(status);
   image.onerror=()=>{status.textContent='Açılamadı';status.className='auditState error'};
   photo.classList.toggle('transparent',x.surface==='Şeffaf');
@@ -131,7 +140,7 @@ const cutouts=(()=>{
  function productGroups(items){
   const byName=new Map();
   for(const x of items){
-   const title=productName(x),key=canonical(x.family)+'/'+canonical(title);
+   const title=x.productTitle||productName(x),key=x.productGroup||canonical(x.family)+'/'+canonical(title);
    if(!byName.has(key))byName.set(key,{title,key,items:[]});
    byName.get(key).items.push(x)
   }
@@ -140,7 +149,7 @@ const cutouts=(()=>{
  function productCard(group){
   const {key,title,items}=group;
   const x=items.find(y=>y.code===picks.get(key))||items[0],el=card(x);
-  el.querySelector('.name').textContent=title;
+  el.querySelector('.name').textContent=x.productTitle||title;
   el.dataset.product=key;
   if(items.length<2)return el;
   const row=node('div','dekupeStrip thumbs'),index=items.indexOf(x);

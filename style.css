@@ -621,3 +621,10 @@ dialog .nav{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index
 .placement>.teamOpen,.placement>.siteControl button[aria-pressed=true]{background:#e0eee5;color:#214635}
 .placement>.siteControl button:disabled{opacity:.85}
 .placement>.teamOpen:hover,.placement>.siteControl button:hover{background:#d4e7db}
+
+#stylingTypes:not([hidden]){display:flex;gap:6px;margin-block:10px 12px}
+#stylingTypes button{border:1px solid #dcd9d0;border-radius:999px;padding:8px 18px;font-weight:600;background:transparent;color:var(--forest);min-height:40px}
+#stylingTypes button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:white}
+#grid .thumbs:has(:nth-child(9)){flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+#grid .thumbs .thumb{flex-shrink:0;scroll-snap-align:start}
+@media(max-width:550px){#stylingTypes button{flex:1;padding:8px 5px}}
