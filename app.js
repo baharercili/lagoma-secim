@@ -391,8 +391,8 @@ async function start(){
  const files=readGallery('boyutlar').catch(()=>({}));
  $(inspiration?'inspirationList':lucea?'luceaList':wowPage?'wowList':revisionPage?'revisionList':'normalList').setAttribute('aria-current','page');
  if(lucea){
-  $('pageTitle').textContent='Lucea';
-  document.title='Lucea · '+({renk:'Renkler',katalog:'Renk ve model kataloğu',takimlar:'Sehpa takımları'})[gallery];
+  $('pageTitle').textContent=teams?'Takımlar':'Lucea';
+  document.title='Lucea · '+({renk:'Renkler',katalog:'Renk ve model kataloğu',takimlar:'Takımlar'})[gallery];
   mode='all'
  }
  const file=lucea?(gallery==='renk'?'lucea':'lucea-'+gallery):'fotograflar';
