@@ -6,12 +6,13 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="theme-color" content="#faf9f6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://lagoma.com https://cdn.shopify.com; frame-src https://www.instagram.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://lagoma.com https://cdn.shopify.com; frame-src https://www.instagram.com; connect-src 'self' https://lagoma-fotograf-notlari.createandgotr.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lagoma · Influencer fotoğrafları</title>
 <link href="./style.css?v=33" rel="stylesheet">
 <link href="./videolar.css?v=32" rel="stylesheet">
-<link href="./influencer.css?v=33" rel="stylesheet">
-<script defer src="./influencer.js?v=33"></script>
+<link href="./influencer.css?v=inf36" rel="stylesheet">
+<script defer src="./inf-choices.js?v=inf36"></script>
+<script defer src="./influencer.js?v=inf36"></script>
 </head>
 <body>
 <div class="wrap">
@@ -26,10 +27,10 @@
     <a id="revisionList" href="./?v=33&amp;sekme=revize">Revize edilecek</a>
     <a id="cutoutList" href="./?v=33&amp;sekme=dekupe">Dekupe denetimi</a>
     <a id="videoList" href="./videolar.html?v=33">Influencer videoları</a>
-    <a id="photoList" aria-current="page" href="./influencer.html?v=33">Influencer fotoğrafları</a>
+    <a id="photoList" aria-current="page" href="./influencer.html?v=inf36">Influencer fotoğrafları</a>
    </nav>
   <h1>Influencer fotoğrafları</h1>
-  <p>Çekimler ürüne ve hesaba göre gruplandı. Albümü açmak için fotoğrafa dokun.</p>
+  <p>Fotoğrafları tek tek seçebilirsin. Instagram albümlerinde karar tüm gönderi için geçerli.</p>
  </div>
 </div>
 <header><div class="wrap">
@@ -38,10 +39,12 @@
   <select id="family" aria-label="Koleksiyon"><option value="">Tüm koleksiyonlar</option></select>
   <select id="category" aria-label="Kategori"><option value="">Tüm kategoriler</option></select>
   <input type="search" id="search" placeholder="Hesap, ürün veya kod ara" aria-label="Hesap, ürün veya kod ara">
+  <select id="decision" aria-label="Seçim durumu"><option value="">Tüm kararlar</option><option value="pending">Karar bekleyen</option><option value="k">Kalsın</option><option value="g">Gitsin</option><option value="both">Çakışan</option></select>
   <button id="clear" type="button">Sıfırla</button>
  </div>
 </div></header>
 <main class="wrap">
+ <div id="saveInfo" role="status" hidden></div>
  <div class="readout">
   <div><strong id="count" aria-live="polite"></strong><p id="hint"></p></div>
   <a hidden id="related">Styling seçimi →</a>
@@ -58,6 +61,7 @@
   <button id="next" aria-label="Sonraki">›</button>
  </div>
  <div class="bar removeSpace"><span id="num" aria-live="polite"></span><a id="original" rel="noopener noreferrer" target="_blank"></a></div>
+ <div id="viewerVote"></div>
  <div id="strip" aria-label="Çekimdeki diğer kareler"></div>
  <p id="help"></p>
 </dialog>

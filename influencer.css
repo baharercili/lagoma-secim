@@ -69,3 +69,56 @@
  .details{padding:12px}
 }
 @media(max-height:510px){header{position:static}#viewer #strip,#viewer #help{display:none}#slide{height:calc(93dvh - 115px)}}
+
+/* The controls always belong to a single frame or one linked post. */
+.find{grid-template-columns:1fr 1fr 1.5fr 1fr auto}
+#saveInfo{padding:10px 0 0;font-size:14px;color:var(--forest)}
+#saveInfo.error,.otherVotes{color:var(--red)}
+.coverVote,.igSource,.igNav{display:flex;align-items:center;gap:10px}
+.coverVote{padding:12px 14px 0;font-size:13px;color:var(--muted)}
+.infChoice{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1}
+.infChoice button{border:1px solid #acc4b5;color:var(--forest);font-size:14px;font-weight:600;padding:5px 4px;min-height:37px;background:#fffefa;transition:background .15s}
+.infChoice [data-choice=g]{color:var(--red);border-color:#d9b9bd}
+.infChoice button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:white}
+.infChoice [data-choice=g][aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.otherVotes{grid-column:1/-1;text-align:center;font-size:13px}
+[data-state=k] .otherVotes{color:var(--forest)}
+.frame[data-state]:not([data-state=pending])::after,.tiny[data-state]:not([data-state=pending])::after,.post[data-state]:not([data-state=pending])::before,.date[data-state]:not([data-state=pending])::before{content:"✓";display:grid;place-items:center;border-radius:50%;background:var(--forest);color:#fff;box-shadow:0 0 0 1px #fff;width:19px;height:19px;font:bold 13px/1 system-ui}
+.frame::after,.tiny::after{position:absolute;top:5px;right:5px}
+button[data-inf][data-state=g]::after,button[data-inf][data-state=g]::before{content:"×"!important;background:var(--red)!important}
+button[data-inf][data-state=both]::after,button[data-inf][data-state=both]::before{content:"!"!important;background:#86540e!important}
+button.frame[data-inf]::before,button.tiny[data-inf]::before,button.post[data-inf]::after,button.date[data-inf]::after{display:none!important}
+.frameGroup .sectionName{padding:8px 0 2px}
+.sectionName small{font-size:14px;margin-left:12px;color:var(--muted);font-weight:500}
+.frameGroup p{font-size:14px;color:var(--muted);margin-bottom:13px}
+.frameGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,211px),1fr));gap:19px 13px;margin-bottom:30px}
+.frameGrid .frame{display:block;aspect-ratio:4/5;width:100%;border-radius:10px;margin-bottom:7px}
+.frameGrid .frame img{object-fit:contain}
+.igPreview{border-bottom:1px solid var(--rule);padding:0 14px 12px}
+.igWindow{margin:0 -14px;background:#f1eee7}
+.igWindow iframe{width:100%;height:clamp(397px,39vw,490px);display:block;border:0;background:white}
+.igNav,.igSource{justify-content:space-between}
+.igNav{padding:9px 0}
+.igNav button{font-size:22px;min-height:34px;line-height:1;padding:3px 11px}
+.igNav .igExpand{background:none;color:var(--forest);font-size:14px;padding:4px 0;border:0;flex:1;line-height:1.25}
+.igSource{margin-top:10px;font-size:13px;color:var(--muted)}
+.igSource a{font-weight:600;text-decoration:none}
+#viewerVote{max-width:430px;margin:8px auto 10px;text-align:center}
+#viewerVote button{min-height:40px;font-size:16px}
+#slide{height:max(160px,calc(94dvh - 288px));grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#slide img{object-fit:contain}
+#viewer .date{display:flex;gap:6px;align-items:center}
+@media(max-width:760px){
+ .find{grid-template-columns:1fr 1fr 1fr;gap:5px}
+ .find #category,.find #family,#decision{font-size:13px;min-width:0;grid-row:1;padding:4px}
+ .find #clear{grid-column:3}
+ #views{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:7px 0 4px}
+ #views button,#views button:nth-child(n){padding:5px 10px;flex:none;border-radius:20px;min-height:34px}
+ .frameGrid{grid-template-columns:1fr 1fr;gap:15px 9px}
+ .singleFrame .infChoice{gap:3px}
+ .singleFrame .infChoice button{min-height:39px;padding-inline:0;font-size:13px}
+ #viewer{padding:11px}
+ #slide{height:max(160px,calc(93dvh - 272px))}
+ #viewer #original{font-size:13px}
+}
+@media(max-height:510px){#slide{height:max(125px,calc(93dvh - 175px))}}

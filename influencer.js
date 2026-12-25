@@ -19,6 +19,7 @@ const drive=p=>'https://drive.google.com/file/d/'+p.drive+'/view';
 const count=(list,key)=>list.reduce((s,g)=>s+g[key].length,0);
 const modes={
  tumu:['Tümü','Çekim grupları ve etiketli hesaplar.'],
+ kareler:['Tüm kareler','Her fotoğraf için karar ver. Seçimi geri almak için aynı düğmeye tekrar dokun.'],
  drive:['Drive','Önizlemeler herkese açık. Asıllar mevcut Drive izinleriyle açılır.'],
  instagram:['Instagram','Etiketli fotoğraf ve albümler. Bir albüm tek gönderi sayılır.'],
  ortak:['İki kaynak','Hem Drive’da çekimi hem Instagram’da etiketli gönderisi olan hesaplar.'],
@@ -27,7 +28,50 @@ const modes={
 };
 let mode=Object.hasOwn(modes,qp.get('filtre'))?qp.get('filtre'):'tumu';
 let active=null,position=0,frames=[];
-const viewer=$('viewer');
+const viewer=$('viewer'),decision=$('decision');
+let redrawAfterClose=false;
+
+const mark=(b,p)=>{b.dataset.inf=infVotes.code(p);infVotes.paint(b)};
+function instagramFrame(g,p,small=false){
+ const iframe=el('iframe','igFrame');
+ iframe.title=label(g)+' · '+date(p);
+ iframe.referrerPolicy='strict-origin';iframe.loading=small?'lazy':'eager';
+ iframe.src=ig+'p/'+p.id+'/embed/';return iframe
+}
+function inlinePosts(g){
+ const panel=el('div','igPreview');
+ let at=0;
+ const viewport=el('div','igWindow'),nav=el('div','igNav');
+ const prev=button('‹','',()=>change(at-1)),next=button('›','',()=>change(at+1));
+ prev.setAttribute('aria-label','Önceki gönderi');next.setAttribute('aria-label','Sonraki gönderi');
+ const open=button('','igExpand',()=>openAlbum(g,g.posts,at));
+ const source=el('div','igSource'),actions=el('div');
+ nav.append(prev,open,next);panel.append(viewport,nav,actions,source);
+ function change(index){
+  at=(index+g.posts.length)%g.posts.length;
+  const p=g.posts[at];
+  prev.hidden=next.hidden=g.posts.length<2;
+  open.textContent=(at+1)+' / '+g.posts.length+' · '+date(p)+' · Büyüt';
+  viewport.replaceChildren(instagramFrame(g,p,true));
+  actions.replaceChildren(infVotes.controls(p));
+  source.replaceChildren(el('span','',p.album?'Albümün tamamı':'Gönderi'),link(permalink(g,p),'Instagram’da aç ↗'))
+ }
+ change(0);return panel
+}
+function frameGrid(g){
+ const area=el('section','frameGroup');
+ const h=el('h2','sectionName',label(g));
+ h.append(el('small','',g.photos.length+' kare'));
+ area.append(h,el('p','',g.matches.map(p=>p.name).join(' · ')||g.title));
+ const grid=el('div','frameGrid');
+ for(const [i,p] of g.photos.entries()){
+  const tile=el('article','singleFrame'),b=button('','frame',()=>openAlbum(g,g.photos,i));
+  b.setAttribute('aria-label',label(g)+' · '+p.code+' fotoğrafını büyüt');
+  b.append(thumb(p,g.title),el('span','total',p.code));
+  tile.append(b,infVotes.controls(p));grid.append(tile)
+ }
+ area.append(grid);return area
+}
 const thumb=(p,alt,small=true)=>{
  const img=el('img');img.alt=alt;img.loading='lazy';img.decoding='async';img.src=preview(p,small);
  return img
@@ -37,19 +81,20 @@ function navigate(index){
  const p=frames[position],slide=$('slide'),orig=$('original'),help=$('help');
  $('num').textContent=[position+1+' / '+frames.length,p.code||date(p)].join('  ·  ');
  slide.replaceChildren();
+ const saveLabel=el('small','inDialogStatus');
+ $('viewerVote').replaceChildren(infVotes.controls(p),saveLabel);infVotes.status();
  help.replaceChildren();
  if(p.code){
   const img=thumb(p,label(active)+' · '+active.title+' · '+p.code,false);
-  img.loading='eager';img.onerror=()=>slide.replaceChildren(el('p','','Önizleme açılamadı. Drive bağlantısını kullanabilirsin.'));
+  img.loading='eager';img.onerror=()=>{if(img.parentElement===slide)slide.replaceChildren(el('p','','Önizleme açılamadı. Drive bağlantısını kullanabilirsin.'))};
   slide.append(img);orig.href=drive(p);orig.textContent='Aslını Drive’da aç ↗';
   if(p.styling)help.append(link('./?v=33&kod='+p.styling,'Styling seçiminde de var · '+p.styling+' →'));
-  else if(p.near)help.append(button(p.near+' ile benzer · Diğer kareye git','textLink',()=>navigate(frames.findIndex(f=>f.code===p.near))));
+  else if(p.near&&frames.some(f=>f.code===p.near))help.append(button(p.near+' ile benzer · Diğer kareye git','textLink',()=>navigate(frames.findIndex(f=>f.code===p.near))));
   else help.textContent='Önizleme · Asıl dosya için Drive erişimi gerekir.'
  }else{
-  const iframe=el('iframe');iframe.title=label(active)+' · '+date(p);
-  iframe.referrerPolicy='no-referrer';iframe.src=ig+'p/'+p.id+'/embed/';
+  const iframe=instagramFrame(active,p);
   slide.append(iframe);orig.href=permalink(active,p);orig.textContent='Instagram’da aç ↗';
-  help.textContent='Önizleme yüklenmezse gönderiyi Instagram’da açabilirsin.'
+  help.textContent=(p.album?'Karar tüm albüm için geçerli. ':'')+'Önizleme yüklenmezse Instagram’da açabilirsin.'
  }
  for(const [i,b] of [...$('strip').children].entries())b.setAttribute('aria-pressed',String(i===position));
  const cur=$('strip').children[position];
@@ -63,7 +108,7 @@ function openAlbum(g,items,i){
  $('strip').hidden=items.length<2;
  $('strip').replaceChildren(...items.map((p,j)=>{
   const b=button(p.code?'':date(p),p.code?'tiny':'date',()=>navigate(j));
-  if(p.code)b.append(thumb(p,p.code));return b
+  mark(b,p);if(p.code)b.append(thumb(p,p.code));return b
  }));
  viewer.showModal();navigate(i)
 }
@@ -93,7 +138,7 @@ function mosaic(g,found){
  for(const [j,index] of slots.entries()){
   const p=g.photos[index],b=button('','frame',()=>openAlbum(g,g.photos,index));
   b.setAttribute('aria-label',label(g)+' · '+p.code+' fotoğrafını büyüt');
-  b.append(thumb(p,'',j>0));
+  mark(b,p);b.append(thumb(p,'',j>0));
   if(!j)b.append(el('span','total',g.photos.length+' fotoğraf'));
   if(j===3&&order.length>4)b.append(el('span','more','+'+(order.length-4)));
   wrap.append(b)
@@ -110,7 +155,7 @@ function postList(g){
   b.setAttribute('aria-label',label(g)+' · '+title+' önizle');
   const a=link(permalink(g,p),'↗','jump');
   a.setAttribute('aria-label',title+' Instagram’da aç');a.title='Instagram’da aç';
-  row.append(b,a);ul.append(row)
+  mark(b,p);row.append(b,a);ul.append(row)
  }
  return ul
 }
@@ -118,7 +163,12 @@ function card(g,query){
  const a=el('article','shoot');a.dataset.id=g.id;
  const displayPhotos=g.photos.length&&!['instagram','secimler'].includes(mode);
  const idx=g.photos.findIndex(x=>query.some(q=>q&&[x.code,x.styling].includes(q.toUpperCase())));
- if(displayPhotos)a.append(mosaic(g,idx));
+ if(displayPhotos){
+  const cover=g.photos[idx<0?0:idx];
+  a.append(mosaic(g,idx));
+  const vote=el('div','coverVote');
+  vote.append(el('span','',cover.code),infVotes.controls(cover));a.append(vote)
+ }else if(g.posts.length)a.append(inlinePosts(g));
  const content=el('div','details'),id=el('div','credit');
  const h=el('h2');
  if(g.user)h.append(link(ig+g.user+'/',label(g)));else h.textContent=g.creator;
@@ -129,7 +179,7 @@ function card(g,query){
  if(displayPhotos)content.append(el('p','desc',g.title));
  if(g.matches.length&&mode!=='secimler'){
   const products=el('div','models');
-  if(!g.photos.length)products.append(el('span','candidate','Ürün adayı'));
+  if(!g.photos.length&&!g.driveGroup)products.append(el('span','candidate','Ürün adayı'));
   else if(!displayPhotos)products.append(el('span','meta','Drive çekimi'));
   for(const item of g.matches)products.append(link('https://lagoma.com'+item.url,item.name+' ↗','modelLink'));
   content.append(products)
@@ -144,7 +194,10 @@ function card(g,query){
    const foldout=el('details'),summary=el('summary','','Instagram · '+g.posts.length+' gönderi');
    foldout.append(summary,postList(g));content.append(foldout)
   }else{
-   content.append(postList(g));
+   if(g.posts.length>1){
+    const foldout=el('details');
+    foldout.append(el('summary','','Tüm gönderiler · '+g.posts.length),postList(g));content.append(foldout)
+   }
    if(g.photos.length&&mode!=='secimler')content.append(button('Drive · '+g.photos.length+' fotoğraf','textLink',()=>openAlbum(g,g.photos,0)))
   }
  }
@@ -159,10 +212,10 @@ function card(g,query){
  a.append(content);return a
 }
 function subset(base,key){
- if(key==='drive')return base.filter(g=>g.photos.length);
+ if(key==='drive'||key==='kareler')return base.filter(g=>g.photos.length);
  if(key==='instagram')return base.filter(g=>g.posts.length);
- if(key==='ortak')return base.filter(g=>g.posts.length&&g.photos.length);
- if(key==='kontrol')return base.filter(g=>g.note||(!g.photos.length&&!g.feature));
+ if(key==='ortak')return base.filter(g=>g.common??(g.posts.length&&g.photos.length));
+ if(key==='kontrol')return base.filter(g=>g.needsReview??(g.note||(!g.photos.length&&!g.feature)));
  if(key==='secimler')return base.map(g=>g.feature?g:{...g,posts:g.posts.filter(p=>p.editorial)}).filter(g=>g.posts.length);
  return base
 }
@@ -180,6 +233,14 @@ async function init(){
  }
  $('status').textContent=count(groups,'photos')+' fotoğraf · '+count(groups,'posts')+' Instagram gönderisi';
  const tabs=new Map();
+
+ decision.value=['pending','k','g','both'].includes(qp.get('karar'))?qp.get('karar'):'';
+ function onVote(){
+  if(!decision.value)return;
+  if(viewer.open)redrawAfterClose=true;else refresh(false)
+ }
+ viewer.addEventListener('close',()=>{if(redrawAfterClose){redrawAfterClose=false;refresh(false)}});
+ await infVotes.init(groups,onVote);
  for(const [k,[title]] of Object.entries(modes)){
   const b=button(title+' ','',()=>{mode=k;refresh()});
   b.append(el('span'));tabs.set(k,b);$('views').append(b)
@@ -191,13 +252,21 @@ async function init(){
  }
  function refresh(event){
   const f=fam.value,c=cat.value,q=fold(search.value).split(/\s+/);
-  const base=groups.filter(g=>(!f&&!c||g.matches.some(p=>(!f||f===p.family)&&(!c||c===p.category)))&&q.every(term=>g.words.includes(term)));
+  let base=groups.filter(g=>(!f&&!c||g.matches.some(p=>(!f||f===p.family)&&(!c||c===p.category)))&&q.every(term=>g.words.includes(term)));
+  // Match individual frame codes without changing account and product searches.
+  const wanted=q.filter(w=>/^f[0-9]{3}$/.test(w));
+  if(wanted.length||decision.value)base=base.map(g=>({...g,
+   photos:g.photos.filter(p=>(!wanted.length||wanted.includes(p.code.toLowerCase()))&&infVotes.matches(p,decision.value)),
+   posts:wanted.length?[]:g.posts.filter(p=>infVotes.matches(p,decision.value)),
+   driveGroup:g.photos.length>0,needsReview:g.note||(!g.photos.length&&!g.feature),common:g.photos.length&&g.posts.length
+  })).filter(g=>g.photos.length||g.posts.length);
   for(const [k,b] of tabs){
    const list=subset(base,k);
    b.setAttribute('aria-pressed',String(mode===k));
-   b.lastElementChild.textContent=k==='drive'?count(list,'photos'):['instagram','secimler'].includes(k)?count(list,'posts'):list.length
+   b.lastElementChild.textContent=['drive','kareler'].includes(k)?count(list,'photos'):['instagram','secimler'].includes(k)?count(list,'posts'):list.length
   }
-  const visible=subset(base,mode);
+  let visible=subset(base,mode);
+  if(['drive','kareler'].includes(mode))visible=visible.map(g=>({...g,posts:[]}));
   const isIG=['instagram','secimler'].includes(mode);
   const shots=count(visible,'photos'),posts=count(visible,'posts');
   $('count').textContent=visible.length?[f,visible.length+(isIG?' hesap':' grup'),!isIG&&shots&&shots+' fotoğraf',posts&&posts+' gönderi'].filter(Boolean).join(' · '):'Sonuç yok';
@@ -212,7 +281,9 @@ async function init(){
    if(title)list.append(el('h2','sectionName',title));
    const grid=el('div','shootGrid');grid.append(...items.map(g=>card(g,q)));list.append(grid)
   }
-  if(isIG){
+  if(mode==='kareler'){
+   list.append(...visible.map(g=>frameGrid(g)))
+  }else if(isIG){
    const newest=g=>Math.max(...g.posts.map(p=>Number(p.date.replaceAll('-',''))||0));
    render(visible.sort((a,b)=>newest(b)-newest(a)))
   }else{
@@ -221,14 +292,14 @@ async function init(){
    render(visible.filter(g=>g.feature),'Dergiler ve seçkiler')
   }
   const url=new URL(location.href);url.searchParams.delete('grup');
-  for(const [key,v] of [['filtre',mode==='tumu'?'':mode],['koleksiyon',f],['kategori',c],['ara',search.value.trim()]]){
+  for(const [key,v] of [['filtre',mode==='tumu'?'':mode],['koleksiyon',f],['kategori',c],['ara',search.value.trim()],['karar',decision.value]]){
    if(v)url.searchParams.set(key,v);else url.searchParams.delete(key)
   }
   history.replaceState(null,'',url);
   if(event!==false&&scrollY>0)scrollTo(0,0)
  }
- fam.onchange=cat.onchange=search.oninput=refresh;
- $('clear').onclick=()=>{fam.value=cat.value=search.value='';mode='tumu';refresh()};
+ decision.onchange=fam.onchange=cat.onchange=search.oninput=refresh;
+ $('clear').onclick=()=>{decision.value=fam.value=cat.value=search.value='';mode='tumu';refresh()};
  refresh(false)
 }
 init().catch(()=>{$('status').textContent='Fotoğraf listesi yüklenemedi';$('blank').hidden=false;$('blank').replaceChildren(link(location.href,'Yeniden dene'))});

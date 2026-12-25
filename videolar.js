@@ -107,7 +107,7 @@ function card(row,cat){
   foot.append(link('./?v=33&koleksiyon='+encodeURIComponent(f),f+' fotoğrafları →','back'))
  }
  const shoot=photoGroups.get(row.id)||photoGroups.get(row.creator);
- if(shoot)foot.append(link('./influencer.html?v=33&grup='+encodeURIComponent(shoot.id),'Influencer fotoğrafları →','back'));
+ if(shoot)foot.append(link('./influencer.html?v=inf36&grup='+encodeURIComponent(shoot.id),'Influencer fotoğrafları →','back'));
  el.append(foot);
  return el
 }
@@ -158,7 +158,7 @@ async function init(){
   const files=sum(visible.filter(r=>r.files)),clips=visible.filter(r=>r.reel).length;
   $('count').textContent=[f,c&&categories[c][0],clips&&clips+' video',files&&(visible.length-clips)+' çekim grubu · '+files+' dosya'].filter(Boolean).join(' · ')||'Sonuç yok';
   $('hint').textContent=modes[mode][2];
-  $('photoList').href='./influencer.html?v=33'+(f&&photoFamilies.has(f)?'&koleksiyon='+encodeURIComponent(f):'');
+  $('photoList').href='./influencer.html?v=inf36'+(f&&photoFamilies.has(f)?'&koleksiyon='+encodeURIComponent(f):'');
   $('related').hidden=!f;
   $('related').textContent=f+' fotoğrafları →';
   $('related').href='./?v=33&koleksiyon='+encodeURIComponent(f);
