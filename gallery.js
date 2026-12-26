@@ -253,7 +253,7 @@ const album=(()=>{
   }
  }
  const blank={state:'',requested:false,version:0};
- const place=x=>(lgCollection.protectedPhoto(x.code)||x.webArchive)?{state:'var',requested:false,version:0}:(lgCollection.localCode(x.code)?cardReview.get('site',keyOf(x)):places.get(keyOf(x)))||blank;
+ const place=x=>(lgCollection.protectedPhoto(x.code)||x.webArchive)?{state:'var',requested:false,version:0}:(places.get(keyOf(x))||ortak.selected('site',keyOf(x)))||blank;
  const node=(tag,cls,text)=>{
   const el=document.createElement(tag);el.className=cls;
   if(text)el.textContent=text;
@@ -373,12 +373,12 @@ const album=(()=>{
   el.setAttribute('role','group');el.setAttribute('aria-label',x.code+' · Site durumu');
   if(lgCollection.protectedPhoto(x.code)){
    el.className='localState';
-   el.append(node('span','', (x.hmSize?'Harmonia '+x.hmSize+' cm · ':'')+'Kalsın · Webde korumalı'+(x.hmSize?' · Notlar bu tarayıcıda saklanır.':'')));
+   el.append(node('span','', (x.hmSize?'Harmonia '+x.hmSize+' cm · ':'')+'Kalsın · Webde korumalı'));
    if(coverPicker.eligible(x))el.append(coverPicker.button(x),bannerPicker.button(x));
    return el
   }
-  if(lgCollection.localCode(x.code))el.append(node('span','localState','Bu karedeki kararlar bu tarayıcıda saklanır.'));
-  if(x.webArchive){el.className='localState';el.textContent='Neva I'+' · Sitede var · Seçimler bu tarayıcıda saklanır.';el.append(coverPicker.button(x),bannerPicker.button(x));return el}
+  if(lgCollection.localCode(x.code))el.append(node('span','localState','Ortak kayıt bağlantısı bekleniyor.'));
+  if(x.webArchive){el.className='localState';el.textContent='Neva I'+' · Sitede var';el.append(coverPicker.button(x),bannerPicker.button(x));return el}
   if(lgCollection.status(x))el.append(node('span','localState',lgCollection.status(x)));
   for(const [key,label] of [['var','Sitede var'],['yok','Yok'],['add','Eklensin']]){
    if(key==='add'&&p.state!=='yok')continue;

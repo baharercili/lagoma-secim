@@ -13,7 +13,7 @@ const lgCollection=(()=>{
  const excluded=new Set(['L2430','L2431','L2432','L2433','L2434','L2435']);
  const flags={L2427:'Revize · Kapı sağdaki rafı kapatıyor'};
  const searchText='Harmonia sehpa';
- const localCode=code=>/^F\d{4}$/.test(code)||/^L81(?:0[1-9]|[1-9]\d)$/.test(code)||/^L80(?:0[1-9]|[1-8][0-9]|9[01])$/.test(code);
+ const localCode=code=>ortak.isLocal(code);
  function append(styling){
   const seen=new Set(styling.map(x=>x.code));
   return styling.concat(rooms.concat([{"code":"L8091","title":"Neva Orta Sehpa I · 110 × 72 × 37,8 cm","full":"https://lagoma.com/cdn/shop/files/lg159-neva-orta-1-mekan.png","src":"https://lagoma.com/cdn/shop/files/lg159-neva-orta-1-mekan.png?width=640","family":["Neva"],"tags":["Neva I","Neva Orta Sehpa I","Tekil","Kahverengi Meşe","110 × 72 cm","Mekân"],"cover":"44840558231606","desc":"Neva I · 110 × 72 cm · Kahverengi Meşe","webArchive":true,"productionOrder":1590}]).filter(r=>!seen.has(r.code)))

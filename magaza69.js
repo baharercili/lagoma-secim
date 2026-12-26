@@ -147,7 +147,7 @@ const productCards69=(()=>{
   }
   if(x.ref69&&!x.empty69){
    const choice=add('div','','pick');cardReview.add(choice,x);
-   add('div','Karar bu tarayıcıda saklanır.','localState')
+   add('div',ortak.live?(mine(ortak.assetId(x.src)).dirty?'Kaydediliyor…':'Ortak seçim'):'Ortak kayıt bağlantısı bekleniyor.','localState')
   }
   if(!x.ref69){
    const choice=add('div','','pick');pick(choice,x);
@@ -167,5 +167,12 @@ const productCards69=(()=>{
   }
   return lookup
  }
- return {init,groups,shades,details,open,attach,key,picked,removed,catalogName,cutIndex}
+ function registerAssets(){
+  for(const r of variants.values()){
+   for(const x of [...lgCollection.extra(r.v,r.name),...lgCollection.detailFiles(r.v,r.name)])ortak.track(x);
+   for(const [code,file]of cut[r.v]||[])ortak.track({code,src:cdn(file),ref69:true,title:r.name})
+  }
+  for(const [code,[title,,,,,file]]of Object.entries(sets))if(file)ortak.track({code,src:cdn(file),ref69:true,catalog69:true,title})
+ }
+ return {registerAssets,init,groups,shades,details,open,attach,key,picked,removed,catalogName,cutIndex}
 })();

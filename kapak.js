@@ -9,7 +9,7 @@ const coverPicker=(()=>{
  const multiple=x=>/^\d+ (üründe|seçenekte)/.test(x.desc||'');
  const target=x=>defaults.get(key(x))||x.cover||('photo:'+x.code);
  const picked=x=>{
-  const live=chosen.get(key(x)),v=live?.variant||target(x),local=cardReview.get('cover',v);
+  const live=chosen.get(key(x)),v=live?.variant||target(x),local=ortak.selected('cover',v);
   return local?.code?(local.code===x.code?local:null):live
  };
  const selected=x=>!!picked(x);
@@ -138,17 +138,18 @@ const coverPicker=(()=>{
   b.disabled=(!products.length&&!lgCollection.localCode(x.code))||saving;
   b.onclick=()=>{
    if(saving)return;
-   const old=rows.get(variant),custom=cardReview.get('cover',variant);
+   const old=rows.get(variant),custom=ortak.selected('cover',variant);
    if(lgCollection.localCode(x.code)){
     const prev=custom?.code||old?.code;
-    if(!row&&prev&&prev!==x.code&&!confirm(prev+' yerine '+x.code+' bu tarayıcıda kapak olsun mu?'))return;
+    if(!row&&prev&&prev!==x.code&&!confirm(prev+' yerine '+x.code+' kapak olsun mu?'))return;
     if(cardReview.set('cover',variant,row?null:{variant,code:x.code,local:true}))repaint();
     return
    }
-   if(custom?.code){
+   if(custom?.code&&ortak.live){
     if(!confirm('Bu tarayıcıdaki '+custom.code+' kapak seçimi kaldırılsın mı?'))return;
     if(!cardReview.set('cover',variant,null))return;
-    if(old?.code===x.code){repaint();return}
+    if(!old?.code||old.code===x.code){repaint();return}
+
    }
    if(!row&&old?.code)return replace(x,old);
    b.disabled=true;

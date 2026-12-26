@@ -1,7 +1,7 @@
 'use strict';
 const revisions=(()=>{
  const rows=new Map(),busy=new Set(),empty={requested:false,marks:[],version:0};
- const get=x=>(lgCollection.localCode(x.code)?cardReview.get('revision',x.code):rows.get(x.code))||empty;
+ const get=x=>(rows.get(x.code)||ortak.selected('revision',x.code))||empty;
  const notes=x=>[...get(x).marks.map(m=>m.note),...choices(x.code).map(r=>r.note).filter(Boolean)];
  const units=10000,clamp=n=>Math.max(0,Math.min(units,n));
  let ready=false,fetching=false,loadError='',saveError='',active=null;
@@ -13,7 +13,7 @@ const revisions=(()=>{
  }
  function apply(row){
   if(!row.code||!Array.isArray(row.marks)||!Number.isSafeInteger(row.version))throw Error();
-  if(get(row).version>=row.version)return false;
+  if((rows.get(row.code)?.version||0)>=row.version)return false;
   rows.set(row.code,row);
   return true
  }
@@ -36,7 +36,7 @@ const revisions=(()=>{
     if(!res.ok)throw Error();
     const page=await res.json();
     for(const row of page.rows)if(apply(row))changed=true;
-    if(page.next&&(!(auditPage?/^D[0-9A-F]{8}$/:/^[LG]\d{4}$/).test(page.next)||page.next<=after))throw Error();
+    if(page.next&&(!(auditPage?/^D[0-9A-F]{8}$/:/^[LGF]\d{4,7}$/).test(page.next)||page.next<=after))throw Error();
     after=page.next
    }while(after);
    ready=true;loadError=''
@@ -59,6 +59,7 @@ const revisions=(()=>{
     row={...get(x),code,version:version+1};
     const {action,id,...patch}=change;
     if(action==='flag')row.requested=patch.requested;
+    else if(action==='home')row.realHome=patch.realHome;
     else if(action==='add'){row.marks=[...row.marks,{...patch,person,id:crypto.randomUUID()}];row.requested=true}
     else if(action==='edit')row.marks=row.marks.map(m=>m.id===id?{...m,...patch}:m);
     else if(action==='remove')row.marks=row.marks.filter(m=>m.id!==id);

@@ -3,7 +3,7 @@ const bannerPicker=(()=>{
  const rows=new Map();
  let ready=false, loading=false, saving=false, session, error='';
  const key=x=>x.copy||x.code;
- const read=code=>lgCollection.localCode(code)?cardReview.get('banner',code):rows.get(code);
+ const read=code=>rows.get(code)||ortak.selected('banner',code);
  const selected=x=>!!read(key(x))?.draft;
  const rank=x=>Number(read(key(x))?.draft?.position)||Infinity;
  const list=items=>items.filter(selected).sort((a,b)=>rank(a)-rank(b));

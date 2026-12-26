@@ -21,7 +21,7 @@ const rejectedGallery=(()=>{
   }).sort((a,b)=>b.order-a.order||b.code.localeCompare(a.code));
   const assets=cardReview.gone().map(x=>({...x,origin:'assets',caption:x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım kapağı':'Dekupe'}));
   const kept=data.filter(x=>!x.flowTry&&!x.ref69&&choices(x.code).some(r=>r.choice==='k')&&(historyOnly.has(x.code)||atSave.has(x.code))).map(x=>({...x,origin:'galeri',restored:true,caption:x.desc}));
-  return [...flow.map(x=>({...x,origin:'flow',caption:x.kind,reason:x.desc,restored:mine(x.code).choice==='k'})),...assets,...rows,...kept]
+  return [...flow.map(x=>({...x,origin:'flow',caption:x.kind,reason:x.desc,restored:choices(x.code).some(r=>r.choice==='k')})),...assets,...rows,...kept]
  }
  const decision=code=>{const rows=choices(code);return rows.some(r=>r.choice==='k')?'Kalsın':rows.some(r=>r.choice==='g')?'Gitsin':'Bekliyor'};
  const srcText=x=>x.origin==='assets'?'Ürün kartı · Gitsin':x.origin==='flow'?'Flow · '+decision(x.code):x.restored?'Galeri · Kalsın':historyOnly.has(x.code)?'Eski seçim · Gitsin':lgCollection.excluded.has(x.code)?'Galeri · Elendi':'Galeri · Gitsin';
@@ -85,7 +85,7 @@ const rejectedGallery=(()=>{
   all=matches.filter(x=>belongs(x,source));
   groups.forEach(([k,label],n)=>{let b=filters.children[n];b.setAttribute('aria-pressed',String(source===k));b.textContent=label+'  '+matches.filter(x=>belongs(x,k)).length});
   feedback.textContent=(!all.length?'Bu aramayla eşleşen kare yok.':all.length+' fotoğraf')+(source==='eslesen'?' · Galeride benzeri seçilmiş, kendi kararı bekleyen Flow denemeleri.':'')+(synced?'':' · Son kayıtlı liste');
-  const stamp=JSON.stringify([source,s,all.map(x=>[x.code,x.reason,x.src,x.restored,mine(x.code).choice,x.related&&decision(x.related)])]);
+  const stamp=JSON.stringify([source,s,all.map(x=>[x.code,x.reason,x.src,x.restored,decision(x.code),mine(x.code).choice,x.related&&decision(x.related)])]);
   if(stamp===prev)return;prev=stamp;list.replaceChildren();append();
   if(viewer.open){const focused=all.find(x=>x.code===focusCode);if(focused)open(focused);else viewer.close()}
  }
@@ -93,7 +93,7 @@ const rejectedGallery=(()=>{
   const edition=new URL(document.querySelector('script[src*="elenenler.js"]').src).search;
   async function load(name){const res=await fetch('./'+name+'.json'+edition,{cache:'no-cache'});if(!res.ok)throw Error(name);return res.json()}
   $('app').classList.add('ret-archive');$('retList').setAttribute('aria-current','page');document.title='Lagoma · Elediklerimiz';$('pageTitle').textContent='Elediklerimiz';
-  $('summary').textContent='Kalsın dediğin Flow kareleri “Geri seçilenler” ve styling listesinde görünür. Flow denemelerindeki kararlar bu tarayıcıda saklanır. Benzer kareler ayrı değerlendirilir.';
+  $('summary').textContent='Kalsın dediğin Flow kareleri “Geri seçilenler” ve styling listesinde görünür. Benzer kareler ayrı değerlendirilir.';
   const mount=$('grid').parentElement;panel=dom('section','ret-panel');mount.prepend(panel);
   const [log,tries,lib,photos,sizes]=await Promise.all([load('eski-kararlar'),load('elenenler'),readGallery('library'),readGallery('fotograflar'),readGallery('boyutlar').catch(()=>({}))]);
   flow=tries;for(const x of flow){loadRecord(x.code);x.flowTry=true}historyOnly=new Set(log.local);atSave=new Set(log.gone);

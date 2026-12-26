@@ -61,7 +61,8 @@ function get(k){
 }
 function loadRecord(code){
  const r=get(code);
- if(!r&&['F0003','F0004'].includes(code))records.set(code,{choice:'k',note:'',version:0,local:true});
+ if(ortak.dormant(code))return;
+ if(!r&&['F0003','F0004'].includes(code))records.set(code,{choice:'k',note:'',version:0,seed:true});
  if(r&&['','k','g'].includes(r.choice)&&typeof r.note==='string'&&Number.isSafeInteger(r.version))records.set(code,r)
 }
 const mine=code=>records.get(code)||{choice:'',note:'',version:0};
@@ -72,14 +73,22 @@ function choices(code){
  return rows
 }
 function syncStatus(){
+ ortak.show();
  const n=[...records.values()].filter(x=>x.dirty).length;
- $('status').textContent=n?(sending?'Kaydediliyor…':'Bekleyen kayıt · '+n):offline?'Bağlantı bekleniyor':(storage?'Ortak kayıt · ':'Geçici oturum · ')+person;
+ const localPending=[...records.values()].some(x=>x.local&&x.version>0);
+ $('status').textContent=n?(sending?'Kaydediliyor…':'Bekleyen kayıt · '+n):offline?'Bağlantı bekleniyor':localPending?'Aktarım bekliyor':(storage?'Ortak kayıt · ':'Geçici oturum · ')+person;
  $('alert').hidden=!offline&&!failed;
  $('failure').textContent=failed?n+' seçim ortak kayda ulaşmadı. Sayfayı kapatmadan tekrar dene.':'Ortak kayıt güncellenemedi. Bağlantını kontrol et.';
 }
 function storeRow(row){
  const local=mine(row.code);
- if(row.person===person&&!local.dirty&&row.version>local.version){
+ if(local.seed&&row.version>0)records.delete(row.code);
+ if(row.person===person&&(local.dirty||local.local)&&row.version>=local.version){
+  if(row.choice===local.choice&&row.note===local.note&&(!Object.hasOwn(local,'wow')||row.wow===local.wow)){
+   const saved={choice:row.choice,note:row.note,version:row.version,wow:row.wow,dirty:false,local:false};records.set(row.code,saved);persist(row.code,saved)
+  }
+ }
+ if(row.person===person&&!local.dirty&&!local.local&&row.version>local.version){
   const {choice,note,version,wow}=row;
   const entry={choice,note,version,wow,dirty:false};
   records.set(row.code,entry);persist(row.code,entry)
@@ -89,7 +98,7 @@ function storeRow(row){
  if(row.choice||row.note||row.wow)m.set(row.person,row);else m.delete(row.person)
 }
 async function refresh(){
- if(loading||document.hidden||!data.length)return;
+ if(loading||!data.length)return;
  loading=true;
  try{
   let more=true,changed=false;
@@ -97,6 +106,7 @@ async function refresh(){
    const res=await fetch(api+'ortak?since='+cursor.updated+'&id='+cursor.id,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(14000)});
    if(!res.ok)throw Error();
    const page=await res.json();
+   const wasLive=ortak.live;ortak.beforeRead(page);if(!wasLive&&ortak.live)changed=true;
    if(!Array.isArray(page.rows))throw Error();
    for(const row of page.rows){storeRow(row);cursor=row;changed=true}
    more=page.more&&page.rows.length>0
@@ -111,11 +121,12 @@ async function refresh(){
     $('pos').textContent=view.includes(current)?(view.indexOf(current)+1)+' / '+view.length:'—'
    }
   }
+  ortak.run();
  }catch{offline=true}
  finally{loading=false;syncStatus()}
 }
 async function send(){
- if(sending)return;
+ if(sending||!synced)return;
  sending=true;syncStatus();
  const rejected=new Map();
  try{
@@ -127,11 +138,15 @@ async function send(){
     const {choice,note,version}=row;
     const res=await fetch(api+'secim',{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},
      body:JSON.stringify({token,code,choice,note,version,wow:row.wow}),keepalive:true,signal:AbortSignal.timeout(16000)});
+    if(res.status===400&&!ortak.live&&/^[LGF]\d+$/.test(code)){
+     if(mine(code).version===version){row.local=true;row.dirty=false;persist(code,row)}
+     return
+    }
     if(!res.ok)throw Error();
     const out=await res.json();
     if(!out.saved||out.version!==version||out.code!==code||(row.wow!==undefined&&out.wow!==row.wow))throw Error();
     if(mine(code).version===version){
-     row.dirty=false;
+     row.dirty=false;ortak.saved(row);
      const latest=get(code);
      if(!latest||latest.version<=version)persist(code,row)
     }
@@ -145,7 +160,7 @@ async function send(){
 }
 function noteStatus(){
  const r=mine(current.code);
- $('hint').textContent=lgCollection.localCode(current.code)?'Karar ve notlar bu tarayıcıda saklanır.':r.dirty?(failed?'Gönderilemedi. Yeniden dene.':'Kaydediliyor…'):r.note?'Ortak kayıtta görünüyor.':'Notunu herkes görebilir. Kişisel bilgi yazma.';
+ $('hint').textContent=lgCollection.localCode(current.code)?'Ortak kayıt bağlantısı bekleniyor. Seçim ve notların bu cihazda korunuyor.':r.dirty?(failed?'Gönderilemedi. Yeniden dene.':'Kaydediliyor…'):r.note?'Ortak kayıtta görünüyor.':'Notunu herkes görebilir. Kişisel bilgi yazma.';
  $('hint').classList.toggle('error',r.dirty&&failed)
 }
 function save(code,choice,note,remember=true,wow=!!mine(code).wow){
@@ -416,7 +431,7 @@ function step(n){
  if($('note').value.trim()!==mine(current.code).note&&!window.confirm('Kaydetmediğin notu silip diğer görsele geçmek istiyor musun?'))return;
  if(view.length)zoom(view[(idx+n+view.length)%view.length])
 }
-$('note').oninput=()=>{$('hint').textContent=lgCollection.localCode(current.code)?'Not bu tarayıcıda saklanır.':'Kaydettiğinde veya karar verdiğinde notun herkese görünür.'};
+$('note').oninput=()=>{$('hint').textContent=lgCollection.localCode(current.code)?'Kaydedilen not bağlantı kurulduğunda ortak kayda aktarılacak.':'Kaydettiğinde veya karar verdiğinde notun herkese görünür.'};
 $('saveNote').onclick=saveNote;
 $('wowZoom').onclick=()=>toggleWow(current);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
@@ -465,10 +480,10 @@ $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
 window.addEventListener('storage',e=>{
- if(e.key?.startsWith('lagoma.review3.')){draw();$('localGallery')?.refreshSelection?.();return}
+ if(e.key?.startsWith('lagoma.review3.')){ortak.refreshAsset();draw();$('localGallery')?.refreshSelection?.();return}
  if(!e.key?.startsWith(key))return;
  const code=e.key.slice(key.length);
- if(!/^[LPGF]\d+$/.test(code)||!data.some(x=>x.code===code))return;
+ if(!/^(?:[LPGF]\d+|A:.+)$/.test(code))return;
  loadRecord(code);draw();$('localGallery')?.refreshSelection?.();
  if(dlg.open&&current?.code===code){
   wowCaption($('wowZoom'),current);pick($('pick'),current);
@@ -488,6 +503,7 @@ async function start(){
  token=get('visitor');
  if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)){token=hex(crypto.getRandomValues(new Uint8Array(32)));persist('visitor',token)}
  person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
+ ortak.init();
  if(params.get('sekme')==='elenenler')return rejectedGallery.start();
  if(auditPage){
   data=await cutouts.load();restoreFamily();
