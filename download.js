@@ -26,7 +26,7 @@ const photos=(()=>{
   box.replaceChildren();
   box.dataset.file=x.code;
   const a=x.asset;
-  if(!a&&x.hmSize){const a=document.createElement('a');a.href=x.full;a.textContent='Tam boy aç ↗';a.target='_blank';a.rel='noopener';box.append(a);return}
+  if(!a&&(x.hmSize||x.webArchive)){const a=document.createElement('a');a.href=x.full;a.textContent='Tam boy aç ↗';a.target='_blank';a.rel='noopener';box.append(a);return}
   if(!a){
    box.textContent='Tam boy dosya bulunamadı';
    return

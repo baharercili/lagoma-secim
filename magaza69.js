@@ -4,7 +4,7 @@ const productCards69=(()=>{
  const variants=new Map(),owner=new Map(),members=new Map(),picked=new Map();
  for(const [handle,[name,id,opts]]of Object.entries(products)){
   for(const [v,label,price,codes] of opts){
-   const rec={id,v,name,handle,label,price,codes,family:name.split(' ')[0],colors:label.split(/\s*\/\s*/).filter(Boolean)};
+   const rec={id,v,name:(id==='67'||id==='68')?name.replace('Neva Orta Sehpa ·','Neva Orta Sehpa '+(id==='67'?'I':'II')+' ·'):name,handle,label,price,codes,family:name.split(' ')[0],colors:label.split(/\s*\/\s*/).filter(Boolean)};
    variants.set(v,rec);
    for(const c of codes)owner.set(c,rec)
   }
@@ -87,7 +87,7 @@ const productCards69=(()=>{
   for(const r of [...variants.values()].sort((a,b)=>cmp.compare(a.name,b.name)||cmp.compare(a.label,b.label))){
    const solo=order(albumOf(owned,r.v),r.codes),extra=order(albumOf(extras,r.v));
    const refs=lgCollection.extra(r.v,r.name).concat((cut[r.v]||[]).map(([code,file])=>({code,src:cdn(file),ref69:true,title:r.name})));
-   const full=[...solo,...extra,...refs];
+   const full=[...solo,...extra,...refs,...lgCollection.detailFiles(r.v,r.name)];
    const item={...r,album:full,solo:solo.length,families:[r.family],extra:extra.length};
    albums.set(r.v,item);
    if(group==='teams'||rule.startsWith('team'))continue;
@@ -125,7 +125,7 @@ const productCards69=(()=>{
   box.replaceChildren();
   function add(tag,text,cls){let e=document.createElement(tag);e.textContent=text;e.className=cls||'';box.append(e);return e}
   const team=r.set,associated=!team&&x.isTeam;
-  const desc=x.empty69?'Görsel eşleşmesi yok':x.studio?'Stüdyo':x.catalog69?'Takım kapağı':x.ref69?'Dekupe':associated?'Takımda':team?'Takım':'Tekil';
+  const desc=x.empty69?'Görsel eşleşmesi yok':x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım kapağı':x.ref69?'Dekupe':associated?'Takımda':team?'Takım':'Tekil';
   if(!team)add('div',r.solo+' tekil · '+r.extra+' takım karesi','quantity69'+(r.solo?'':' gap69'));
   if(!x.empty69)add('div',desc+' · '+x.code+' · '+(index+1)+' / '+total,'meta69');
   const hint=lgCollection.status(x);if(hint)add('div',hint,'localState');

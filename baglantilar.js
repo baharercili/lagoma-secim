@@ -10,11 +10,13 @@ const lgCollection=(()=>{
  const excluded=new Set(['L2430','L2431','L2432','L2433','L2434','L2435']);
  const flags={L2427:'Revize · Kapı sağdaki rafı kapatıyor'};
  const searchText='Harmonia sehpa';
- const localCode=code=>/^L80(?:0[1-9]|[1-8][0-9]|90)$/.test(code);
+ const localCode=code=>/^L80(?:0[1-9]|[1-8][0-9]|9[01])$/.test(code);
  function append(styling){
   const seen=new Set(styling.map(x=>x.code));
-  return styling.concat(rooms.filter(r=>!seen.has(r.code)))
+  return styling.concat(rooms.concat([{"code":"L8091","title":"Neva Orta Sehpa I · 110 × 72 × 37,8 cm","full":"https://lagoma.com/cdn/shop/files/lg159-neva-orta-1-mekan.png","src":"https://lagoma.com/cdn/shop/files/lg159-neva-orta-1-mekan.png?width=640","family":["Neva"],"tags":["Neva I","Neva Orta Sehpa I","Tekil","Kahverengi Meşe","110 × 72 cm","Mekân"],"cover":"44840558231606","desc":"Neva I · 110 × 72 cm · Kahverengi Meşe","webArchive":true,"productionOrder":1590}]).filter(r=>!seen.has(r.code)))
  }
+ const details26={"44840565309494":["41"],"44840562196534":["82"],"44840562098230":["49"],"44840556331062":["32"],"44840560525366":["42"],"44840560197686":["03"],"44840560623670":["04"],"44840562360374":["60","75"],"44840562458678":["75","60"],"44840566587446":["02"],"44840560001078":["71"],"44840560099382":["33"],"44840562884662":["22"],"44840561737782":["78"],"44840561213494":["78"],"44840561246262":["78"],"44840561180726":["78"],"44840561147958":["78"],"44840563277878":["48"],"44840562753590":["28"],"44840562655286":["70"],"44840560951350":["12"],"44840560721974":["83"],"44840559607862":["61","56"],"44840559509558":["56","61"],"44840559444022":["31"],"41685206335542":["07"],"44840568389686":["24"],"44840558952502":["37"],"44840558067766":["63"],"44840558133302":["72"],"44840557969462":["52"],"46801656709174":["35"],"44840558493750":["57"],"44840563605558":["26","77"],"44840564457526":["77"],"44840564162614":["86","77"],"44840556625974":["19"],"44840559673398":["40"],"44840559149110":["58","54"],"44840559050806":["54"],"44840558428214":["08"],"44840558297142":["50","08"],"44840558231606":["67"],"44840558166070":["68"],"44840556658742":["43"],"44840557477942":["20","44"],"44840557346870":["44","20"],"44840556757046":["64"],"44840563343414":["89","74"],"44840556232758":["74"],"42951976321078":["23","74"],"44840557543478":["65","85"],"44840563408950":["59","74"],"44840557609014":["85","65"],"44840566915126":["47"],"44840557805622":["10"],"44840557674550":["10"],"44840557183030":["06"],"44840557117494":["09"],"44840556888118":["14"]};
+ const detailFiles=(v,name)=>(details26[v]||[]).map(k=>({ref69:true,detail26:true,src:'https://lagoma.com/cdn/shop/files/lg68-detay-'+k+'.webp?width=720',title:name,code:'Detay '+k}));
  const extra=(v,name)=>{
   const r=byId.get(v);if(!r)return [];
   return [{ref69:true,studio:true,src:r.full.replace('-m.webp','-s.webp')+'?width=720',title:name,code:r.code+' · Stüdyo'}]
@@ -63,7 +65,7 @@ const lgCollection=(()=>{
     if(!pics.length){photo.hidden=true;photo.removeAttribute('src');meta.textContent='Bu filtrede görsel yok.';return}
     currentIndex=(j+pics.length)%pics.length;
     const x=pics[currentIndex];photo.hidden=false;photo.src=x.full||x.src.split('?width=')[0];photo.alt=x.title||record.name;
-    const info=x.ref69?(x.studio?'Stüdyo':x.catalog69?'Takım kapağı':'Dekupe'):x.isTeam?'Takım görünümü':'Tekil';
+    const info=x.ref69?(x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım kapağı':'Dekupe'):x.isTeam?'Takım görünümü':'Tekil';
     meta.textContent=[(currentIndex+1)+' / '+pics.length,info,x.studio?'':x.code,x.ref69?'':x.desc,status(x)].filter(Boolean).join(' · ');
     Array.from(strip.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(currentIndex===k)));
     const el=strip.children[currentIndex];if(el)strip.scrollLeft=el.offsetLeft-strip.offsetLeft-strip.clientWidth/2+el.offsetWidth/2
@@ -82,5 +84,5 @@ const lgCollection=(()=>{
   $('localClose').onclick=()=>modal.close();
   render(part?Math.max(0,sets.findIndex(a=>a.r.v===part.v)):0,initial?.code)
  }
- return {start,append,extra,partIds,singles,contains,display,reviewOnly,excluded,status,localCode,matches,get noWow(){return noWow}}
+ return {start,append,extra,detailFiles,partIds,singles,contains,display,reviewOnly,excluded,status,localCode,matches,get noWow(){return noWow}}
 })();

@@ -364,7 +364,7 @@ function draw(){
   img.src=x.src;img.alt=lucea?x.title+' · '+x.desc:x.title;
   const photo=getPart('.photo');photo.onclick=()=>zoom(x);photo.setAttribute('aria-label',img.alt+' · '+x.code+' · Büyüt');
   getPart('.name').textContent=x.title;getPart('.caption span').textContent=x.desc;getPart('.caption span:last-child').textContent=x.code;
-  if(library){lib.card(el,x);album.decorate(el,x,list);if(x.hmSize)el.classList.add("localOnly")}
+  if(library){lib.card(el,x);album.decorate(el,x,list);if((x.hmSize||x.webArchive))el.classList.add("localOnly")}
   if(lucea){
    getPart('.name').textContent=x.model;
    if(coverPicker.eligible(x))getPart('.pick').after(bannerPicker.actions(x));
@@ -411,7 +411,7 @@ function zoom(x,focus=false,checked=false){
  if(auditPage)cutouts.detail(x);
  else{pick($('pick'),x);noteStatus();showOthers();wowCaption($('wowZoom'),x)}
  if(!dlg.open)dlg.showModal();
- $('zoom').classList.toggle('localOnly',!!x.hmSize);
+ $('zoom').classList.toggle('localOnly',!!(x.hmSize||x.webArchive));
  revisions.open(x,focus==='mark');
  dlg.scrollTop=0;
  if(focus===true){$('note').focus();$('note').scrollIntoView({block:'center'})}
