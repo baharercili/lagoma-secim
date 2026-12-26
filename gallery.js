@@ -139,6 +139,10 @@ const album=(()=>{
  for(const code of ["L2448","L2449","L2450"])suitesByCode.set(code,{"id":"L2448","title":"Focus Masa + Rattan Konsol + Cosmos Kitaplık · Kahverengi Meşe / Ceviz / Ceviz","colors":["Kahverengi Meşe","Ceviz","Ceviz"],"family":["Focus","Rattan","Cosmos"],"codes":["L2448","L2449","L2450"]});
  for(const code of ["L2451","L2452","L2453"])suitesByCode.set(code,{"id":"L2451","title":"Nebula Orta Sehpa + Harmonia Çekmeceli TV Sehpası 180 · Grej / Meşe","colors":["Grej","Meşe"],"family":["Nebula","Harmonia"],"codes":["L2451","L2452","L2453"]});
  for(const code of ["L2454","L2455","L2456"])suitesByCode.set(code,{"id":"L2454","title":"Morienn Masa + Rattan Konsol + Harmonia Kitaplık · Siyah Meşe / Ceviz / Siyah Meşe","colors":["Siyah Meşe","Ceviz","Siyah Meşe"],"family":["Morienn","Rattan","Harmonia"],"codes":["L2454","L2455","L2456"]});
+ for(const code of ["L2457","L2458","L2459"])suitesByCode.set(code,{"id":"L2457","title":"Helsinki Masa + Rattan Konsol + Rattan Kitaplık Set 06 · Siyah Meşe / Ceviz / Ceviz","colors":["Siyah Meşe","Ceviz","Ceviz"],"family":["Helsinki","Rattan","Rattan"],"codes":["L2457","L2458","L2459"]});
+ for(const code of ["L2460","L2461","L2462"])suitesByCode.set(code,{"id":"L2460","title":"Helsinki Masa + Rattan Konsol + Cosmos Kitaplık · Meşe / Ceviz / Meşe","colors":["Meşe","Ceviz","Meşe"],"family":["Helsinki","Rattan","Cosmos"],"codes":["L2460","L2461","L2462"]});
+ for(const code of ["L2463","L2464","L2465"])stylingByCode.set(code,[79,"Ceviz",""]);
+ for(const code of ["L2466","L2467","L2468"])suitesByCode.set(code,{"id":"L2466","title":"Andora Masa + Rattan Konsol + Cosmos Yan Modül · Ceviz / Ceviz / Ceviz","colors":["Ceviz","Ceviz","Ceviz"],"family":["Andora","Rattan","Cosmos"],"codes":["L2466","L2467","L2468"]});
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
