@@ -36,7 +36,7 @@ const productCards69=(()=>{
  const color=(c)=>c.trim().replace(/^Koyu meşe$/i,'Koyu Meşe');
  function init(){
   const select=control();if(!select)return;
-  const rule=params.get('styling');if(['eksik','tekil','yalniztakim','tum'].includes(rule))select.value=rule;
+  const rule=params.get('styling');if(['eksik','tekil','yalniztakim','tum','dis','flowyok'].includes(rule))select.value=rule;
   select.onchange=()=>{let u=new URL(location.href);if(select.value)u.searchParams.set('styling',select.value);else u.searchParams.delete('styling');history.replaceState(history.state,'',u);draw()};
   let family=$('family'),known=new Set([...family.options].map(o=>o.value));
   for(const fam of [...new Set([...variants.values()].map(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))if(!known.has(fam))family.add(new Option(fam,fam));
@@ -70,13 +70,15 @@ const productCards69=(()=>{
     const ids=sets[scene]?.[3]||lgCollection.partIds[scene]||x.variantIds||[];
     for(const v of ids)if(variants.has(v)&&lgCollection.contains(x,v))add(extras,v,x);
    }else if(x.variant69)add(owned,x.variant69,x);
-   else if(x.fromStyle||album.accepted(x))review.push(x)
+   else review.push(x)
   }
   const cmp=new Intl.Collator('tr',{sensitivity:'base',numeric:true});
   const order=(arr,original=[])=>arr.sort((a,b)=>Number(coverPicker.selected(b))-Number(coverPicker.selected(a))||
    (newest76?rank76(b)-rank76(a):(original.includes(a.code)?original.indexOf(a.code):1e5)-(original.includes(b.code)?original.indexOf(b.code):1e5)));
   const albums=new Map();let zero=0;
   function put(r,tiles){
+   if(coverType==='dis'&&!(r.draft&&(!r.set||!r.parts?.length)))return;
+   if(coverType==='flowyok'&&r.set)return;
    if(!r.families.some(name=>!f||name===f)||shade&&!r.colors.some(c=>fold(color(c))===fold(shade)))return;
    if(q&&!fold([r.name,r.label,r.set,r.handle,r.v,...r.families,...(r.parts||[]).map(p=>p.name),...tiles.map(i=>i.code)].join(' ')).includes(q)&&!tiles.some(x=>x.search?.includes(q)))return;
    if(!r.set&&!r.solo&&(!coverType||coverType==='eksik'))zero++;
@@ -87,11 +89,14 @@ const productCards69=(()=>{
   for(const r of [...variants.values()].sort((a,b)=>cmp.compare(a.name,b.name)||cmp.compare(a.label,b.label))){
    const solo=order(albumOf(owned,r.v),r.codes),extra=order(albumOf(extras,r.v));
    const refs=lgCollection.extra(r.v,r.name).concat((cut[r.v]||[]).map(([code,file])=>({code,src:cdn(file),ref69:true,title:r.name})));
-   const full=[...solo,...extra,...refs,...lgCollection.detailFiles(r.v,r.name)];
+   const assets=[...refs,...lgCollection.detailFiles(r.v,r.name)].filter(x=>!cardReview.removed(x));
+   const full=[...solo,...extra,...assets];
    const item={...r,album:full,solo:solo.length,families:[r.family],extra:extra.length};
    albums.set(r.v,item);
-   if(group==='teams'||rule.startsWith('team'))continue;
+   if(group==='teams'||rule.startsWith('team')||coverType==='dis')continue;
+   if(coverType==='flowyok'&&[...solo,...extra].some(x=>x.flowTry||x.tags?.some(t=>/^Flow\b/i.test(t))||/^L(?:22[3-9]\d|2[3-7]\d\d|81\d\d)$/.test(x.code)))continue;
    const visibleStyles=solo.concat(extra).filter(allow);
+   if(!rule&&['keep','pending'].includes(mode))visibleStyles.push(...assets.filter(x=>mode==='keep'?cardReview.vote(x)==='k':!cardReview.vote(x)));
    if((filtered||lgCollection.noWow)&&!visibleStyles.length)continue;
    put(item,filtered?visibleStyles:full.slice())
   }
@@ -99,7 +104,10 @@ const productCards69=(()=>{
    for(const [set,[name,handle,price,ids,frames,original]]of Object.entries(sets)){
     const parts=ids.map(i=>albums.get(i)).filter(Boolean),families=parts.map(r=>r.family),colors=parts.flatMap(r=>r.colors);
     const styles=order(albumOf(bySet,set),frames).filter(allow);
-    if(original&&!filtered)styles.unshift({code:set,src:cdn(original),title:name,ref69:true,catalog69:true});
+    if(original){
+     const asset={code:set,src:cdn(original),title:name,ref69:true,catalog69:true};
+     if(!cardReview.removed(asset)&&(!filtered||!rule&&(mode==='keep'?cardReview.vote(asset)==='k':mode==='pending'&&!cardReview.vote(asset))))styles.unshift(asset)
+    }
     if((filtered||lgCollection.noWow)&&!styles.length)continue;
     const refs=filtered?[]:parts.flatMap(r=>r.album.filter(x=>x.ref69&&!x.studio).slice(0,1));
     put({name,set,handle,price,parts,colors,families,label:ids.length+' parça'},styles.concat(refs))
@@ -112,7 +120,7 @@ const productCards69=(()=>{
     put({name:x.title,set,handle:x.teamPath||'',parts,colors,families,draft:true,label:(x.room||'Takım')+' · '+(parts.length?parts.length+' parça':'Varyant kontrolü')},styles)
    }
   }
-  if(group!=='teams'&&!rule.startsWith('team')&&!coverType){
+  if(group!=='teams'&&!rule.startsWith('team')&&(!coverType||coverType==='dis'||coverType==='tum')){
    for(const arr of album.group(review.filter(allow))){
     const x=arr[0];put({name:x.title,v:'incele-'+x.code,families:x.family,colors:x.colors||[],label:'Varyant kontrolü',draft:true,solo:arr.length,extra:0},arr)
    }
@@ -136,6 +144,10 @@ const productCards69=(()=>{
     const b=add('button',p.name+' · '+p.label+' ('+p.album.length+')','insideLink');
     b.type='button';b.onclick=()=>lgCollection.display(r,list,null,p)
    }
+  }
+  if(x.ref69&&!x.empty69){
+   const choice=add('div','','pick');cardReview.add(choice,x);
+   add('div','Karar bu tarayıcıda saklanır.','localState')
   }
   if(!x.ref69){
    const choice=add('div','','pick');pick(choice,x);

@@ -183,10 +183,24 @@ const album=(()=>{
  for(const code of ["L2510","L2511","L2512"])stylingByCode.set(code,[37,"Ceviz / Doğal Ahşap Kaplama",""]);
  for(const code of ["L2513","L2514","L2515"])stylingByCode.set(code,[37,"Siyah Meşe / Doğal Ahşap Kaplama",""]);
  for(const code of ["L2516","L2517","L2518"])stylingByCode.set(code,[41,"Ceviz",""]);
+ stylingByCode.set("L8129",[37,"Ceviz / Doğal Ahşap Kaplama",""]);
+ stylingByCode.set("L8130",[37,"Ceviz / Doğal Ahşap Kaplama",""]);
+ stylingByCode.set("L8131",[37,"Ceviz / Doğal Ahşap Kaplama",""]);
+ stylingByCode.set("L8132",[10,"Siyah Meşe",""]);
+ stylingByCode.set("L8133",[10,"Siyah Meşe",""]);
+ stylingByCode.set("L8134",[10,"Siyah Meşe",""]);
+ stylingByCode.set("L8135",[11,"Ceviz",""]);
+ stylingByCode.set("L8136",[11,"Ceviz",""]);
+ stylingByCode.set("L8137",[11,"Ceviz",""]);
+ stylingByCode.set("L8138",[12,"Meşe",""]);
+ stylingByCode.set("L8139",[12,"Meşe",""]);
+ stylingByCode.set("L8140",[12,"Meşe",""]);
+ stylingByCode.set("F0003",[31,"Bej",""]);
+ suitesByCode.set("F0004",suitesByCode.get("L2156"));
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
-   if(x.kind!=='photo')continue;
+   if(x.kind!=='photo'||x.flowTry&&!['F0003','F0004'].includes(x.code))continue;
    const suite=suitesByCode.get(x.code),item=stylingByCode.get(x.code);
    if(suite){
     x.setKey=suite.id;x.isTeam=true;if(x.code==='L1251'){x.title=suite.title;x.desc='Siyah';delete x.cover}x.colors=suite.colors;x.family=suite.family;x.originalTitle=x.title;
@@ -227,7 +241,7 @@ const album=(()=>{
   }
  }
  const blank={state:'',requested:false,version:0};
- const place=x=>(lgCollection.protectedPhoto(x.code)||x.webArchive)?{state:'var',requested:false,version:0}:places.get(keyOf(x))||blank;
+ const place=x=>(lgCollection.protectedPhoto(x.code)||x.webArchive)?{state:'var',requested:false,version:0}:(lgCollection.localCode(x.code)?cardReview.get('site',keyOf(x)):places.get(keyOf(x)))||blank;
  const node=(tag,cls,text)=>{
   const el=document.createElement(tag);el.className=cls;
   if(text)el.textContent=text;
@@ -249,7 +263,7 @@ const album=(()=>{
   for(const codes of groups.copies){
    for(const code of codes)if(pool.has(code))pool.get(code).copy=codes[0]
   }
-  if(!inspiration){groupSingles(pool);if(typeof productCards69!=='undefined')for(const x of pool.values())productCards69.attach(x)}
+  if(!inspiration){groupSingles(pool);if(typeof productCards69!=='undefined')for(const x of pool.values())if(!x.flowTry||x.code==='F0003'||x.code==='F0004')productCards69.attach(x)}
   if(!inspiration&&typeof infVotes!=='undefined')prepareTeams(pool,groups.rooms);
   return [...pool.values()]
  }
@@ -258,6 +272,7 @@ const album=(()=>{
   return rows.some(r=>r.choice==='k')||(lgCollection.protectedPhoto(x.code)&&!rows.some(r=>r.choice==='g'))
  };
  function visible(x){
+  if(x.flowTry&&!accepted(x))return false;
   if(stats(x).blocked||lgCollection.excluded.has(x.code))return false;
   if(revisionPage)return revisions.get(x).requested;
   return inspiration||x.fromStyle||!x.fromPrompt||accepted(x)
@@ -347,11 +362,11 @@ const album=(()=>{
   if(lgCollection.protectedPhoto(x.code)){
    el.className='localState';
    el.append(node('span','', (x.hmSize?'Harmonia '+x.hmSize+' cm · ':'')+'Kalsın · Webde korumalı'+(x.hmSize?' · Notlar bu tarayıcıda saklanır.':'')));
-   if(!x.hmSize&&coverPicker.eligible(x))el.append(coverPicker.button(x),bannerPicker.button(x));
+   if(coverPicker.eligible(x))el.append(coverPicker.button(x),bannerPicker.button(x));
    return el
   }
-  if(/^L81(?:0[1-9]|1[0-9]|2[0-8])$/.test(x.code)){el.className='localState';el.textContent='Yeni çekim · Seçimler ve notlar bu tarayıcıda saklanır.';return el}
-  if(x.webArchive){el.className='localState';el.textContent='Neva I'+' · Sitede var · Seçimler bu tarayıcıda saklanır.';return el}
+  if(lgCollection.localCode(x.code))el.append(node('span','localState','Bu karedeki kararlar bu tarayıcıda saklanır.'));
+  if(x.webArchive){el.className='localState';el.textContent='Neva I'+' · Sitede var · Seçimler bu tarayıcıda saklanır.';el.append(coverPicker.button(x),bannerPicker.button(x));return el}
   if(lgCollection.status(x))el.append(node('span','localState',lgCollection.status(x)));
   for(const [key,label] of [['var','Sitede var'],['yok','Yok'],['add','Eklensin']]){
    if(key==='add'&&p.state!=='yok')continue;
@@ -359,7 +374,7 @@ const album=(()=>{
    const active=key==='add'?p.requested:p.state===key;
    b.setAttribute('aria-pressed',String(active));
    b.title=key==='add'?(active?'Ekleme listesinden çıkar':'Ekleme listesine al'):active?'İşareti kaldır':key==='var'?label:'Sitede yok';
-   b.disabled=!ready||busy.has(code);
+   b.disabled=(!ready&&!lgCollection.localCode(code))||busy.has(code);
    b.onclick=()=>savePlace(x,key);
    el.append(b)
   }
@@ -434,6 +449,7 @@ const album=(()=>{
   }
  }
  function repaint(){
+  $('localGallery')?.refreshSelection?.();
   const el=$('syncPlace'),message=saveError||syncError;
   el.hidden=!message;el.replaceChildren();
   if(message){
@@ -472,9 +488,10 @@ const album=(()=>{
  async function savePlace(x,key){
   if(lgCollection.protectedPhoto(x.code)||lgCollection.protectedPhoto(keyOf(x)))return;
   const code=keyOf(x),old=place(x);
-  if(!ready||busy.has(code)||(key==='add'&&old.state!=='yok'))return;
+  if(!ready&&!lgCollection.localCode(code)||busy.has(code)||(key==='add'&&old.state!=='yok'))return;
   const state=key==='add'?'yok':old.state===key?'':key;
   const requested=key==='add'&&!old.requested;
+  if(lgCollection.localCode(code)){cardReview.set('site',code,{state,requested,version:old.version+1});repaint();return}
   busy.add(code);saveError='';repaint();
   try{
    const res=await fetch(api+'yayin',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',

@@ -3,7 +3,16 @@ async function openLibrary(){
  const [catalog,texts,groups,styling]=await Promise.all([
    readGallery('library'),readGallery('promptlar'),readGallery('groups'),inspiration?[]:readGallery('fotograflar')
  ]);
- const items=album.combine(styling,catalog.images,groups);
+ if(!inspiration){
+   const history=await readGallery('elenenler').catch(()=>[]);
+   for(const a of history){
+    const g=a.code==='F0003',team=a.code==='F0004';
+    styling.push({...a,kind:'photo',flowTry:true,room:team?'Kuzguncuk · Kış bahçesi':'',title:team?'Amora Üçlü Takım':a.title,
+     family:[team?'Amora':g?'Ganos':'Flow arşivi'],tags:['Flow arşivi',a.title],desc:team?'Kuzguncuk · Genel plan':g?'Erenköy · Üstten çekim · Tabla formu kontrolü':a.desc,
+     ...(g?{cover:'44840559378486'}:{}),...(team?{isTeam:true,setKey:'L2156',variantIds:['44840560623670','44840560525366','44840560361526']}:{} )})
+   }
+  }
+  const items=album.combine(styling,catalog.images,groups);
  const body=$('pBody'),hint=$('pHint'),actions=$('versions');
  let session,grouping='';
  const button=(name,action)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=action;return b};

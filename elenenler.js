@@ -6,22 +6,25 @@ const rejectedGallery=(()=>{
  const reasons={L2430:'Yıpranmış mekân ve yırtık döşeme',L2433:'Berjer ve çizim masası geçişi kapatıyor'};
  const note=x=>[...new Set(choices(x.code).map(r=>r.note?.trim()).filter(Boolean))].join(' · ');
  let historyOnly,atSave,flow,all=[],panel,list,more,feedback,search,filters,viewer,amount=36,focusCode='',source='',prev='',touch;
- const groups=[['','Tümü'],['galeri','Galeride elenenler'],['flow','Flow’dan ayrılanlar']];
+ const groups=[['','Tümü'],['galeri','Galeride elenenler'],['flow','Flow denemeleri'],['kept','Geri seçilenler'],['similar','Benzer kareler'],['assets','Kart görselleri']];
  function status(x){
-  if(lgCollection.protectedPhoto(x.code))return false;
+  if(lgCollection.protectedPhoto(x.code)||choices(x.code).some(r=>r.choice==='k'))return false;
   if(historyOnly.has(x.code)||lgCollection.excluded.has(x.code))return true;
   if(!synced&&!lgCollection.localCode(x.code)&&!mine(x.code).choice)return atSave.has(x.code);
   return stats(x).blocked
  }
  function build(){
-  const rows=data.filter(status).map(x=>{
+  const rows=data.filter(x=>!x.flowTry&&status(x)).map(x=>{
    const why=reasons[x.code]||(+x.code.slice(1)>=2430&&+x.code.slice(1)<=2435&&x.code[0]==='L'?reasons[+x.code.slice(1)<2433?'L2430':'L2433']:'');
    const text=[why,note(x)].filter(Boolean).join(' · ');
    return {...x,origin:'galeri',caption:[x.room||x.scene,x.desc].filter(Boolean).join(' · '),reason:text,order:lgCollection.excluded.has(x.code)?1e15+Number(x.code.slice(1)):Math.max(0,...choices(x.code).map(x=>Number(x.updated)||0))};
   }).sort((a,b)=>b.order-a.order||b.code.localeCompare(a.code));
-  return [...flow.map(x=>({...x,origin:'flow',caption:x.kind,reason:x.desc})),...rows]
+  const assets=cardReview.gone().map(x=>({...x,origin:'assets',caption:x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım kapağı':'Dekupe'}));
+  const kept=data.filter(x=>!x.flowTry&&!x.ref69&&choices(x.code).some(r=>r.choice==='k')&&(historyOnly.has(x.code)||atSave.has(x.code))).map(x=>({...x,origin:'galeri',restored:true,caption:x.desc}));
+  return [...flow.map(x=>({...x,origin:'flow',caption:x.kind,reason:x.desc,restored:mine(x.code).choice==='k'})),...assets,...rows,...kept]
  }
- const srcText=x=>x.origin==='flow'?'Flow · Seçime alınmadı':historyOnly.has(x.code)?'Eski seçim · Gitsin':lgCollection.excluded.has(x.code)?'Galeri · Elendi':'Galeri · Gitsin';
+ const decision=code=>{const rows=choices(code);return rows.some(r=>r.choice==='k')?'Kalsın':rows.some(r=>r.choice==='g')?'Gitsin':'Bekliyor'};
+ const srcText=x=>x.origin==='assets'?'Ürün kartı · Gitsin':x.origin==='flow'?'Flow · '+decision(x.code):x.restored?'Galeri · Kalsın':historyOnly.has(x.code)?'Eski seçim · Gitsin':lgCollection.excluded.has(x.code)?'Galeri · Elendi':'Galeri · Gitsin';
  function figure(x,full){
   const i=dom('img');i.alt=x.title+' · '+x.code;i.loading=full?'eager':'lazy';i.decoding='async';
   i.onerror=()=>{if(i.getAttribute('src')!==x.src)i.src=x.src;else i.alt=x.code+' · Görsel yüklenemedi'};
@@ -31,7 +34,29 @@ const rejectedGallery=(()=>{
   const t=dom('div','ret-meta'),row=dom('div','ret-label');row.append(dom('span','',srcText(x)),dom('span','',x.code));t.append(row,dom('h2','',x.title));
   if(x.caption)t.append(dom('p','ret-context',x.caption));
   if(x.reason)t.append(dom('p','ret-reason',x.reason));
-  if(x.code==='F0001'){const a=dom('a','','Düzeltilmiş kareyi gör ↗');a.href='./?v=karar8110&gorunum=grupsuz&kod=L8110';t.append(a)}
+  const link=(code,label)=>{const a=dom('a','',label+' ↗');a.href='./?v=secim8140&gorunum=grupsuz&kod='+encodeURIComponent(code);t.append(a)};
+  if(x.related){
+   const sibling=data.find(y=>y.code===x.related);
+   const state=decision(x.related);
+   const label=(x.code==='F0001'||x.code>='F0117'?'Düzeltilen':'Benzer')+' kare · '+x.related+' · '+state;
+   if(sibling&&state!=='Gitsin'&&!lgCollection.excluded.has(x.related))link(x.related,label);
+   else t.append(dom('p','',label))
+  }
+  if(x.restored)link(x.code,'Seçimde aç · '+x.code);
+  if(x.origin==='assets'){
+   const b=dom('div','pick');cardReview.add(b,x,()=>{if(viewer.open)viewer.close()});t.append(b)
+  }else if(x.origin==='flow'||!lgCollection.excluded.has(x.code)){
+   const box=dom('div','pick');for(const [k,title]of [['k','✓ Kalsın'],['g','✕ Gitsin']]){
+    const btn=control(title,()=>{
+     const modal=viewer.open&&focusCode===x.code;
+     if(save(x.code,k,mine(x.code).note)===false)return;
+     prev='';paint();feedback.textContent=x.code+' · '+(k==='k'?'Kalsın · Geri seçilenler listesine alındı':'Gitsin · Elediklerimiz listesinde');
+     if(modal){const item=all.find(p=>p.code===x.code);if(item)open(item);else viewer.close()}
+    });
+    btn.className=k;btn.setAttribute('aria-pressed',String(mine(x.code).choice===k));btn.disabled=mine(x.code).choice===k;box.append(btn)
+   }t.append(box)
+  }
+  if(x.origin==='flow'&&x.restored)t.append(dom('small','','Kalsın listesinde · Mağazaya otomatik aktarılmaz.'));
   return t
  }
  function open(item){
@@ -55,37 +80,39 @@ const rejectedGallery=(()=>{
  }
  function paint(){
   if(!panel)return;
-  const s=filterText(search.value),matches=build().filter(x=>!s||filterText([x.code,x.title,x.reason,x.caption,x.family?.join(' '),x.tags?.join(' ')].join(' ')).includes(s));
-  all=matches.filter(x=>!source||x.origin===source);
-  groups.forEach(([k,label],n)=>{let b=filters.children[n];b.setAttribute('aria-pressed',String(source===k));b.textContent=label+'  '+matches.filter(x=>!k||x.origin===k).length});
+  const s=filterText(search.value),matches=build().filter(x=>!s||filterText([x.code,x.title,x.related,x.reason,x.caption,x.family?.join(' '),x.tags?.join(' ')].join(' ')).includes(s));
+  const belongs=(x,k)=>k==='kept'?x.restored:k==='similar'?!!x.related:k==='flow'?x.origin==='flow':k==='assets'?x.origin==='assets':k==='galeri'?x.origin==='galeri'&&!x.restored:!x.restored;
+  all=matches.filter(x=>belongs(x,source));
+  groups.forEach(([k,label],n)=>{let b=filters.children[n];b.setAttribute('aria-pressed',String(source===k));b.textContent=label+'  '+matches.filter(x=>belongs(x,k)).length});
   feedback.textContent=(!all.length?'Bu aramayla eşleşen kare yok.':all.length+' fotoğraf')+(synced?'':' · Son kayıtlı liste');
-  const stamp=JSON.stringify([source,s,all.map(x=>[x.code,x.reason])]);
+  const stamp=JSON.stringify([source,s,all.map(x=>[x.code,x.reason,x.src,x.restored,mine(x.code).choice,x.related&&decision(x.related)])]);
   if(stamp===prev)return;prev=stamp;list.replaceChildren();append();
-  if(viewer.open&&!all.some(x=>x.code===focusCode))viewer.close()
+  if(viewer.open){const focused=all.find(x=>x.code===focusCode);if(focused)open(focused);else viewer.close()}
  }
  async function start(){
   const edition=new URL(document.querySelector('script[src*="elenenler.js"]').src).search;
   async function load(name){const res=await fetch('./'+name+'.json'+edition,{cache:'no-cache'});if(!res.ok)throw Error(name);return res.json()}
   $('app').classList.add('ret-archive');$('retList').setAttribute('aria-current','page');document.title='Lagoma · Elediklerimiz';$('pageTitle').textContent='Elediklerimiz';
-  $('summary').textContent='Seçimden çıkardığımız kareler ve ilk seçime girmeyen Flow denemeleri. Burada görüntülemek ürün kartlarını veya mağazayı değiştirmez.';
+  $('summary').textContent='Kalsın dediğin Flow kareleri “Geri seçilenler” ve styling listesinde görünür. Flow denemelerindeki kararlar bu tarayıcıda saklanır. Benzer kareler ayrı değerlendirilir.';
   const mount=$('grid').parentElement;panel=dom('section','ret-panel');mount.prepend(panel);
   const [log,tries,lib,photos,sizes]=await Promise.all([load('eski-kararlar'),load('elenenler'),readGallery('library'),readGallery('fotograflar'),readGallery('boyutlar').catch(()=>({}))]);
-  flow=tries;historyOnly=new Set(log.local);atSave=new Set(log.gone);
+  flow=tries;for(const x of flow){loadRecord(x.code);x.flowTry=true}historyOnly=new Set(log.local);atSave=new Set(log.gone);
   const pool=new Map();for(const x of [...log.archived,...lib.images.filter(x=>x.kind==='photo'),...lgCollection.append(photos)])pool.set(x.code,x);
   data=[...pool.values()];for(const x of data){x.asset=sizes[x.code];loadRecord(x.code)}
+  for(const x of flow)data.push(x);
   const actions=dom('div','ret-tools');filters=dom('div','ret-filters');filters.setAttribute('role','group');filters.setAttribute('aria-label','Eleme kaynağı');
   search=dom('input');search.type='search';search.placeholder='Ürün, kod veya eleme nedeni';search.setAttribute('aria-label',search.placeholder);
   if(groups.some(([k])=>k===params.get('kaynak')))source=params.get('kaynak');
-  search.value=params.get('ara')||'';
+  search.value=params.get('ara')||'';if(!source&&/^F\d{4}$/i.test(search.value))source='flow';
   function change(){const url=new URL(location.href);for(const [k,v] of [['kaynak',source],['ara',search.value.trim()]])if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);history.replaceState(null,'',url);amount=36;paint()}
-  search.oninput=change;
+  search.oninput=()=>{if(!source&&/^F\d{4}$/i.test(search.value.trim()))source='flow';change()};
   for(const [k,label] of groups)filters.append(control(label,()=>{source=k;change()}));
   actions.append(filters,search);
   feedback=dom('p','ret-info');feedback.setAttribute('role','status');list=dom('div','ret-grid');more=control('Daha fazla göster',()=>{amount+=36;append()});more.className='ret-more';
   viewer=dom('dialog','ret-view');viewer.setAttribute('aria-label','Elenen fotoğraf');viewer.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
   viewer.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null};viewer.ontouchend=e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(t.clientY-touch.clientY)*1.5)move(dx<0?1:-1);touch=null};
   panel.append(actions,feedback,list,more,viewer);paint();
-  const update=async()=>{await refresh();if(!synced)$('status').textContent='Son kayıtlı liste';else $('status').textContent=offline?'Çevrimdışı':'Ortak seçimler'};
+  const update=async()=>{await refresh();paint();if(!synced)$('status').textContent='Son kayıtlı liste';else $('status').textContent=offline?'Çevrimdışı':'Ortak seçimler'};
   $('retry').onclick=update;document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});setInterval(update,30000);await update()
  }
  return {start,paint}

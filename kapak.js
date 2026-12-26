@@ -7,9 +7,13 @@ const coverPicker=(()=>{
  const active=()=>!inspiration&&params.get('sekme')!=='eksik';
  const key=x=>x.copy||x.code;
  const multiple=x=>/^\d+ (üründe|seçenekte)/.test(x.desc||'');
- const picked=x=>chosen.get(key(x));
+ const target=x=>defaults.get(key(x))||x.cover||('photo:'+x.code);
+ const picked=x=>{
+  const live=chosen.get(key(x)),v=live?.variant||target(x),local=cardReview.get('cover',v);
+  return local?.code?(local.code===x.code?local:null):live
+ };
  const selected=x=>!!picked(x);
- const eligible=x=>active()&&x.kind!=='ref'&&(auditPage?/^D[0-9A-F]{8}$/:/^[LG]\d{4}$/).test(x.code);
+ const eligible=x=>active()&&x.kind!=='ref'&&(auditPage?/^D[0-9A-F]{8}$/:/^[LGF]\d{4}$/).test(x.code);
  const label=id=>{const t=options.get(id);return t?t.name+' · '+t.label:''};
  function index(catalog){
   // Mirror the styling gallery's finish names. Variant IDs stay as listed by the shop.
@@ -45,7 +49,7 @@ const coverPicker=(()=>{
   return changed
  }
  function repaint(){
-  $('coverModalError').textContent=error;
+  $('localGallery')?.refreshSelection?.();$('coverModalError').textContent=error;
   const msg=$('coverWarning');
   msg.replaceChildren();
   if(error){
@@ -124,17 +128,28 @@ const coverPicker=(()=>{
  }
  function button(x){
   const b=document.createElement('button'),row=picked(x);
-  const variant=row?.variant||(!multiple(x)&&defaults.get(key(x)))||'photo:'+x.code;
+  const variant=row?.variant||(!multiple(x)&&defaults.get(key(x)))||x.cover||'photo:'+x.code;
   const name=label(variant);
   b.className='makeCover';b.type='button';
   b.textContent=row?'✓ Kapak':'Kapak yap';
   b.title=(row?'Kapak seçimini kaldır':'Ürün kapağı olarak seç')+(name?' · '+name:'')+'. Mağazayı değiştirmez.';
   b.setAttribute('aria-pressed',String(!!row));
   b.setAttribute('aria-label',x.code+' · '+b.textContent+' · '+b.title);
-  b.disabled=!products.length||saving;
+  b.disabled=(!products.length&&!lgCollection.localCode(x.code))||saving;
   b.onclick=()=>{
    if(saving)return;
-   const old=rows.get(variant);
+   const old=rows.get(variant),custom=cardReview.get('cover',variant);
+   if(lgCollection.localCode(x.code)){
+    const prev=custom?.code||old?.code;
+    if(!row&&prev&&prev!==x.code&&!confirm(prev+' yerine '+x.code+' bu tarayıcıda kapak olsun mu?'))return;
+    if(cardReview.set('cover',variant,row?null:{variant,code:x.code,local:true}))repaint();
+    return
+   }
+   if(custom?.code){
+    if(!confirm('Bu tarayıcıdaki '+custom.code+' kapak seçimi kaldırılsın mı?'))return;
+    if(!cardReview.set('cover',variant,null))return;
+    if(old?.code===x.code){repaint();return}
+   }
    if(!row&&old?.code)return replace(x,old);
    b.disabled=true;
    b.textContent='Kaydediliyor…';

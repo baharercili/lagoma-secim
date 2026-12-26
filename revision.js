@@ -1,7 +1,7 @@
 'use strict';
 const revisions=(()=>{
  const rows=new Map(),busy=new Set(),empty={requested:false,marks:[],version:0};
- const get=x=>rows.get(x.code)||empty;
+ const get=x=>(lgCollection.localCode(x.code)?cardReview.get('revision',x.code):rows.get(x.code))||empty;
  const notes=x=>[...get(x).marks.map(m=>m.note),...choices(x.code).map(r=>r.note).filter(Boolean)];
  const units=10000,clamp=n=>Math.max(0,Math.min(units,n));
  let ready=false,fetching=false,loadError='',saveError='',active=null;
@@ -54,6 +54,17 @@ const revisions=(()=>{
   const card=document.querySelector('article[data-code="'+code+'"]');
   card?.querySelectorAll('.revTools button').forEach(b=>b.disabled=true);
   try{
+   let row;
+   if(lgCollection.localCode(code)){
+    row={...get(x),code,version:version+1};
+    const {action,id,...patch}=change;
+    if(action==='flag')row.requested=patch.requested;
+    else if(action==='add'){row.marks=[...row.marks,{...patch,person,id:crypto.randomUUID()}];row.requested=true}
+    else if(action==='edit')row.marks=row.marks.map(m=>m.id===id?{...m,...patch}:m);
+    else if(action==='remove')row.marks=row.marks.filter(m=>m.id!==id);
+    else return;
+    if(!cardReview.set('revision',code,row))return;
+   }else{
    const res=await fetch(api+'revize',{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},
     body:JSON.stringify({code,version,token,...change}),keepalive:true,signal:AbortSignal.timeout(15000)});
    if(res.status===409){
@@ -63,9 +74,10 @@ const revisions=(()=>{
    }
    if(res.status===422){saveError='Bu karede en fazla 40 bölge işaretlenebilir.';return}
    if(!res.ok)throw Error();
-   const row=await res.json();
+   row=await res.json();
    if(row.code!==code||row.version!==version+1)throw Error();
    apply(row);
+   }
    if(change.action==='home'&&row.realHome){
     if(active===x)dlg.close();
     const n=$('homeFlash')||document.createElement('div');n.id='homeFlash';n.setAttribute('role','status');

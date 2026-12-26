@@ -63,6 +63,7 @@ function get(k){
 }
 function loadRecord(code){
  const r=get(code);
+ if(!r&&['F0003','F0004'].includes(code))records.set(code,{choice:'k',note:'',version:0,local:true});
  if(r&&['','k','g'].includes(r.choice)&&typeof r.note==='string'&&Number.isSafeInteger(r.version))records.set(code,r)
 }
 const mine=code=>records.get(code)||{choice:'',note:'',version:0};
@@ -257,6 +258,7 @@ function card55(list,all){
    link.textContent='Mağazada aç ↗';link.hidden=!web.handle;
    productCards69.details(extra,web,cur,list.indexOf(cur),list.length,list)
   }else{const h=cur.teamPath;link.hidden=!h&&!p;if(!link.hidden){link.href='https://lagoma.com'+(h?(h.startsWith('/')?h:'/products/'+h):'/products/'+p[1]+'?variant='+v);link.textContent=(h?'Takımı':'Ürünü')+' gör ↗'}}
+  if(!web){extra.replaceChildren();const choice=ui('div','pick');pick(choice,cur);extra.append(choice,album.siteActions(cur))}
   for(const [j,b] of Array.from(strip.children).entries())b.setAttribute('aria-pressed',String(list[j]===cur))
  }
  function move(src,dst,photos=false){const a=photos?list:all;if(src===dst||src<0||dst<0||dst>=a.length)return;const focus=photos?el:all[src];const ids=a.map(photos?x=>x.code:key55);const [id]=ids.splice(src,1);ids.splice(dst,0,id);const k=photos?key:'cards';if(photos&&web)productCards69.picked.set(key,id);const visible=new Set(ids);let old=(order55[k]||[]).filter(v=>!visible.has(v));order55[k]=ids.concat(old);save55();draw();const dest=Array.from($('grid').children).find(x=>x.dataset.orderKey===key55(photos?list:focus));dest?.scrollIntoView({block:'nearest'})}
@@ -265,7 +267,7 @@ function card55(list,all){
  if(list.length>1)for(const [j,x]of list.entries()){const b=act('',x.code,()=>{cur=x;if(web)productCards69.picked.set(key,x.code);paint()}),im=ui('img','');im.src=x.src;im.alt=x.code;im.draggable=false;im.loading='lazy';b.append(im);drag(b,j,true);strip.append(b)}
  if(!newest76)ctrl.append(act('←','Kartı öne taşı',()=>move(where,where-1)),ui('span','',(where+1)+' / '+all.length),act('→','Kartı geriye taşı',()=>move(where,where+1)));
  if(list.length>1)ctrl.append(act('‹ Fotoğraf','Fotoğrafı öne taşı',()=>move(list.indexOf(cur),list.indexOf(cur)-1,true)),act('Fotoğraf ›','Fotoğrafı geriye taşı',()=>move(list.indexOf(cur),list.indexOf(cur)+1,true)));
- link.target='_blank';link.rel='noopener';el.append(big,row,cost,strip,ctrl,link);if(web)el.append(extra);paint();return el
+ link.target='_blank';link.rel='noopener';el.append(big,row,cost,strip,ctrl,link);el.append(extra);paint();return el
 }
 function previewMode55(grouped,enabled){
  const picker=$('cardView55'),on=view55&&enabled,help=$('cardHelp55');if(!picker)return false;picker.hidden=!enabled;picker.value=flat58?'grupsuz':view55?'kart':'secim';help.hidden=!on;$('grid').classList.toggle('preview55',on);
@@ -366,7 +368,7 @@ function draw(){
   img.src=x.src;img.alt=lucea?x.title+' · '+x.desc:x.title;
   const photo=getPart('.photo');photo.onclick=()=>zoom(x);photo.setAttribute('aria-label',img.alt+' · '+x.code+' · Büyüt');
   getPart('.name').textContent=x.title;getPart('.caption span').textContent=x.desc;getPart('.caption span:last-child').textContent=x.code;
-  if(library){lib.card(el,x);album.decorate(el,x,list);if((lgCollection.localCode(x.code)))el.classList.add("localOnly")}
+  if(library){lib.card(el,x);album.decorate(el,x,list);if((lgCollection.localCode(x.code)))el.classList.add("localReview")}
   if(lucea){
    getPart('.name').textContent=x.model;
    if(coverPicker.eligible(x))getPart('.pick').after(bannerPicker.actions(x));
@@ -413,7 +415,7 @@ function zoom(x,focus=false,checked=false){
  if(auditPage)cutouts.detail(x);
  else{pick($('pick'),x);noteStatus();showOthers();wowCaption($('wowZoom'),x)}
  if(!dlg.open)dlg.showModal();
- $('zoom').classList.toggle('localOnly',!!(lgCollection.localCode(x.code)));
+ $('zoom').classList.toggle('localReview',!!(lgCollection.localCode(x.code)));
  revisions.open(x,focus==='mark');
  dlg.scrollTop=0;
  if(focus===true){$('note').focus();$('note').scrollIntoView({block:'center'})}
@@ -430,7 +432,7 @@ function step(n){
  if($('note').value.trim()!==mine(current.code).note&&!window.confirm('Kaydetmediğin notu silip diğer görsele geçmek istiyor musun?'))return;
  if(view.length)zoom(view[(idx+n+view.length)%view.length])
 }
-$('note').oninput=()=>{$('hint').textContent='Kaydettiğinde veya karar verdiğinde notun herkese görünür.'};
+$('note').oninput=()=>{$('hint').textContent=lgCollection.localCode(current.code)?'Not bu tarayıcıda saklanır.':'Kaydettiğinde veya karar verdiğinde notun herkese görünür.'};
 $('saveNote').onclick=saveNote;
 $('wowZoom').onclick=()=>toggleWow(current);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
@@ -479,10 +481,11 @@ $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
 window.addEventListener('storage',e=>{
+ if(e.key?.startsWith('lagoma.review3.')){draw();$('localGallery')?.refreshSelection?.();return}
  if(!e.key?.startsWith(key))return;
  const code=e.key.slice(key.length);
- if(!/^[LPG]\d+$/.test(code)||!data.some(x=>x.code===code))return;
- loadRecord(code);draw();
+ if(!/^[LPGF]\d+$/.test(code)||!data.some(x=>x.code===code))return;
+ loadRecord(code);draw();$('localGallery')?.refreshSelection?.();
  if(dlg.open&&current?.code===code){
   wowCaption($('wowZoom'),current);pick($('pick'),current);
  }
@@ -490,7 +493,7 @@ window.addEventListener('storage',e=>{
 async function readGallery(file){
  const asset=document.querySelector('script[src*="gallery.js?v="]');
  const edition=asset&&new URL(asset.src).searchParams.get('v');
- const res=await fetch('./'+file+'.json?v='+(['fotograflar','boyutlar'].includes(file)?encodeURIComponent(edition||'flowL2273'):'ev53'),{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v='+(['fotograflar','boyutlar','elenenler'].includes(file)?encodeURIComponent(edition||'flowL2273'):'ev53'),{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
@@ -554,7 +557,7 @@ async function start(){
  const query=params.get('ara')?.trim();
  if(query&&library&&!inspiration&&!wowPage&&!revisionPage)$('q').value=query;
  const code=(params.get('kod')||'').toUpperCase();
- if(/^[LPG][0-9]{4}$/.test(code)&&data.some(x=>x.code===code)){$('q').value=code;mode='all'}
+ if(/^[LPGF][0-9]{4}$/.test(code)&&data.some(x=>x.code===code)){$('q').value=code;mode='all'}
  $('summary').textContent='Ortak seçimler yükleniyor…';
 
  if(wowPage){
