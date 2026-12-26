@@ -143,6 +143,9 @@ const album=(()=>{
  for(const code of ["L2460","L2461","L2462"])suitesByCode.set(code,{"id":"L2460","title":"Helsinki Masa + Rattan Konsol + Cosmos Kitaplık · Meşe / Ceviz / Meşe","colors":["Meşe","Ceviz","Meşe"],"family":["Helsinki","Rattan","Cosmos"],"codes":["L2460","L2461","L2462"]});
  for(const code of ["L2463","L2464","L2465"])stylingByCode.set(code,[79,"Ceviz",""]);
  for(const code of ["L2466","L2467","L2468"])suitesByCode.set(code,{"id":"L2466","title":"Andora Masa + Rattan Konsol + Cosmos Yan Modül · Ceviz / Ceviz / Ceviz","colors":["Ceviz","Ceviz","Ceviz"],"family":["Andora","Rattan","Cosmos"],"codes":["L2466","L2467","L2468"]});
+ for(const code of ["L8101","L8102","L8103"])stylingByCode.set(code,[2,"Ceviz",""]);
+ for(const code of ["L8104","L8105","L8106"])stylingByCode.set(code,[31,"Bej",""]);
+ for(const code of ["L8107","L8108","L8109"])stylingByCode.set(code,[37,"Meşe / Doğal Ahşap Kaplama",""]);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
@@ -310,6 +313,7 @@ const album=(()=>{
    if(!x.hmSize&&coverPicker.eligible(x))el.append(coverPicker.button(x),bannerPicker.button(x));
    return el
   }
+  if(/^L810[1-9]$/.test(x.code)){el.className='localState';el.textContent='Yeni çekim · Seçimler ve notlar bu tarayıcıda saklanır.';return el}
   if(x.webArchive){el.className='localState';el.textContent='Neva I'+' · Sitede var · Seçimler bu tarayıcıda saklanır.';return el}
   if(lgCollection.status(x))el.append(node('span','localState',lgCollection.status(x)));
   for(const [key,label] of [['var','Sitede var'],['yok','Yok'],['add','Eklensin']]){
