@@ -1,15 +1,13 @@
 'use strict';
 const api='https://lagoma-fotograf-notlari.createandgotr.chatgpt.site/api/';
 const params=new URLSearchParams(location.search);
-const lucea=params.get('sekme')==='lucea';
+if(params.get('sekme')==='lucea'){const u=new URL(location.href);u.searchParams.delete('sekme');u.searchParams.delete('galeri');history.replaceState(null,'',u);params.delete('sekme');params.delete('galeri')}
 const inspiration=params.get('sekme')==='ilham'||(params.get('sekme')==='prompt'&&params.get('galeri')==='ilham');
 const auditPage=params.get('sekme')==='dekupe';
-const library=!auditPage&&!lucea&&params.get('sekme')!=='eksik';
+const library=!auditPage&&params.get('sekme')!=='eksik';
 let synced=false;
 const wowPage=params.get('sekme')==='wow';
 const revisionPage=params.get('sekme')==='revize';
-const gallery=lucea&&['katalog','takimlar'].includes(params.get('galeri'))?params.get('galeri'):'renk';
-const teams=gallery==='takimlar';
 const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes'];
 let lib,hasText=false;
 if(library&&!wowPage&&!revisionPage)modes.push('reviewWow');
@@ -192,7 +190,7 @@ function cardFooter(card,x){
  const t=document.createElement('span');t.textContent=action;el.append(t)
 }
 function setVideoLink(){
- const selected=lucea?'Lucea':$('family').value;
+ const selected=$('family').value;
  const a=$('videoList');
  const showPhotos=photoFamilies.has(selected);
  $('photoList').href='./influencer.html?v=ev46'+(showPhotos?'&koleksiyon='+encodeURIComponent(selected):'');
@@ -283,7 +281,7 @@ function draw(){
  if(!synced||!revisions.ready)return;
  $('grid').removeAttribute('aria-busy');
  const q=fold($('q').value),f=$('family').value,model=$('model').value;
- const matches=x=>(!hasText||x.text)&&(!f||(teams?x.series===f||x.palette===f:lucea?x.desc===f:x.family.includes(f)));
+ const matches=x=>(!hasText||x.text)&&(!f||(x.family.includes(f)));
  const marked=new Set(data.filter(x=>revisions.get(x).realHome||homeAliases.has(x.code)).map(x=>x.copy||x.code));
  const base=data.filter(x=>(!library||wowPage||revisionPage||inspiration||lgCollection.matches(x))&&!marked.has(x.copy||x.code)&&(library?album.visible(x):!stats(x).blocked));
  const styleView=library&&!wowPage&&!revisionPage&&!inspiration;
@@ -307,7 +305,6 @@ function draw(){
   const n=base.reduce((sum,x)=>sum+revisions.get(x).marks.length,0);
   $('summary').textContent=base.length+' fotoğraf · '+n+' işaretli bölge';
  }
- if(lucea)$('summary').textContent=base.length+' fotoğraf · Aynı fotoğrafın tüm galerilerde tek kaydı var.';
  const room=!(flat58&&styleView)&&library&&!inspiration&&!wowPage&&!revisionPage&&album.searchRoom(base,q);
  let all=base.filter(x=>(!shade||x.colors?.includes(shade))&&matches(x)&&(!model||x.model===model)&&(!q||(room&&(room===x.room||room===x.soloGroup))||x.search.includes(q)||revisions.notes(x).some(n=>fold(n).includes(q))));
  if(wowPage){
@@ -365,22 +362,10 @@ function draw(){
   const x=library&&!singleFrames58&&!list.shop&&!(styleView&&newest76)?album.face(list):list[0];
   if(asCards55){cards.append(card55(list,grouped));continue}
   const el=$('card').content.firstElementChild.cloneNode(true),getPart=s=>el.querySelector(s),img=getPart('img');
-  img.src=x.src;img.alt=lucea?x.title+' · '+x.desc:x.title;
+  img.src=x.src;img.alt=x.title;
   const photo=getPart('.photo');photo.onclick=()=>zoom(x);photo.setAttribute('aria-label',img.alt+' · '+x.code+' · Büyüt');
   getPart('.name').textContent=x.title;getPart('.caption span').textContent=x.desc;getPart('.caption span:last-child').textContent=x.code;
   if(library){lib.card(el,x);album.decorate(el,x,list);if((lgCollection.localCode(x.code)))el.classList.add("localReview")}
-  if(lucea){
-   getPart('.name').textContent=x.model;
-   if(coverPicker.eligible(x))getPart('.pick').after(bannerPicker.actions(x));
-   if(teams){
-    const series=document.createElement('div');series.className='series';
-    series.textContent=[x.series+' seri',x.palette,x.ref].filter(Boolean).join(' · ');
-    getPart('.name').append(series)
-   }
-   if(x.cover){
-    const tag=document.createElement('span');tag.className='original';tag.textContent='Orijinal renk';photo.append(tag)
-   }
-  }
   const wow=wowButtons[x.code]=getPart('.wow');wowCaption(wow,x);wow.onclick=()=>toggleWow(x);
   photos.control(getPart('.download'),x);
   pick(getPart('.pick'),x);
@@ -391,10 +376,9 @@ function draw(){
  $('grid').replaceChildren(cards);
  if(library)$('empty').textContent='Bu filtrelere uygun kayıt bulunamadı.';
  if(revisionPage&&!base.length)$('empty').textContent='Henüz revize edilecek fotoğraf yok. Fotoğraf kartındaki “Revize edilecek” düğmesine dokun veya bir bölgeye not ekle.';
- if(wowPage)$('empty').textContent=q||f||mode!=='all'?'Bu filtreye uygun WOW seçimi yok.':'Henüz öncelikli kare yok. Styling seçimi veya Lucea sekmesinde fotoğrafın sol üstündeki ✦ WOW düğmesine dokun.';
+ if(wowPage)$('empty').textContent=q||f||mode!=='all'?'Bu filtreye uygun WOW seçimi yok.':'Henüz öncelikli kare yok. Styling seçiminde fotoğrafın sol üstündeki ✦ WOW düğmesine dokun.';
  if(mode==='banners'&&!view.length)$('empty').textContent=bannerPicker.ready()?'Bu görünümde banner yok. Fotoğrafın altındaki “Banner” düğmesiyle ekleyebilirsin.':'Bannerlar yükleniyor…';
  else if(mode==='covers'&&!view.length)$('empty').textContent=coverPicker.ready()?'Bu görünümde seçilmiş kapak yok. Fotoğrafın altındaki “Kapak yap” düğmesini kullanabilirsin.':'Kapaklar yükleniyor…';
- else if(lucea)$('empty').textContent='Bu filtrelere uygun kayıt bulunamadı.';
  $('empty').hidden=grouped.length>0;$('more').hidden=grouped.length<=limit
 }
 function showOthers(){
@@ -409,8 +393,8 @@ function showOthers(){
 function zoom(x,focus=false,checked=false){
  if(!checked&&current&&(!revisions.canLeave()||library&&!lib.allowLeave()))return;
  current=x;$('pos').textContent=(view.indexOf(x)+1)+' / '+view.length;
- if(library){lib.open(x);album.modal(x)}else if(lucea)coverPicker.modal(x);
- photos.open(x);$('big').alt=lucea?x.title+' · '+x.desc:x.title;$('label').textContent=x.title;
+ if(library){lib.open(x);album.modal(x)}
+ photos.open(x);$('big').alt=x.title;$('label').textContent=x.title;
  $('details').textContent=[x.desc,x.info?.description,x.scene,x.palette,x.ref,x.code].filter(Boolean).join(' · ');$('note').value=mine(x.code).note;
  if(auditPage)cutouts.detail(x);
  else{pick($('pick'),x);noteStatus();showOthers();wowCaption($('wowZoom'),x)}
@@ -461,7 +445,7 @@ $('big').ontouchend=e=>{
  touchStart=null
 };
 $('undo').onclick=()=>{const prev=historyStack.at(-1);if(!prev||save(prev.code,prev.choice,prev.note,false,prev.wow)===false)return;historyStack.pop();draw()};
-const reset=()=>{shown=lucea?data.length:48;draw();window.scrollTo(0,0)};
+const reset=()=>{shown=48;draw();window.scrollTo(0,0)};
 for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
 $('family').onchange=reset;$('model').onchange=reset;$('q').oninput=()=>{
  if(params.has('ara')){
@@ -512,22 +496,10 @@ async function start(){
   return
  }
  const files=readGallery('boyutlar').catch(()=>({}));
- $(inspiration?'inspirationList':lucea?'luceaList':wowPage?'wowList':revisionPage?'revisionList':'normalList').setAttribute('aria-current','page');
- if(lucea){
-  $('pageTitle').textContent=teams?'Takımlar':'Lucea';
-  document.title='Lucea · '+({renk:'Renkler',katalog:'Renk ve model kataloğu',takimlar:'Takımlar'})[gallery];
-  mode='all'
- }
- const file=lucea?(gallery==='renk'?'lucea':'lucea-'+gallery):'fotograflar';
- if(library){
-  lib=await openLibrary();
-  data=lib.items;mode='all'
- }else data=await readGallery(file);
+ $(inspiration?'inspirationList':wowPage?'wowList':revisionPage?'revisionList':'normalList').setAttribute('aria-current','page');
+ lib=await openLibrary();
+ data=lib.items;mode='all';
  if(wowPage||revisionPage){
-  const extra=await Promise.all(['lucea-katalog','lucea-takimlar'].map(readGallery));
-  const pool=new Map(data.map(x=>[x.code,x]));
-  for(const x of extra.flat())pool.set(x.code,{...pool.get(x.code),...x});
-  data=[...pool.values()];
   $('app').classList.add(revisionPage?'revisionPage':'wowPage');
   $('pageTitle').textContent=revisionPage?'Revize edilecek':'WOW seçkisi';
   document.title='Lagoma · '+$('pageTitle').textContent;
@@ -537,20 +509,7 @@ async function start(){
  const sizes=await files;
  for(const x of data)x.asset=sizes[x.code];
  for(const x of data){x.search=fold([x.title,x.originalTitle,x.desc,x.colors?.join(' '),x.code,...x.family,x.ref,x.series,x.palette,x.scene,x.summary,x.layout,x.vibe,x.tags?.join(' '),x.room,x.info?.name,x.info?.description,x.info?.styles?.join(' '),x.text&&lib?.texts[x.text]].join(' '));loadRecord(x.code)}
- if(lucea){
-  shown=data.length;
-  $('app').classList.add('lucea');
-  $('luceaGalleries').hidden=false;
-  $(gallery).setAttribute('aria-current','page');
-  $('family').setAttribute('aria-label',teams?'Seri veya palet':'Lucea rengi');
-  $('family').replaceChildren(new Option(teams?'Seri ve palet':'Tüm renkler',''));
-  if(teams){
-   for(const f of new Set(data.map(x=>x.series)))$('family').add(new Option(f+' seri',f));
-   for(const f of new Set(data.map(x=>x.palette).filter(Boolean)))$('family').add(new Option(f+' paleti',f));
-  }else for(const f of new Set(data.map(x=>x.desc)))$('family').add(new Option(f,f));
-  for(const m of new Set(data.map(x=>x.model)))$('model').add(new Option(m,m));
-  $('model').hidden=false;
- }else for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
+ for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
  if(library&&!inspiration)restoreFamily();
  if(coverPicker.active()&&params.get('secim')==='kapak')mode='covers';
  if(coverPicker.active()&&params.get('secim')==='banner')mode='banners';
@@ -562,7 +521,7 @@ async function start(){
 
  if(wowPage){
   $('summary').textContent='Instagram, ana sayfa ve blog için en çok WOW alan kareler önce gelir.';
-  $('wowIntro').textContent='Styling ve Lucea ürün fotoğrafları burada birleşir. Yalnızca Gitsin oyu olanlar görünmez.';
+  $('wowIntro').textContent='WOW işaretli styling fotoğrafları burada görünür. Yalnızca Gitsin oyu olanlar görünmez.';
  }
  if(library){lib.init();if(!inspiration&&!wowPage&&!revisionPage)lgCollection.start();if(!inspiration&&!wowPage&&!revisionPage&&typeof productCards69!=='undefined')productCards69.init()}
  for(const id of ['tools','modes','undo'])$(id).hidden=false;
