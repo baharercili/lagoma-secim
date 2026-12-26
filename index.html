@@ -14,11 +14,29 @@
 <script src="./kapak.js?v=ev48" defer></script>
 <script src="./banner.js?v=32" defer></script>
 <script src="./inf-choices.js?v=ev46" defer></script>
-<script src="./gallery.js?v=ev69t68" defer></script>
+<script src="./magaza69.js?v=69" defer></script>
+<script src="./gallery.js?v=ev69kart" defer></script>
 <script src="./download.js?v=32" defer></script>
 <script src="./revision.js?v=ev46" defer></script>
 <script src="./audit.js?v=ev48" defer></script>
-<script src="./app.js?v=ev58" defer></script>
+<script src="./app.js?v=ev69kart" defer></script>
+<style>
+#coverage69[hidden],#syncRemoved69[hidden]{display:none!important}
+#syncRemoved69{padding:10px 14px;border-radius:7px;background:#285644;color:#fff}
+#grid.preview55 .product55{background:#fff;border:1px solid #e9e5de;border-radius:10px;overflow:hidden}
+#grid .product55 .big55{background:#f6f3ee;color:#56514a}#grid .product55 .big55 img{object-fit:contain}
+#grid .product55 .pname55{align-items:start;flex-direction:column;gap:5px}
+#grid .product55 .pname55 span{color:#61594e}
+#grid .extra69{margin-inline:10px;display:grid;gap:8px;min-width:0}
+#grid .extra69 .pick button{border:1px solid #c7d5cf;border-radius:7px;padding:8px 2px}
+#grid .extra69 button[aria-pressed=true].k{background:#275847;color:white}#grid .extra69 button[aria-pressed=true].g{background:#742438;color:white}
+#grid .extra69 .placement button{padding:7px 4px}
+#grid .extra69 .parts69 a{display:block;margin:8px 0}
+#grid .extra69 .parts69 summary{cursor:pointer}
+#grid .extra69 .deep69,#grid .extra69 .parts69 a{color:#265448}
+#grid .quantity69,#grid .meta69,#grid .parts69{font-size:13px;color:#625f57;line-height:1.4}
+#grid .gap69{color:#893c22;font-weight:600}#grid .meta69{font-variant-numeric:tabular-nums}
+</style>
 </head>
 <body>
 <div id="app">
@@ -53,7 +71,7 @@
   <button type="button" data-group="solo" aria-pressed="false">Tekiller</button>
   <button type="button" data-group="teams" aria-pressed="false">Takımlar</button>
  </div>
- <select aria-label="Görünüm" id="cardView55" hidden><option value="secim">Gruplu seçim</option><option value="grupsuz">Tüm görseller · Grupsuz</option><option value="kart">Ürün kartları</option></select> <select id="styleShade" aria-label="Renk" hidden></select></div>
+ <select aria-label="Görünüm" id="cardView55" hidden><option value="secim">Gruplu seçim</option><option value="grupsuz">Tüm görseller · Grupsuz</option><option value="kart">Ürün kartları</option></select> <select id="coverage69" aria-label="Styling durumu" hidden><option value="">Tüm kartlar</option><option value="eksik">Tekil styling yok</option><option value="yalniztakim">Yalnız takımda</option><option value="tekil">Tekil styling var</option></select> <select id="styleShade" aria-label="Renk" hidden></select></div>
  <header hidden id="tools"><div class="wrap controls">
   <div id="modes" class="pair" hidden><button id="pending" aria-pressed="true">Bekleyen</button><button id="keep" aria-pressed="false">Kalsın</button><button id="reviewWow" aria-pressed="false" hidden>WOW</button><button id="homes" hidden aria-pressed="false">Gerçek ev</button><button id="covers" aria-pressed="false" hidden>Kapaklar</button><button id="banners" aria-pressed="false" hidden>Bannerlar</button></div>
   <div id="auditModes" class="pair" role="group" aria-label="Denetim durumu" hidden></div>
@@ -70,7 +88,7 @@
   <button id="withText" aria-pressed="false" hidden>Promptlu</button>
   <button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
  </div></header>
- <main class="wrap"><p class="warning" id="bannerWarning" role="status"></p><p class="warning" id="coverWarning" role="status"></p><p hidden id="syncPlace" role="status"></p><p class="warning" id="revAlert" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><div id="cardHelp55" hidden>Kartları ve fotoğrafları sürükleyerek veya oklarla sırala. Düzen bu tarayıcıda saklanır. <button id="clear55" type="button">Sıralamayı sıfırla</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
+ <main class="wrap"><p class="warning" id="bannerWarning" role="status"></p><p class="warning" id="coverWarning" role="status"></p><p hidden id="syncPlace" role="status"></p><p class="warning" id="revAlert" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><button type="button" hidden id="syncRemoved69"></button><div id="cardHelp55" hidden>Kartlarda mağazaya bağlı renkler, tekil kareler, takım fotoğrafları ve eşleşen dekupeler yer alır. Sıralamayı sürükleyerek veya oklarla değiştir. Düzen bu tarayıcıda saklanır. <button id="clear55" type="button">Sıralamayı sıfırla</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
  <footer><button id="more" hidden>Daha fazla göster</button></footer>
  <dialog id="zoom" aria-labelledby="label">
   <div class="nav"><button id="prev" aria-label="Önceki">←</button><span id="pos"></span><button id="next" aria-label="Sonraki">→</button><button class="wow" id="wowZoom" aria-pressed="false" aria-keyshortcuts="W"><span aria-hidden="true">✦</span> WOW <span class="wowCount"></span></button><button id="close" aria-label="Kapat">✕</button></div>
