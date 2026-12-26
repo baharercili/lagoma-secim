@@ -485,7 +485,9 @@ window.addEventListener('storage',e=>{
  }
 });
 async function readGallery(file){
- const res=await fetch('./'+file+'.json?v='+(['fotograflar','boyutlar'].includes(file)?'flowL2268sort':'ev53'),{cache:'no-cache'});
+ const asset=document.querySelector('script[src*="gallery.js?v="]');
+ const edition=asset&&new URL(asset.src).searchParams.get('v');
+ const res=await fetch('./'+file+'.json?v='+(['fotograflar','boyutlar'].includes(file)?encodeURIComponent(edition||'flowL2273'):'ev53'),{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
