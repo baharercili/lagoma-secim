@@ -181,7 +181,7 @@ const album=(()=>{
   }
  }
  const blank={state:'',requested:false,version:0};
- const place=x=>places.get(keyOf(x))||blank;
+ const place=x=>x.hmSize?{state:'var',requested:false,version:0}:places.get(keyOf(x))||blank;
  const node=(tag,cls,text)=>{
   const el=document.createElement(tag);el.className=cls;
   if(text)el.textContent=text;
@@ -295,7 +295,7 @@ const album=(()=>{
  function siteActions(x){
   const p=place(x),code=keyOf(x),el=node('div','placement');
   el.setAttribute('role','group');el.setAttribute('aria-label',x.code+' · Site durumu');
-  if(x.hmSize){el.className='localState';el.textContent='Harmonia '+x.hmSize+' cm · Seçimler bu tarayıcıda saklanır.';return el}
+  if(x.hmSize){el.className='localState';el.textContent='Harmonia '+x.hmSize+' cm · Sitede var · Seçimler bu tarayıcıda saklanır.';return el}
   if(lgCollection.status(x))el.append(node('span','localState',lgCollection.status(x)));
   for(const [key,label] of [['var','Sitede var'],['yok','Yok'],['add','Eklensin']]){
    if(key==='add'&&p.state!=='yok')continue;
