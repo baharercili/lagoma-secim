@@ -62,7 +62,6 @@ function get(k){
 function loadRecord(code){
  const r=get(code);
  if(ortak.dormant(code))return;
- if(!r&&['F0003','F0004'].includes(code))records.set(code,{choice:'k',note:'',version:0,seed:true});
  if(r&&['','k','g'].includes(r.choice)&&typeof r.note==='string'&&Number.isSafeInteger(r.version))records.set(code,r)
 }
 const mine=code=>records.get(code)||{choice:'',note:'',version:0};
@@ -82,7 +81,6 @@ function syncStatus(){
 }
 function storeRow(row){
  const local=mine(row.code);
- if(local.seed&&row.version>0)records.delete(row.code);
  if(row.person===person&&(local.dirty||local.local)&&row.version>=local.version){
   if(row.choice===local.choice&&row.note===local.note&&(!Object.hasOwn(local,'wow')||row.wow===local.wow)){
    const saved={choice:row.choice,note:row.note,version:row.version,wow:row.wow,dirty:false,local:false};records.set(row.code,saved);persist(row.code,saved)

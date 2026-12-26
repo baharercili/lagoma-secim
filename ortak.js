@@ -6,7 +6,8 @@ const ortak=(()=>{
  let live=false,restoring=false,initial=false,waiting=0,problem='',imported=0;
  const catalog=new Map(),conflicts=new Set();
  const retired=new Set(["L1128","L1132","L1134"]);
- const dormant=code=>retired.has(code);
+ let legacyReady=false;
+ const dormant=code=>!legacyReady&&retired.has(code);
  // Two pre-existing covers were replaced explicitly in the old picker.
  // Never overwrite a later change. These are preconditions, not stored votes.
  const priorVersions={"44840562196534":["L8120",1],"44840565309494":["L8101",1]};
@@ -49,10 +50,14 @@ const ortak=(()=>{
  }
  function isLocal(code){return !live&&(/^(?:F\d+|L8\d{3,})$/.test(code)||!!mine(code).local)}
  function beforeRead(page){
-  if(!initial||page.sharedGallery!==2)return;
+  if(page.sharedGallery!==2)return;
   live=true;
+  if(page.archiveVotes&&!legacyReady){
+   legacyReady=true;
+   for(const code of retired)loadRecord(code)
+  }
   for(const [code,row] of records){
-   if(row.local&&row.version>0)row.dirty=true
+   if(initial&&row.local&&row.version>0)row.dirty=true
   }
   $('shareNotice').textContent='Seçimler ve kaydedilen notlar galeriyi açan herkese görünür. Mağaza kendiliğinden değişmez.';
  }
@@ -102,7 +107,8 @@ const ortak=(()=>{
   return false
  }
  async function run(){
-  if(restoring||!initial)return;
+  if(restoring)return;
+  if(!initial){send();return}
   if(!live){show();send();return}
   if(!waiting&&![...records.values()].some(x=>x.local&&x.version>0)){show();send();return}
   restoring=true;show();
