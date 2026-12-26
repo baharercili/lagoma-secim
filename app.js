@@ -275,6 +275,7 @@ function previewMode55(grouped,enabled){
  return on
 }
 function draw(){
+ if(params.get('sekme')==='elenenler')return rejectedGallery.paint();
  setVideoLink();
  if(auditPage)return cutouts.draw();
  if(!synced||!revisions.ready)return;
@@ -473,7 +474,7 @@ $('more').onclick=()=>{shown+=48;draw()};
 if('IntersectionObserver' in window){const loadMore58=new IntersectionObserver(entries=>{
  if(flat58&&entries.some(e=>e.isIntersecting)&&!$('more').hidden&&view.length>shown){shown+=48;draw()}
 },{rootMargin:'640px 0px'});loadMore58.observe($('more'))}
-function retry(){bannerPicker.sync();if(auditPage){coverPicker.sync();return revisions.sync()}if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync();coverPicker.sync()}
+function retry(){if(params.get('sekme')==='elenenler')return refresh();bannerPicker.sync();if(auditPage){coverPicker.sync();return revisions.sync()}if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync();coverPicker.sync()}
 $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
@@ -500,6 +501,7 @@ async function start(){
  token=get('visitor');
  if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)){token=hex(crypto.getRandomValues(new Uint8Array(32)));persist('visitor',token)}
  person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
+ if(params.get('sekme')==='elenenler')return rejectedGallery.start();
  if(auditPage){
   data=await cutouts.load();restoreFamily();
   revisions.init();synced=true;draw();retry();

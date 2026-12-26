@@ -156,6 +156,13 @@ const album=(()=>{
  for(const code of ["L2486","L2487","L2488"])stylingByCode.set(code,[35,"Ceviz",""]);
  for(const code of ["L2489","L2490","L2491"])stylingByCode.set(code,[35,"Siyah Meşe",""]);
  for(const code of ["L2492","L2493","L2494"])stylingByCode.set(code,[33,"Ceviz",""]);
+ stylingByCode.set("L8110",[37,"Meşe / Doğal Ahşap Kaplama",""]);
+ stylingByCode.set("L8111",[20,"3 raf / Ceviz",""]);
+ stylingByCode.set("L8112",[20,"3 raf / Ceviz",""]);
+ stylingByCode.set("L8113",[20,"3 raf / Ceviz",""]);
+ stylingByCode.set("L8114",[21,"5 raf / Meşe",""]);
+ stylingByCode.set("L8115",[21,"5 raf / Meşe",""]);
+ stylingByCode.set("L8116",[21,"5 raf / Meşe",""]);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
@@ -323,7 +330,7 @@ const album=(()=>{
    if(!x.hmSize&&coverPicker.eligible(x))el.append(coverPicker.button(x),bannerPicker.button(x));
    return el
   }
-  if(/^L810[1-9]$/.test(x.code)){el.className='localState';el.textContent='Yeni çekim · Seçimler ve notlar bu tarayıcıda saklanır.';return el}
+  if(/^(?:L810[1-9]|L8110|L8111|L8112|L8113|L8114|L8115|L8116)$/.test(x.code)){el.className='localState';el.textContent='Yeni çekim · Seçimler ve notlar bu tarayıcıda saklanır.';return el}
   if(x.webArchive){el.className='localState';el.textContent='Neva I'+' · Sitede var · Seçimler bu tarayıcıda saklanır.';return el}
   if(lgCollection.status(x))el.append(node('span','localState',lgCollection.status(x)));
   for(const [key,label] of [['var','Sitede var'],['yok','Yok'],['add','Eklensin']]){
