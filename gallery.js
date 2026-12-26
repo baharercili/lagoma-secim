@@ -163,6 +163,7 @@ const album=(()=>{
  stylingByCode.set("L8114",[21,"5 raf / Meşe",""]);
  stylingByCode.set("L8115",[21,"5 raf / Meşe",""]);
  stylingByCode.set("L8116",[21,"5 raf / Meşe",""]);
+ for(const code of ["L2495","L2496","L2497"])stylingByCode.set(code,[33,"Meşe",""]);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
