@@ -6,7 +6,7 @@ const rejectedGallery=(()=>{
  const reasons={L2430:'Yıpranmış mekân ve yırtık döşeme',L2433:'Berjer ve çizim masası geçişi kapatıyor'};
  const note=x=>[...new Set(choices(x.code).map(r=>r.note?.trim()).filter(Boolean))].join(' · ');
  let historyOnly,atSave,flow,all=[],panel,list,more,feedback,search,filters,viewer,amount=36,focusCode='',source='',prev='',touch;
- const groups=[['','Tümü'],['galeri','Galeride elenenler'],['flow','Flow denemeleri'],['kept','Geri seçilenler'],['similar','Benzer kareler'],['assets','Kart görselleri']];
+ const groups=[['','Tümü'],['galeri','Galeride elenenler'],['flow','Flow denemeleri'],['kept','Geri seçilenler'],['eslesen','Benzeri Kalsın olanlar'],['similar','Benzer kareler'],['assets','Kart görselleri']];
  function status(x){
   if(lgCollection.protectedPhoto(x.code)||choices(x.code).some(r=>r.choice==='k'))return false;
   if(historyOnly.has(x.code)||lgCollection.excluded.has(x.code))return true;
@@ -33,13 +33,13 @@ const rejectedGallery=(()=>{
  function describe(x){
   const t=dom('div','ret-meta'),row=dom('div','ret-label');row.append(dom('span','',srcText(x)),dom('span','',x.code));t.append(row,dom('h2','',x.title));
   if(x.caption)t.append(dom('p','ret-context',x.caption));
-  if(x.reason)t.append(dom('p','ret-reason',x.reason));
-  const link=(code,label)=>{const a=dom('a','',label+' ↗');a.href='./?v=secim8140&gorunum=grupsuz&kod='+encodeURIComponent(code);t.append(a)};
+  if(x.reason)t.append(dom('p','ret-reason',(x.restored&&x.origin==='flow'?'İlk değerlendirme · ':'')+x.reason));
+  const link=(code,label,photo)=>{const a=dom('a','',label+' ↗');a.href='./?v=secim8140&gorunum=grupsuz&kod='+encodeURIComponent(code);if(photo?.src){const img=figure(photo,false);img.style.cssText='width:56px;height:70px;object-fit:contain;flex:none;border-radius:5px';a.style.cssText='display:flex;gap:8px;align-items:center';a.prepend(img)}t.append(a)};
   if(x.related){
    const sibling=data.find(y=>y.code===x.related);
    const state=decision(x.related);
    const label=(x.code==='F0001'||x.code>='F0117'?'Düzeltilen':'Benzer')+' kare · '+x.related+' · '+state;
-   if(sibling&&state!=='Gitsin'&&!lgCollection.excluded.has(x.related))link(x.related,label);
+   if(sibling&&state!=='Gitsin'&&!lgCollection.excluded.has(x.related))link(x.related,label,sibling);
    else t.append(dom('p','',label))
   }
   if(x.restored)link(x.code,'Seçimde aç · '+x.code);
@@ -81,10 +81,10 @@ const rejectedGallery=(()=>{
  function paint(){
   if(!panel)return;
   const s=filterText(search.value),matches=build().filter(x=>!s||filterText([x.code,x.title,x.related,x.reason,x.caption,x.family?.join(' '),x.tags?.join(' ')].join(' ')).includes(s));
-  const belongs=(x,k)=>k==='kept'?x.restored:k==='similar'?!!x.related:k==='flow'?x.origin==='flow':k==='assets'?x.origin==='assets':k==='galeri'?x.origin==='galeri'&&!x.restored:!x.restored;
+  const belongs=(x,k)=>k==='kept'?x.restored:k==='eslesen'?!!x.related&&!mine(x.code).choice&&decision(x.related)==='Kalsın':k==='similar'?!!x.related:k==='flow'?x.origin==='flow':k==='assets'?x.origin==='assets':k==='galeri'?x.origin==='galeri'&&!x.restored:!x.restored;
   all=matches.filter(x=>belongs(x,source));
   groups.forEach(([k,label],n)=>{let b=filters.children[n];b.setAttribute('aria-pressed',String(source===k));b.textContent=label+'  '+matches.filter(x=>belongs(x,k)).length});
-  feedback.textContent=(!all.length?'Bu aramayla eşleşen kare yok.':all.length+' fotoğraf')+(synced?'':' · Son kayıtlı liste');
+  feedback.textContent=(!all.length?'Bu aramayla eşleşen kare yok.':all.length+' fotoğraf')+(source==='eslesen'?' · Galeride benzeri seçilmiş, kendi kararı bekleyen Flow denemeleri.':'')+(synced?'':' · Son kayıtlı liste');
   const stamp=JSON.stringify([source,s,all.map(x=>[x.code,x.reason,x.src,x.restored,mine(x.code).choice,x.related&&decision(x.related)])]);
   if(stamp===prev)return;prev=stamp;list.replaceChildren();append();
   if(viewer.open){const focused=all.find(x=>x.code===focusCode);if(focused)open(focused);else viewer.close()}
