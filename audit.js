@@ -1,7 +1,8 @@
 'use strict';
 const cutouts=(()=>{
  const flagged=new Set(["D471BE615","DBC71538A","DA001127F","DD6FA72F4","DE66641B2","D1387DAD6"]);
- const statuses={all:'Tümü',pending:'Bekleyen',error:'Hatalı',ok:'Sorunsuz',covers:'Kapaklar',banners:'Bannerlar'};
+ const excluded70=new Set(["D1975D225","DC81A25E6","D1387DAD6","D182F4C41","DBE688494","D26DF2DCA","DA800872D","D698FC0E8","D8B02E1DE","D7BA71943","DBCF919A5","DF0E02C03","D8152659D","DCBE52AEE","DF4CBD5F6","DE3265E63","DB5B2F5BE","DFAF10A7B","D491275ED","D5E1BB730","DA9A45F59","D495C3CE6","DA6F18E7F","DA8BB16D5","DDC778235","D95796950","D797DDD4A","D9ACDDF84","DF9C2A415","DDAE483B1","DE4E3D466","D44859D03","D234024C1","D5B426441","D4D932DAB","D2286FFE7","D5A4050DA","DCF758BD0","D8355EF08","DA2328BD4","D471BE615","DA001127F","DBC71538A","D7584AC41","DA9DA42BB","D089DB8D0","D551D1C5C","D304D2DCC","DDF917CC8","D95951E15","D10E2A61B","D3C6165FD","D5CAFBDB7","DB91C8FAE","D9E41B0E7","D4636E8CA","D44452B6B","DD6FA72F4","DD5AE6116","DF2D89EA9","D43B5B227","DE66641B2","DC9F78871","D7A177D5E","D50A16D3D"]);
+ const statuses={all:'Güncel',archive:'Yayından çıkanlar',pending:'Bekleyen',error:'Hatalı',ok:'Sorunsuz',covers:'Kapaklar',banners:'Bannerlar'};
  const buttons=new Map();
  let filter='all';
  function state(x){
@@ -19,7 +20,7 @@ const cutouts=(()=>{
  }
  function sources(x){
   const box=node('details','sources');
-  box.append(node('summary','',x.sources.length===1?'Mağazadaki konumu':x.sources.length+' konumda kullanılıyor'));
+  box.append(node('summary','',excluded70.has(x.code)?'Önceki kullanım yerleri':x.sources.length===1?'Mağazadaki konumu':x.sources.length+' konumda kullanılıyor'));
   for(const s of x.sources){
    const text=[s.area,s.title,s.label,s.slot?s.slot+'. görsel':''].filter(Boolean).join(' · ');
    box.append(link('https://lagoma.com'+s.href,text))
@@ -63,6 +64,7 @@ const cutouts=(()=>{
   $('modalStatus').replaceChildren(sources(x))
  }
  async function load(){
+  if(params.get('secim')==='arsiv')filter='archive';
   if(params.get('secim')==='kapak')filter='covers';
   if(params.get('secim')==='banner')filter='banners';
   $('app').classList.add('audit');
@@ -74,6 +76,16 @@ const cutouts=(()=>{
   $('wowIntro').textContent='Küçük görsellerden renk veya açı seç. İşaretin yalnızca seçtiğin kareye uygulanır.';
   $('wowIntro').nextElementSibling.textContent='Her açı ve renk ayrı değerlendirilir. Fon hataları Hatalı bölümünde de görünür.';
   const items=await readGallery('dekupe');
+  const catalog=typeof productCards69!=='undefined'&&productCards69.cutIndex?productCards69.cutIndex():new Map();
+  const known=new Set(items.map(x=>x.code));
+  for(const [code,r]of catalog)if(!known.has(code))items.push({...r,sources:[...r.sources]});
+  for(const x of items){
+   const fresh=catalog.get(x.code);
+   if(fresh&&fresh.file===x.file){
+    x.sources=[...fresh.sources.map(s=>({...s,slot:x.sources.find(w=>w.href===s.href)?.slot||0})),...x.sources.filter(s=>!fresh.sources.some(y=>y.href===s.href))];
+    x.title=fresh.title;x.desc=fresh.desc||x.desc;
+   }
+  }
   for(const x of items){
    x.full='https://lagoma.com/cdn/shop/files/'+encodeURIComponent(x.file);
    x.src=x.full+'?width=640';
@@ -84,6 +96,9 @@ const cutouts=(()=>{
     x.productTitle=group.endsWith('yan')?'Harmonia Yuvarlak Yan Sehpa':'Harmonia Yuvarlak Orta Sehpa';
     if(!x.desc)x.desc=x.title.split(' - ').pop().split(' yuvarlak ')[0]
    }
+   const direct=x.sources.find(s=>s.area==='Ürün'||s.area==='Yedek parça');
+   const canonicalProduct=direct?.href?.split('?')[0]||x.productTitle;
+   x.productGroup=[canonicalProduct,fold(x.desc||''),excluded70.has(x.code)?'eski':'yeni'].join('/');
    x.search=fold([x.code,x.productTitle,x.title,x.desc,x.file,...x.sources.flatMap(s=>[s.title,s.label])].join(' '))
   }
   for(const [key,text] of Object.entries(statuses)){
@@ -96,12 +111,12 @@ const cutouts=(()=>{
   $('model').setAttribute('aria-label','Görsel fonu');
   $('q').placeholder='Ürün, renk, kod veya not';$('q').setAttribute('aria-label',$('q').placeholder);
   const code=params.get('kod')?.toUpperCase();
-  if(items.some(x=>x.code===code))$('q').value=code;
+  if(items.some(x=>x.code===code)){$('q').value=code;if(excluded70.has(code))filter='archive'}
   for(const name of ['tools','auditModes','model','auditInfo'])$(name).hidden=false;
   for(const name of ['all','notes','wowZoom','wowInfo','pick','others','zoomFile'])$(name).hidden=true;
   dlg.querySelector('.annotate').hidden=true;
   const transparent=items.filter(x=>x.surface==='Şeffaf').length;
-  $('summary').textContent=items.length+' benzersiz görsel · '+transparent+' şeffaf · '+(items.length-transparent)+' düz fonlu · 22 Aralık 2026 taraması';
+  $('summary').textContent=items.length+' benzersiz görsel · '+transparent+' şeffaf · '+(items.length-transparent)+' düz fonlu · 26 Aralık 2026 denetimi';
   return items
  }
  function card(x){
@@ -113,6 +128,7 @@ const cutouts=(()=>{
   photo.onclick=()=>zoom(x);
   const status=node('span','auditState '+(revisions.ready?state(x):''),revisions.ready?statuses[state(x)]:'…');
   if(flagged.has(x.code)&&state(x)==='error')status.textContent='Fon hatası';
+  if(excluded70.has(x.code))status.textContent='Yayından çıktı · '+status.textContent;
   photo.append(status);
   image.onerror=()=>{status.textContent='Açılamadı';status.className='auditState error'};
   photo.classList.toggle('transparent',x.surface==='Şeffaf');
@@ -172,10 +188,12 @@ const cutouts=(()=>{
   const f=$('family').value,surface=$('model').value,q=fold($('q').value);
   const all=data.filter(x=>(!f||x.family===f)&&(!surface||x.surface===surface)&&
    (!q||x.search.includes(q)||revisions.get(x).marks.some(m=>fold(m.note).includes(q))));
-  const lists={all,pending:[],error:[],ok:[],covers:all.filter(coverPicker.selected),banners:bannerPicker.list(all)};
-  for(const x of all)lists[state(x)].push(x);
+  const current=all.filter(x=>!excluded70.has(x.code));
+  const archive=all.filter(x=>excluded70.has(x.code));
+  const lists={all:current,archive,pending:[],error:[],ok:[],covers:current.filter(coverPicker.selected),banners:bannerPicker.list(current)};
+  for(const x of all){const key=state(x);if(key==='error'||!excluded70.has(x.code))lists[key].push(x)}
   for(const [k,b] of buttons){
-   const ready=k==='banners'?bannerPicker.ready():k==='covers'?coverPicker.ready():k==='all'||revisions.ready;
+   const ready=k==='banners'?bannerPicker.ready():k==='covers'?coverPicker.ready():k==='all'||k==='archive'||revisions.ready;
    const count=node('span','modeCount',ready?String(lists[k].length):'…');
    b.replaceChildren(statuses[k]+' ',count);
    b.disabled=!ready;
