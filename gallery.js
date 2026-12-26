@@ -79,6 +79,7 @@ const album=(()=>{
  for(const [code,row] of Object.entries({"L2254":[52,"Meşe",""],"L2255":[52,"Meşe",""],"L2256":[52,"Meşe",""],"L2257":[36,"Bordo Mat Lake",""],"L2258":[36,"Bordo Mat Lake",""],"L2259":[36,"Bordo Mat Lake",""]}))stylingByCode.set(code,row);
  for(const [code,row] of Object.entries({"L2260":[37,"Bordo Mat Lake",""],"L2261":[37,"Bordo Mat Lake",""],"L2262":[37,"Bordo Mat Lake",""],"L2263":[39,"Bordo Mat Lake",""],"L2264":[39,"Bordo Mat Lake",""],"L2265":[39,"Bordo Mat Lake",""],"L2266":[40,"Bordo Mat Lake",""],"L2267":[40,"Bordo Mat Lake",""],"L2268":[40,"Bordo Mat Lake",""]}))stylingByCode.set(code,row);
  for(const [id,[title,colors,family,codes]] of Object.entries({"L2225":["Helsinki Masa + Harmonia Raflı Konsol + Cosmos Kitaplık",["Meşe"],["Helsinki","Harmonia","Cosmos"],["L2225","L2226","L2227","L2269","L2270","L2271"]],"L2222":["Andora Masa + Rattan Konsol + Rattan Kitaplık Set 06",["Ceviz"],["Andora","Rattan"],["L2222","L2223","L2224","L2272","L2273"]]}))for(const code of codes)suitesByCode.set(code,{id,title,colors,family,codes});
+ for(const code of ["L2274","L2275","L2276","L2277","L2278","L2279"])stylingByCode.set(code,[32,"Grej",""]);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
