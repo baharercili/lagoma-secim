@@ -164,6 +164,18 @@ const album=(()=>{
  stylingByCode.set("L8115",[21,"5 raf / Meşe",""]);
  stylingByCode.set("L8116",[21,"5 raf / Meşe",""]);
  for(const code of ["L2495","L2496","L2497"])stylingByCode.set(code,[33,"Meşe",""]);
+ stylingByCode.set("L8117",[1,"Ceviz",""]);
+ stylingByCode.set("L8118",[1,"Ceviz",""]);
+ stylingByCode.set("L8119",[1,"Ceviz",""]);
+ stylingByCode.set("L8120",[3,"Ceviz",""]);
+ stylingByCode.set("L8121",[3,"Ceviz",""]);
+ stylingByCode.set("L8122",[3,"Ceviz",""]);
+ stylingByCode.set("L8123",[4,"Ceviz",""]);
+ stylingByCode.set("L8124",[4,"Ceviz",""]);
+ stylingByCode.set("L8125",[4,"Ceviz",""]);
+ stylingByCode.set("L8126",[5,"Ceviz",""]);
+ stylingByCode.set("L8127",[5,"Ceviz",""]);
+ stylingByCode.set("L8128",[5,"Ceviz",""]);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
@@ -331,7 +343,7 @@ const album=(()=>{
    if(!x.hmSize&&coverPicker.eligible(x))el.append(coverPicker.button(x),bannerPicker.button(x));
    return el
   }
-  if(/^(?:L810[1-9]|L8110|L8111|L8112|L8113|L8114|L8115|L8116)$/.test(x.code)){el.className='localState';el.textContent='Yeni çekim · Seçimler ve notlar bu tarayıcıda saklanır.';return el}
+  if(/^L81(?:0[1-9]|1[0-9]|2[0-8])$/.test(x.code)){el.className='localState';el.textContent='Yeni çekim · Seçimler ve notlar bu tarayıcıda saklanır.';return el}
   if(x.webArchive){el.className='localState';el.textContent='Neva I'+' · Sitede var · Seçimler bu tarayıcıda saklanır.';return el}
   if(lgCollection.status(x))el.append(node('span','localState',lgCollection.status(x)));
   for(const [key,label] of [['var','Sitede var'],['yok','Yok'],['add','Eklensin']]){
