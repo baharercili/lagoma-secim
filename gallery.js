@@ -183,7 +183,7 @@ const album=(()=>{
   }
  }
  const blank={state:'',requested:false,version:0};
- const place=x=>(x.hmSize||x.webArchive)?{state:'var',requested:false,version:0}:places.get(keyOf(x))||blank;
+ const place=x=>(lgCollection.protectedPhoto(x.code)||x.webArchive)?{state:'var',requested:false,version:0}:places.get(keyOf(x))||blank;
  const node=(tag,cls,text)=>{
   const el=document.createElement(tag);el.className=cls;
   if(text)el.textContent=text;
@@ -209,7 +209,10 @@ const album=(()=>{
   if(!inspiration&&typeof infVotes!=='undefined')prepareTeams(pool,groups.rooms);
   return [...pool.values()]
  }
- const accepted=x=>choices(x.code).some(r=>r.choice==='k');
+ const accepted=x=>{
+  const rows=choices(x.code);
+  return rows.some(r=>r.choice==='k')||(lgCollection.protectedPhoto(x.code)&&!rows.some(r=>r.choice==='g'))
+ };
  function visible(x){
   if(stats(x).blocked||lgCollection.excluded.has(x.code))return false;
   if(revisionPage)return revisions.get(x).requested;
@@ -297,7 +300,13 @@ const album=(()=>{
  function siteActions(x){
   const p=place(x),code=keyOf(x),el=node('div','placement');
   el.setAttribute('role','group');el.setAttribute('aria-label',x.code+' · Site durumu');
-  if(x.hmSize||x.webArchive){el.className='localState';el.textContent=(x.hmSize?'Harmonia '+x.hmSize+' cm':'Neva I')+' · Sitede var · Seçimler bu tarayıcıda saklanır.';return el}
+  if(lgCollection.protectedPhoto(x.code)){
+   el.className='localState';
+   el.append(node('span','', (x.hmSize?'Harmonia '+x.hmSize+' cm · ':'')+'Kalsın · Webde korumalı'+(x.hmSize?' · Notlar bu tarayıcıda saklanır.':'')));
+   if(!x.hmSize&&coverPicker.eligible(x))el.append(coverPicker.button(x),bannerPicker.button(x));
+   return el
+  }
+  if(x.webArchive){el.className='localState';el.textContent='Neva I'+' · Sitede var · Seçimler bu tarayıcıda saklanır.';return el}
   if(lgCollection.status(x))el.append(node('span','localState',lgCollection.status(x)));
   for(const [key,label] of [['var','Sitede var'],['yok','Yok'],['add','Eklensin']]){
    if(key==='add'&&p.state!=='yok')continue;
@@ -416,6 +425,7 @@ const album=(()=>{
   finally{fetching=false;if(changed)repaint()}
  }
  async function savePlace(x,key){
+  if(lgCollection.protectedPhoto(x.code)||lgCollection.protectedPhoto(keyOf(x)))return;
   const code=keyOf(x),old=place(x);
   if(!ready||busy.has(code)||(key==='add'&&old.state!=='yok'))return;
   const state=key==='add'?'yok':old.state===key?'':key;
@@ -439,6 +449,7 @@ const album=(()=>{
   const b=$('syncRemoved69');if(!b||!ready)return;
   b.disabled=true;let done=0;
   try{for(const [code,ver]of Object.entries(productCards69.removed)){
+   if(lgCollection.protectedPhoto(code))continue;
    let old=places.get(code);if(!old||old.version!==ver||old.state!=='var'||old.requested)continue;
    const res=await fetch(api+'yayin',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',body:JSON.stringify({code,state:'yok',requested:false,version:ver}),signal:AbortSignal.timeout(12000)});
    if(!res.ok)throw Error();let row=await res.json();if(row.code!==code||row.state!=='yok'||row.version!==ver+1)throw Error();apply(row);done++;
@@ -448,7 +459,7 @@ const album=(()=>{
  }
  function removedControl69(){
   const b=$('syncRemoved69');if(!b||typeof productCards69==='undefined')return;
-  const n=Object.entries(productCards69.removed).filter(([c,v])=>{let x=places.get(c);return x?.version===v&&x.state==='var'&&!x.requested}).length;
+  const n=Object.entries(productCards69.removed).filter(([c,v])=>{if(lgCollection.protectedPhoto(c))return false;let x=places.get(c);return x?.version===v&&x.state==='var'&&!x.requested}).length;
   b.hidden=!ready||!n;if(!b.disabled)b.textContent='Yayından kaldırılan '+n+' kaydı “Yok” olarak eşitle';b.onclick=syncRemoved69
  }
  return {combine,visible,accepted,group,bySite,filter,searchRoom,face,count,summary,decorate,footer,modal,sync,siteActions,removedControl69}

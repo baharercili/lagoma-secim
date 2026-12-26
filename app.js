@@ -152,6 +152,7 @@ function noteStatus(){
 function save(code,choice,note,remember=true,wow=!!mine(code).wow){
  const before=mine(code);
  if(before.choice===choice&&before.note===note&&!!before.wow===wow)return;
+ if(lgCollection.protectedPhoto(code)&&choice!==before.choice&&choice!=='k'&&!window.confirm('Bu Harmonia sehpa fotoğrafı webde korunuyor. Galerideki kararını değiştirmek istiyor musun? Fotoğraf mağazada yayında kalır.'))return false;
  if(remember)historyStack.push({code,choice:before.choice,note:before.note,wow:!!before.wow});
  const row={choice,note,wow,version:Math.max(Date.now(),before.version+1),dirty:!lgCollection.localCode(code),local:lgCollection.localCode(code)};
  records.set(code,row);persist(code,row);syncStatus();send()
@@ -162,7 +163,7 @@ function choose(x,choice){
  if(dlg.open)revisions.close();
  const i=view.indexOf(x),me=mine(x.code);
  const note=dlg.open?$('note').value.trim():me.note;
- save(x.code,choice,note);
+ if(save(x.code,choice,note)===false)return;
  draw();
  if(dlg.open){
   if(!view.length)dlg.close();
@@ -456,7 +457,7 @@ $('big').ontouchend=e=>{
  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx>0?-1:1);
  touchStart=null
 };
-$('undo').onclick=()=>{const prev=historyStack.pop();if(!prev)return;save(prev.code,prev.choice,prev.note,false,prev.wow);draw()};
+$('undo').onclick=()=>{const prev=historyStack.at(-1);if(!prev||save(prev.code,prev.choice,prev.note,false,prev.wow)===false)return;historyStack.pop();draw()};
 const reset=()=>{shown=lucea?data.length:48;draw();window.scrollTo(0,0)};
 for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
 $('family').onchange=reset;$('model').onchange=reset;$('q').oninput=()=>{

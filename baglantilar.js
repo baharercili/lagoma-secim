@@ -5,6 +5,9 @@ const lgCollection=(()=>{
  const partIds={"L2222":["44840560197686","44840563343414","44840556232758"],"L2225":["44840558952502","41685206270006","44840562917430"],"L2228":["44840558723126","44840558493750"],"L2231":["46801656709174","46801697538102"],"L2234":["46801656709174","46801697538102"],"L2235":["46801656709174","46801697538102"],"L2239":["44840566980662","44840562556982"],"L2316":["44840566554678","44840566358070"],"L2436":["44840563507254","44840563408950"],"L2439":["44840557805622","44840562753590"],"L2442":["44840566554678","44840568356918"],"L2445":["44840557117494","44840563408950"],"L2448":["44840559444022","44840563343414","44840561377334"],"L2451":["44840558428214","44840556396598"],"L2454":["44840559673398","44840563343414","44840569176118"]};
  const singles={"L2254":"46801697538102","L2255":"46801697538102","L2256":"46801697538102","L2257":"46548583481398","L2258":"46548583481398","L2259":"46548583481398","L2260":"48243699974198","L2261":"48243699974198","L2262":"48243699974198","L2263":"47280874618934","L2264":"47280874618934","L2265":"47280874618934","L2266":"46502233407542","L2267":"46502233407542","L2268":"46502233407542"};
  const related={"L2443":["44840566554678"],"L2444":["44840568356918"],"L2446":["44840563408950"],"L2447":["44840557117494"],"L2449":["44840563343414","44840561377334"],"L2450":["44840559444022"],"L2452":["44840558428214"],"L2453":["44840556396598"],"L2455":["44840559673398"],"L2456":["44840569176118","44840563343414"]};
+ // Approved styling photos stay in the keep list even on a new device.
+ const protectedCodes=new Set([...rooms.map(r=>r.code),'L1970','L1899','L1960','L1992','L1946','L1913','L1939','L1947']);
+ const protectedPhoto=code=>protectedCodes.has(code);
  const byId=new Map(rooms.map(x=>[x.cover,x]));
  const reviewOnly=new Set(['L2236','L2237','L2238',...Array.from({length:13},(_,i)=>'L'+(2241+i))]);
  const excluded=new Set(['L2430','L2431','L2432','L2433','L2434','L2435']);
@@ -38,6 +41,7 @@ const lgCollection=(()=>{
   $('hmView').hidden=false;
  }
  function status(x){
+  if(protectedPhoto(x.code))return 'Webde korumalı';
   if(flags[x.code])return flags[x.code];
   if(reviewOnly.has(x.code))return 'Model veya renk kontrolü';
   return ''
@@ -84,5 +88,5 @@ const lgCollection=(()=>{
   $('localClose').onclick=()=>modal.close();
   render(part?Math.max(0,sets.findIndex(a=>a.r.v===part.v)):0,initial?.code)
  }
- return {start,append,extra,detailFiles,partIds,singles,contains,display,reviewOnly,excluded,status,localCode,matches,get noWow(){return noWow}}
+ return {start,append,extra,detailFiles,partIds,singles,contains,display,reviewOnly,excluded,status,localCode,protectedPhoto,matches,get noWow(){return noWow}}
 })();
