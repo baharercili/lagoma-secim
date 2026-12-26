@@ -296,8 +296,10 @@ function draw(){
  const q=fold($('q').value),f=$('family').value,model=$('model').value;
  const matches=x=>(!hasText||x.text)&&(!f||(x.family.includes(f)));
  const marked=new Set(data.filter(x=>revisions.get(x).realHome||homeAliases.has(x.code)).map(x=>x.copy||x.code));
- const base=data.filter(x=>(!library||wowPage||revisionPage||inspiration||lgCollection.matches(x))&&!marked.has(x.copy||x.code)&&(library?album.visible(x):!stats(x).blocked));
+ const visiblePhotos=data.filter(x=>(!library||wowPage||revisionPage||inspiration||lgCollection.matches(x))&&!marked.has(x.copy||x.code)&&(library?album.visible(x):!stats(x).blocked));
  const styleView=library&&!wowPage&&!revisionPage&&!inspiration;
+ const base=styleView&&lib.grouping==='solo'&&typeof productCards69!=='undefined'&&productCards69.soloView
+  ?visiblePhotos.map(productCards69.soloView):visiblePhotos;
  let shade='';
  if(styleView){
    const choices=$('styleShade'),prev=choices.value,opts=new Set();

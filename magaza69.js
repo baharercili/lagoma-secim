@@ -32,6 +32,34 @@ const productCards69=(()=>{
   x.title=r.name;x.family=[r.family];x.soloGroup='v/'+r.v;x.soloLabel=r.label||r.name;x.color=r.label;x.colors=r.colors;x.variant69=r.v;
   if(x.room){x.scene=x.scene||x.room;delete x.room}
  };
+ // Assign a solo view only for an exact product match. These three frames
+ // also show the edge or background of a second item in the team album.
+ const focusByCode={
+  L2441:['44840557805622','Füzyon cam ve ahşap birleşimi'],
+  L2449:['44840563343414','Kırmızı lamba ve hasır kapaklar'],
+  L2456:['44840569176118','Raf düzeni ve siyah dikmeler']
+ };
+ const soloViews=new WeakMap();
+ function soloView(x){
+  if(!x.isTeam||lgCollection.reviewOnly.has(x.code))return x;
+  if(soloViews.has(x))return soloViews.get(x);
+  const scene=x.setKey||x.teamScene;
+  const ids=sets[scene]?.[3]||lgCollection.partIds[scene]||x.variantIds||[];
+  const shown=ids.filter(v=>lgCollection.contains(x,v));
+  const focus=focusByCode[x.code];
+  const v=focus?.[0]||(ids.length>1&&shown.length===1?shown[0]:null);
+  const r=variants.get(v);
+  if(!r||!shown.includes(v))return x;
+  // Keep the photo code, original files and all review keys. Only the
+  // product view gets a different group, label and search text.
+  const item={...x,isTeam:false,title:r.name,family:[r.family],colors:r.colors,
+   color:r.label,soloLabel:r.label,soloGroup:'v/'+v,variant69:v,cover:v,
+   scene:x.room||x.scene,fromTeam:scene,desc:[r.label,focus?.[1]||x.desc].filter(Boolean).join(' · ')};
+  for(const k of ['setKey','room','teamScene','teamPath','variantIds','originalTitle'])delete item[k];
+  item.search=fold([item.title,item.desc,item.scene,item.code,v,'Takımdan tekil'].join(' '));
+  soloViews.set(x,item);
+  return item
+ }
  const control=()=>document.getElementById('coverage69');
  const color=(c)=>c.trim().replace(/^Koyu meşe$/i,'Koyu Meşe');
  function init(){
@@ -68,7 +96,12 @@ const productCards69=(()=>{
     const scene=k||x.room||x.code;
     add(bySet,scene,x);
     const ids=sets[scene]?.[3]||lgCollection.partIds[scene]||x.variantIds||[];
-    for(const v of ids)if(variants.has(v)&&lgCollection.contains(x,v))add(extras,v,x);
+    const solo=soloView(x);
+    if(solo!==x)add(owned,solo.variant69,solo);
+    for(const v of ids){
+     if(v===solo.variant69&&solo!==x)continue;
+     if(variants.has(v)&&lgCollection.contains(x,v))add(extras,v,x)
+    }
    }else if(x.variant69)add(owned,x.variant69,x);
    else review.push(x)
   }
@@ -174,5 +207,5 @@ const productCards69=(()=>{
   }
   for(const [code,[title,,,,,file]]of Object.entries(sets))if(file)ortak.track({code,src:cdn(file),ref69:true,catalog69:true,title})
  }
- return {registerAssets,init,groups,shades,details,open,attach,key,picked,removed,catalogName,cutIndex}
+ return {registerAssets,init,groups,shades,details,open,attach,soloView,key,picked,removed,catalogName,cutIndex}
 })();
