@@ -88,6 +88,11 @@ const album=(()=>{
  for(const code of ["L2295","L2296","L2297"])stylingByCode.set(code,[14,"Meşe",""]);
  for(const code of ["L2298","L2299","L2300"])stylingByCode.set(code,[14,"Ceviz",""]);
  for(const code of ["L2301","L2302","L2303"])stylingByCode.set(code,[14,"Ceviz",""]);
+ for(const code of ["L2304","L2305","L2306"])stylingByCode.set(code,[13,"Meşe",""]);
+ for(const code of ["L2307","L2308","L2309"])stylingByCode.set(code,[13,"Meşe",""]);
+ for(const code of ["L2310","L2311","L2312"])stylingByCode.set(code,[13,"Ceviz",""]);
+ for(const code of ["L2313","L2314","L2315"])stylingByCode.set(code,[13,"Ceviz",""]);
+ for(const code of ["L2316","L2317","L2318"])suitesByCode.set(code,{"id":"L2316","title":"Avina İkili Takım · Meşe","colors":["Meşe"],"family":["Avina"],"codes":["L2316","L2317","L2318"]});
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
