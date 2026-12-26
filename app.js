@@ -146,14 +146,14 @@ async function send(){
 }
 function noteStatus(){
  const r=mine(current.code);
- $('hint').textContent=r.dirty?(failed?'Gönderilemedi. Yeniden dene.':'Kaydediliyor…'):r.note?'Ortak kayıtta görünüyor.':'Notunu herkes görebilir. Kişisel bilgi yazma.';
+ $('hint').textContent=lgCollection.localCode(current.code)?'Karar ve notlar bu tarayıcıda saklanır.':r.dirty?(failed?'Gönderilemedi. Yeniden dene.':'Kaydediliyor…'):r.note?'Ortak kayıtta görünüyor.':'Notunu herkes görebilir. Kişisel bilgi yazma.';
  $('hint').classList.toggle('error',r.dirty&&failed)
 }
 function save(code,choice,note,remember=true,wow=!!mine(code).wow){
  const before=mine(code);
  if(before.choice===choice&&before.note===note&&!!before.wow===wow)return;
  if(remember)historyStack.push({code,choice:before.choice,note:before.note,wow:!!before.wow});
- const row={choice,note,wow,version:Math.max(Date.now(),before.version+1),dirty:true};
+ const row={choice,note,wow,version:Math.max(Date.now(),before.version+1),dirty:!lgCollection.localCode(code),local:lgCollection.localCode(code)};
  records.set(code,row);persist(code,row);syncStatus();send()
 }
 function choose(x,choice){
@@ -245,16 +245,16 @@ function key55(list){if(list.shop)return productCards69.key(list.shop);const x=l
 function sort55(list,ids,key){if(!Array.isArray(ids))return;const pos=new Map(ids.map((c,i)=>[c,i]));list.sort((a,b)=>(pos.get(key(a))??1e5)-(pos.get(key(b))??1e5))}
 function card55(list,all){
  const web=list.shop,key=key55(list),t=preview55[key],ui=(tag,css,txt)=>{const e=document.createElement(tag);e.className=css;if(txt)e.textContent=txt;return e},act=(txt,label,fn)=>{let b=ui('button','',txt);b.title=label;b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b};
- const extra=ui('div','extra69'),el=ui('article','product55'),big=act('','Görseli büyüt',()=>web?productCards69.open(cur,web):zoom(cur)),img=ui('img',''),row=ui('div','pname55'),cost=ui('div','pcost55'),strip=ui('div','strip55'),ctrl=ui('div','ctrl55'),link=ui('a','link55'),where=all.indexOf(list);
- let cur=web?(list.find(x=>x.code===productCards69.picked.get(key))||list.find(x=>x.code===fold($('q').value).toUpperCase())||list[0]):list.find(coverPicker.selected)||list.find(x=>x.code===order55[key]?.[0])||list.find(x=>x.code===t?.[3])||album.face(list);
+ const extra=ui('div','extra69'),el=ui('article','product55'),big=act('','Görseli büyüt',()=>web?productCards69.open(cur,web,list):zoom(cur)),img=ui('img',''),row=ui('div','pname55'),cost=ui('div','pcost55'),strip=ui('div','strip55'),ctrl=ui('div','ctrl55'),link=ui('a','link55'),where=all.indexOf(list);
+ let cur=web?(list.find(x=>x.code===productCards69.picked.get(key))||list.find(x=>x.code===fold($('q').value).toUpperCase())||list.find(coverPicker.selected)||list[0]):list.find(coverPicker.selected)||list.find(x=>x.code===order55[key]?.[0])||list.find(x=>x.code===t?.[3])||album.face(list);
  function paint(){
   const v=web?.v||id55[cur.code],p=price55[v],title=web?.name||t?.[2]||cur.title,price=web?.price||t?.[0]||p?.[0];
   if(cur.empty69){img.removeAttribute('src');img.hidden=true;big.textContent='Görsel eşleşmesi yok';big.disabled=true}else img.src=cur.src;img.alt=title;row.replaceChildren(ui('strong','',title),ui('span','',web?web.label:t?t[1]+' parça':cur.soloLabel||cur.color||''));cost.replaceChildren();
-  if(price){const money=x=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2,minimumFractionDigits:0}).format(x/100);cost.append(ui('b','',money(price*(price>=6000000 ? .6 : .7))),ui('s','',money(price)),ui('small','','Sepette %'+(price>=6000000?40:30)))}
+  if(price&&!web?.draft){const money=x=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2,minimumFractionDigits:0}).format(x/100);cost.append(ui('b','',money(price*(price>=6000000 ? .6 : .7))),ui('s','',money(price)),ui('small','','Sepette %'+(price>=6000000?40:30)))}
   if(web){
-   link.href='https://lagoma.com/products/'+web.handle+(web.v?'?variant='+web.v:'');
-   link.textContent=web.set?'Takım açık ↗':'Ürünü gör ↗';link.hidden=false;
-   productCards69.details(extra,web,cur,list.indexOf(cur),list.length)
+   if(web.handle)link.href='https://lagoma.com'+(web.handle.startsWith('/')?'':'/products/')+web.handle+(web.v?'?variant='+web.v:'');
+   link.textContent='Mağazada aç ↗';link.hidden=!web.handle;
+   productCards69.details(extra,web,cur,list.indexOf(cur),list.length,list)
   }else{const h=cur.teamPath;link.hidden=!h&&!p;if(!link.hidden){link.href='https://lagoma.com'+(h?(h.startsWith('/')?h:'/products/'+h):'/products/'+p[1]+'?variant='+v);link.textContent=(h?'Takımı':'Ürünü')+' gör ↗'}}
   for(const [j,b] of Array.from(strip.children).entries())b.setAttribute('aria-pressed',String(list[j]===cur))
  }
@@ -281,7 +281,7 @@ function draw(){
  const q=fold($('q').value),f=$('family').value,model=$('model').value;
  const matches=x=>(!hasText||x.text)&&(!f||(teams?x.series===f||x.palette===f:lucea?x.desc===f:x.family.includes(f)));
  const marked=new Set(data.filter(x=>revisions.get(x).realHome||homeAliases.has(x.code)).map(x=>x.copy||x.code));
- const base=data.filter(x=>!marked.has(x.copy||x.code)&&(library?album.visible(x):!stats(x).blocked));
+ const base=data.filter(x=>(!library||wowPage||revisionPage||inspiration||lgCollection.matches(x))&&!marked.has(x.copy||x.code)&&(library?album.visible(x):!stats(x).blocked));
  const styleView=library&&!wowPage&&!revisionPage&&!inspiration;
  let shade='';
  if(styleView){
@@ -319,7 +319,7 @@ function draw(){
   if(lists.banners)lists.banners=bannerPicker.list(lists.all);
   if(lists.covers)lists.covers=lists.all.filter(coverPicker.selected)
  }
- if(library&&!wowPage&&!revisionPage)album.summary(lib.grouping||q?lists[mode]:base,lib.grouping);
+ if(library&&!wowPage&&!revisionPage)album.summary(lists[mode],lib.grouping);
  const singleFrames58=styleView&&flat58;
  const grouped=library?album.group(lists[mode]):lists[mode].map(x=>[x]);
  if(styleView&&!['banners','covers'].includes(mode)){
@@ -364,7 +364,7 @@ function draw(){
   img.src=x.src;img.alt=lucea?x.title+' · '+x.desc:x.title;
   const photo=getPart('.photo');photo.onclick=()=>zoom(x);photo.setAttribute('aria-label',img.alt+' · '+x.code+' · Büyüt');
   getPart('.name').textContent=x.title;getPart('.caption span').textContent=x.desc;getPart('.caption span:last-child').textContent=x.code;
-  if(library){lib.card(el,x);album.decorate(el,x,list)}
+  if(library){lib.card(el,x);album.decorate(el,x,list);if(x.hmSize)el.classList.add("localOnly")}
   if(lucea){
    getPart('.name').textContent=x.model;
    if(coverPicker.eligible(x))getPart('.pick').after(bannerPicker.actions(x));
@@ -411,6 +411,7 @@ function zoom(x,focus=false,checked=false){
  if(auditPage)cutouts.detail(x);
  else{pick($('pick'),x);noteStatus();showOthers();wowCaption($('wowZoom'),x)}
  if(!dlg.open)dlg.showModal();
+ $('zoom').classList.toggle('localOnly',!!x.hmSize);
  revisions.open(x,focus==='mark');
  dlg.scrollTop=0;
  if(focus===true){$('note').focus();$('note').scrollIntoView({block:'center'})}
@@ -557,7 +558,7 @@ async function start(){
   $('summary').textContent='Instagram, ana sayfa ve blog için en çok WOW alan kareler önce gelir.';
   $('wowIntro').textContent='Styling ve Lucea ürün fotoğrafları burada birleşir. Yalnızca Gitsin oyu olanlar görünmez.';
  }
- if(library){lib.init();if(!inspiration&&!wowPage&&!revisionPage&&typeof productCards69!=='undefined')productCards69.init()}
+ if(library){lib.init();if(!inspiration&&!wowPage&&!revisionPage)lgCollection.start();if(!inspiration&&!wowPage&&!revisionPage&&typeof productCards69!=='undefined')productCards69.init()}
  for(const id of ['tools','modes','undo'])$(id).hidden=false;
  $('grid').setAttribute('aria-busy','true');
  revisions.init();

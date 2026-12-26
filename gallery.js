@@ -187,7 +187,7 @@ const album=(()=>{
  };
  function combine(styling,images,groups){
   const pool=new Map();
-  for(const x of styling)pool.set(x.code,{...x,fromStyle:true,kind:'photo'});
+  for(const x of (inspiration?styling:lgCollection.append(styling)))pool.set(x.code,{...x,fromStyle:true,kind:'photo'});
   for(const x of images){
    if(x.kind==='cutout')continue;
    if(!revisionPage&&x.kind!==(inspiration?'ref':'photo'))continue;
@@ -207,7 +207,7 @@ const album=(()=>{
  }
  const accepted=x=>choices(x.code).some(r=>r.choice==='k');
  function visible(x){
-  if(stats(x).blocked)return false;
+  if(stats(x).blocked||lgCollection.excluded.has(x.code))return false;
   if(revisionPage)return revisions.get(x).requested;
   return inspiration||x.fromStyle||!x.fromPrompt||accepted(x)
  }
@@ -293,6 +293,8 @@ const album=(()=>{
  function siteActions(x){
   const p=place(x),code=keyOf(x),el=node('div','placement');
   el.setAttribute('role','group');el.setAttribute('aria-label',x.code+' · Site durumu');
+  if(x.hmSize){el.className='localState';el.textContent='Harmonia '+x.hmSize+' cm · Seçimler bu tarayıcıda saklanır.';return el}
+  if(lgCollection.status(x))el.append(node('span','localState',lgCollection.status(x)));
   for(const [key,label] of [['var','Sitede var'],['yok','Yok'],['add','Eklensin']]){
    if(key==='add'&&p.state!=='yok')continue;
    const b=node('button',key,label);

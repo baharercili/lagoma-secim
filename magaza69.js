@@ -16,7 +16,19 @@ const productCards69=(()=>{
   }
  }
  const catalogName=v=>variants.get(v)?.name;
- const attach=x=>{const r=owner.get(x.code);if(!r||x.isTeam)return;
+ const attach=x=>{
+  if(x.isTeam||lgCollection.reviewOnly.has(x.code))return;
+  let r=owner.get(x.code);
+  if(!r&&x.fromStyle){
+   const id=x.soloGroup?.split('/')[1],v=variants.get(lgCollection.singles[x.code]||x.cover);
+   if(v&&x.family.includes(v.family)&&(!/^\d+$/.test(id)||v.id===id))r=v;
+   if(!r&&/^\d+$/.test(id)){
+    const options=[...variants.values()].filter(p=>p.id===id&&p.label===x.color);
+    if(options.length===1)r=options[0]
+   }
+  }
+  if(!r)return;
+  if(['42','43','44','45','46'].includes(r.id)&&!x.hmSize)x.tags=[...(x.tags||[]),'Harmonia sehpa',({'42':'100','43':'60','44':'80','45':'59','46':'64'})[r.id]+' cm'];
   x.title=r.name;x.family=[r.family];x.soloGroup='v/'+r.v;x.soloLabel=r.label||r.name;x.color=r.label;x.colors=r.colors;x.variant69=r.v;
   if(x.room){x.scene=x.scene||x.room;delete x.room}
  };
@@ -35,62 +47,103 @@ const productCards69=(()=>{
  const key=r=>r.set||'v/'+r.v;
  function groups(grouped,f,shade,q,marked){
   const sel=control(),rule=$('siteFilter').value,group=lib?.grouping||'';
-  const active=!!(view55&&mode==='all'&&['','solo','teams'].includes(group)&&['','var','teamOpen'].includes(rule)&&!hasText);
-  if(sel)sel.hidden=!active||group==='teams'||rule==='teamOpen';
+  const active=!!(view55&&['','solo','teams'].includes(group)&&!hasText);
+  if(sel)sel.hidden=!active||group==='teams'||rule.startsWith('team');
   if(!active)return;
   const coverType=sel&&!sel.hidden?sel.value:'';
-  const pool=new Map(data.map(x=>[x.code,x])),rows=[];
-  const valid=x=>x&&!marked.has(x.copy||x.code)&&!stats(x).blocked;
-  const frame=c=>{const x=pool.get(c);return valid(x)?x:null};
-  let zero=0;
-  const put=(r,styles,refs)=>{
-   if(!r.families.some(name=>!f||name===f)||shade&&!r.colors.some(c=>fold(color(c))===fold(shade)))return;
-   const tiles=styles.concat(refs);
-   if(q&&!fold([r.name,r.label,r.set,r.handle,r.v,...r.families,...tiles.map(i=>i.code)].join(' ')).includes(q)&&!styles.some(x=>x.search?.includes(q)))return;
-   if(!r.set&&!r.solo&&(!coverType||coverType==='eksik'))zero++;
-   if(coverType==='eksik'&&(r.set||r.solo)||coverType==='tekil'&&(r.set||!r.solo)||coverType==='yalniztakim'&&(r.set||r.solo||!styles.length))return;
-   if(!tiles.length)tiles.push({code:'bos-'+key(r),empty69:true,ref69:true,title:r.name,src:''});
-   tiles.shop=r;rows.push(tiles)
-  };
-  const cmp=new Intl.Collator('tr',{sensitivity:'base',numeric:true});
-  if(group!=='teams'&&rule!=='teamOpen')for(const r of [...variants.values()].sort((a,b)=>cmp.compare(a.name,b.name)||cmp.compare(a.label,b.label))){
-   let solo=r.codes.map(frame).filter(Boolean),extra=[...(members.get(r.v)||[])].map(frame).filter(Boolean);
-   const refs=(cut[r.v]||[]).map(([code,file])=>({code,src:cdn(file),ref69:true,title:r.name}));
-   const row={...r,solo:solo.length,families:[r.family],extra:extra.length};
-   const complete=solo.concat(refs,extra);
-   put(row,complete.filter(t=>!t.ref69),refs);
-   if(rows.at(-1)?.shop===row&&complete.length)rows.at(-1).splice(0,complete.length,...complete);
+  const visible=data.filter(x=>!marked.has(x.copy||x.code)&&album.visible(x)&&lgCollection.matches(x));
+  const rows=[];
+  const bySet=new Map(),owned=new Map(),extras=new Map();
+  const add=(map,k,x)=>{if(!map.has(k))map.set(k,new Map());map.get(k).set(x.code,x)};
+  const albumOf=(map,k)=>[...(map.get(k)?.values()||[])];
+  const inSet=new Map(Object.entries(sets).flatMap(([k,r])=>r[4].map(c=>[c,k])));
+  const filtered=mode!=='all'||!!rule;
+  const allow=x=>!filtered||((!rule||album.bySite([x]).length)&&(
+   mode==='all'||mode==='pending'&&!album.accepted(x)||mode==='keep'&&album.accepted(x)||mode==='reviewWow'&&stats(x).wows||
+   mode==='notes'&&revisions.notes(x).length||mode==='covers'&&coverPicker.selected(x)||mode==='banners'&&bannerPicker.list([x]).length));
+  const review=[];
+  for(const x of visible){
+   const k=inSet.get(x.code)||x.teamScene||x.setKey;
+   if(k||x.isTeam){
+    const scene=k||x.room||x.code;
+    add(bySet,scene,x);
+    const ids=sets[scene]?.[3]||lgCollection.partIds[scene]||x.variantIds||[];
+    for(const v of ids)if(variants.has(v)&&lgCollection.contains(x,v))add(extras,v,x);
+   }else if(x.variant69)add(owned,x.variant69,x);
+   else if(x.fromStyle||album.accepted(x))review.push(x)
   }
-  if(group!=='solo')for(const [set,[name,handle,price,ids,frames,original]]of Object.entries(sets)){
-   const parts=ids.map(i=>variants.get(i)).filter(Boolean),families=parts.map(r=>r.family),colors=parts.flatMap(r=>r.colors);
-   const styles=frames.map(frame).filter(Boolean);
-   if(original)styles.unshift({code:set,src:cdn(original),title:name,ref69:true,catalog69:true});
-   const refs=parts.flatMap(r=>(cut[r.v]||[]).slice(0,1).map(([code,file])=>({code,src:cdn(file),ref69:true,title:r.name})));
-   put({name,set,handle,price,parts,colors,families,label:ids.length+' parça'},styles,refs);
+  const cmp=new Intl.Collator('tr',{sensitivity:'base',numeric:true});
+  const order=(arr,original=[])=>arr.sort((a,b)=>Number(coverPicker.selected(b))-Number(coverPicker.selected(a))||
+   (newest76?rank76(b)-rank76(a):(original.includes(a.code)?original.indexOf(a.code):1e5)-(original.includes(b.code)?original.indexOf(b.code):1e5)));
+  const albums=new Map();let zero=0;
+  function put(r,tiles){
+   if(!r.families.some(name=>!f||name===f)||shade&&!r.colors.some(c=>fold(color(c))===fold(shade)))return;
+   if(q&&!fold([r.name,r.label,r.set,r.handle,r.v,...r.families,...(r.parts||[]).map(p=>p.name),...tiles.map(i=>i.code)].join(' ')).includes(q)&&!tiles.some(x=>x.search?.includes(q)))return;
+   if(!r.set&&!r.solo&&(!coverType||coverType==='eksik'))zero++;
+   if(coverType==='eksik'&&(r.set||r.solo)||coverType==='tekil'&&(r.set||!r.solo)||coverType==='yalniztakim'&&(r.set||r.solo||!r.extra))return;
+   if(!tiles.length){if(filtered||lgCollection.noWow||r.draft)return;tiles.push({code:'bos-'+key(r),empty69:true,ref69:true,title:r.name,src:''})}
+   tiles.shop=r;rows.push(tiles)
+  }
+  for(const r of [...variants.values()].sort((a,b)=>cmp.compare(a.name,b.name)||cmp.compare(a.label,b.label))){
+   const solo=order(albumOf(owned,r.v),r.codes),extra=order(albumOf(extras,r.v));
+   const refs=lgCollection.extra(r.v,r.name).concat((cut[r.v]||[]).map(([code,file])=>({code,src:cdn(file),ref69:true,title:r.name})));
+   const full=[...solo,...extra,...refs];
+   const item={...r,album:full,solo:solo.length,families:[r.family],extra:extra.length};
+   albums.set(r.v,item);
+   if(group==='teams'||rule.startsWith('team'))continue;
+   const visibleStyles=solo.concat(extra).filter(allow);
+   if((filtered||lgCollection.noWow)&&!visibleStyles.length)continue;
+   put(item,filtered?visibleStyles:full.slice())
+  }
+  if(group!=='solo'){
+   for(const [set,[name,handle,price,ids,frames,original]]of Object.entries(sets)){
+    const parts=ids.map(i=>albums.get(i)).filter(Boolean),families=parts.map(r=>r.family),colors=parts.flatMap(r=>r.colors);
+    const styles=order(albumOf(bySet,set),frames).filter(allow);
+    if(original&&!filtered)styles.unshift({code:set,src:cdn(original),title:name,ref69:true,catalog69:true});
+    if((filtered||lgCollection.noWow)&&!styles.length)continue;
+    const refs=filtered?[]:parts.flatMap(r=>r.album.filter(x=>x.ref69&&!x.studio).slice(0,1));
+    put({name,set,handle,price,parts,colors,families,label:ids.length+' parça'},styles.concat(refs))
+   }
+   for(const set of bySet.keys()){
+    if(sets[set])continue;
+    const styles=order(albumOf(bySet,set)).filter(allow);if(!styles.length)continue;
+    const x=styles[0],ids=lgCollection.partIds[set]||x.variantIds||[],parts=ids.map(v=>albums.get(v)).filter(Boolean);
+    const families=[...new Set(x.family.concat(parts.map(p=>p.family)))],colors=[...new Set([...(x.colors||[]),...parts.flatMap(p=>p.colors)])];
+    put({name:x.title,set,handle:x.teamPath||'',parts,colors,families,draft:true,label:(x.room||'Takım')+' · '+(parts.length?parts.length+' parça':'Varyant kontrolü')},styles)
+   }
+  }
+  if(group!=='teams'&&!rule.startsWith('team')&&!coverType){
+   for(const arr of album.group(review.filter(allow))){
+    const x=arr[0];put({name:x.title,v:'incele-'+x.code,families:x.family,colors:x.colors||[],label:'Varyant kontrolü',draft:true,solo:arr.length,extra:0},arr)
+   }
   }
   grouped.splice(0,grouped.length,...rows);
-  const n=rows.filter(r=>r.shop.set).length;
-  $('summary').textContent=[rows.length-n?(rows.length-n)+' varyant':'',n?n+' takım':'',zero&&(!coverType||coverType==='eksik')?zero+' varyantta tekil styling yok':''].filter(Boolean).join(' · ')||'0 kart';
+  const n=rows.filter(r=>r.shop.set).length,unverified=rows.filter(r=>!r.shop.set&&r.shop.draft).length;
+  $('summary').textContent=[rows.length-n-unverified?(rows.length-n-unverified)+' varyant':'',n?n+' takım':'',unverified?unverified+' kontrol kartı':'',zero&&(!coverType||coverType==='eksik')?zero+' varyantta tekil styling yok':''].filter(Boolean).join(' · ')||'0 kart';
  }
- function details(box,r,x,index,total){
+ function details(box,r,x,index,total,list){
   box.replaceChildren();
   function add(tag,text,cls){let e=document.createElement(tag);e.textContent=text;e.className=cls||'';box.append(e);return e}
-  const team=r.set,associated=!team&&members.get(r.v)?.has(x.code);
-  const desc=x.empty69?'Görsel eşleşmesi yok':x.catalog69?'Takım kapağı':x.ref69?'Dekupe':associated?'Takımda':team?'Takım':'Tekil';
+  const team=r.set,associated=!team&&x.isTeam;
+  const desc=x.empty69?'Görsel eşleşmesi yok':x.studio?'Stüdyo':x.catalog69?'Takım kapağı':x.ref69?'Dekupe':associated?'Takımda':team?'Takım':'Tekil';
   if(!team)add('div',r.solo+' tekil · '+r.extra+' takım karesi','quantity69'+(r.solo?'':' gap69'));
   if(!x.empty69)add('div',desc+' · '+x.code+' · '+(index+1)+' / '+total,'meta69');
+  const hint=lgCollection.status(x);if(hint)add('div',hint,'localState');
+  if(!x.empty69){
+   const a=add('button',team?'Takımı ve parçaları incele':'Tüm görselleri incele','insideLink primary');
+   a.type='button';a.onclick=()=>lgCollection.display(r,list,x);
+   for(const p of r.parts||[]){
+    const b=add('button',p.name+' · '+p.label+' ('+p.album.length+')','insideLink');
+    b.type='button';b.onclick=()=>lgCollection.display(r,list,null,p)
+   }
+  }
   if(!x.ref69){
    const choice=add('div','','pick');pick(choice,x);
-   if(album.siteActions)box.append(album.siteActions(team?{...x,teamScene:r.set,teamPath:r.handle}:x))
-  }else if(!x.empty69&&!x.catalog69){
-   const a=add('a','Dekupe kaydını aç ↗','deep69');a.href='./?sekme=dekupe&kod='+x.code;a.target='_blank';a.rel='noopener';
-  }
-  if(team){
-   const foldout=add('details','','parts69');const heading=document.createElement('summary');heading.textContent='Takımın parçaları';foldout.append(heading);
-   for(const p of r.parts){const l=document.createElement('a');l.textContent=p.name+' · '+p.label;l.href='https://lagoma.com/products/'+p.handle+'?variant='+p.v;l.rel='noopener';l.target='_blank';foldout.append(l)}
+   const w=document.createElement('button');w.type='button';w.className='cardWow';w.textContent='✦ WOW';w.setAttribute('aria-pressed',String(!!mine(x.code).wow));w.onclick=()=>toggleWow(x);choice.append(w);
+   if(album.siteActions)box.append(album.siteActions(team&&!r.draft?{...x,teamScene:r.set,teamPath:r.handle}:x))
   }
  }
- function open(x,r){if(!x.ref69)zoom(x);else if(!x.empty69){const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=x.catalog69?x.src.split('?')[0]:'./?sekme=dekupe&kod='+x.code;a.click()}}
+ function open(x,r,list){if(!x.empty69)lgCollection.display(r,list,x)}
  function cutIndex(){
   const lookup=new Map();
   for(const [v,files] of Object.entries(cut)){

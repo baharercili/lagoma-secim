@@ -14,12 +14,14 @@
 <script src="./kapak.js?v=ev48" defer></script>
 <script src="./banner.js?v=32" defer></script>
 <script src="./inf-choices.js?v=ev46" defer></script>
-<script src="./magaza69.js?v=70" defer></script>
-<script src="./gallery.js?v=flowL2291" defer></script>
-<script src="./download.js?v=32" defer></script>
+<link rel="stylesheet" href="./parcalar.css?v=hm90a">
+<script src="./baglantilar.js?v=hm90a" defer></script>
+<script src="./magaza69.js?v=hm90a" defer></script>
+<script src="./gallery.js?v=hm90a" defer></script>
+<script src="./download.js?v=hm90a" defer></script>
 <script src="./revision.js?v=ev46" defer></script>
 <script src="./audit.js?v=ev70" defer></script>
-<script src="./app.js?v=editions2273" defer></script>
+<script src="./app.js?v=hm90a" defer></script>
 <style>
 #coverage69[hidden],#syncRemoved69[hidden]{display:none!important}
 #syncRemoved69{padding:10px 14px;border-radius:7px;background:#285644;color:#fff}
@@ -61,9 +63,9 @@
     <a id="katalog" href="./?v=33&amp;sekme=lucea&amp;galeri=katalog">Renk ve model kataloğu <span>86</span></a>
     <a id="takimlar" href="./?v=33&amp;sekme=lucea&amp;galeri=takimlar">Takımlar <span>68</span></a>
    </nav>
-   <p id="summary">Mekân fotoğrafları</p>
+   <a hidden id="hmView" href="./?v=hm90a&amp;grup=tekil&amp;koleksiyon=Harmonia&amp;ara=Harmonia%20sehpa&amp;gorunum=grupsuz">Harmonia sehpalar · Tekil çekimler</a><p id="summary">Mekân fotoğrafları</p>
    <p id="wowIntro">Instagram, ana sayfa ve blog için öne çıkan kareleri <strong>✦ WOW</strong> ile işaretle.</p>
-   <p>Kararlar, işaretler ve notlar bağlantıyı açan herkese görünür.</p>
+   <p>Ortak seçimler bağlantıyı açan herkese görünür. Harmonia L8001–L8090 seçimleri bu tarayıcıda saklanır.</p>
   </div>
  </div>
  <div class="styleMenu wrap"><div id="stylingTypes" class="wrap" role="group" aria-label="Styling türü" hidden>
@@ -75,6 +77,7 @@
  <header hidden id="tools"><div class="wrap controls">
   <div id="modes" class="pair" hidden><button id="pending" aria-pressed="true">Bekleyen</button><button id="keep" aria-pressed="false">Kalsın</button><button id="reviewWow" aria-pressed="false" hidden>WOW</button><button id="homes" hidden aria-pressed="false">Gerçek ev</button><button id="covers" aria-pressed="false" hidden>Kapaklar</button><button id="banners" aria-pressed="false" hidden>Bannerlar</button></div>
   <div id="auditModes" class="pair" role="group" aria-label="Denetim durumu" hidden></div>
+  <button type="button" id="noWow" aria-pressed="false" hidden>WOW hariç</button>
   <select id="family" aria-label="Koleksiyon"><option value="">Tüm koleksiyonlar</option></select>
   <select id="model" aria-label="Lucea modeli" hidden><option value="">Tüm modeller</option></select>
   <input type="search" id="q" placeholder="Ürün, renk veya kod" aria-label="Ürün, renk veya kod">
@@ -88,7 +91,7 @@
   <button id="withText" aria-pressed="false" hidden>Promptlu</button>
   <button id="all" aria-pressed="false">Tümü</button><button id="notes" aria-pressed="false">Notlar</button><button id="undo" hidden disabled>Geri al</button>
  </div></header>
- <main class="wrap"><p class="warning" id="bannerWarning" role="status"></p><p class="warning" id="coverWarning" role="status"></p><p hidden id="syncPlace" role="status"></p><p class="warning" id="revAlert" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><button type="button" hidden id="syncRemoved69"></button><div id="cardHelp55" hidden>Kartlarda mağazaya bağlı renkler, tekil kareler, takım fotoğrafları ve eşleşen dekupeler yer alır. Sıralamayı sürükleyerek veya oklarla değiştir. Düzen bu tarayıcıda saklanır. <button id="clear55" type="button">Sıralamayı sıfırla</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
+ <main class="wrap"><p class="warning" id="bannerWarning" role="status"></p><p class="warning" id="coverWarning" role="status"></p><p hidden id="syncPlace" role="status"></p><p class="warning" id="revAlert" role="status"></p><div id="alert" role="status" hidden><span id="failure"></span><button id="retry">Yeniden dene</button></div><button type="button" hidden id="syncRemoved69"></button><div id="cardHelp55" hidden>Takımın fotoğrafına veya parça adına dokunarak ilgili görselleri burada inceleyebilirsin. Mağazaya yalnızca “Mağazada aç” bağlantısıyla geçersin. Sıralamayı sürükleyerek veya oklarla değiştir. Düzen bu tarayıcıda saklanır. <button id="clear55" type="button">Sıralamayı sıfırla</button></div><div id="grid"></div><p hidden id="empty">Bu seçimde başka fotoğraf kalmadı.</p></main>
  <footer><button id="more" hidden>Daha fazla göster</button></footer>
  <dialog id="zoom" aria-labelledby="label">
   <div class="nav"><button id="prev" aria-label="Önceki">←</button><span id="pos"></span><button id="next" aria-label="Sonraki">→</button><button class="wow" id="wowZoom" aria-pressed="false" aria-keyshortcuts="W"><span aria-hidden="true">✦</span> WOW <span class="wowCount"></span></button><button id="close" aria-label="Kapat">✕</button></div>
@@ -173,6 +176,12 @@
    <button type="submit" id="bannerSave" class="main">Kaydet</button>
   </div>
  </form>
+</dialog>
+<dialog id="localGallery" aria-labelledby="localName">
+<header><div><strong id="localName"></strong><div id="localLabel"></div></div><button type="button" id="localClose" aria-label="Kapat">Kapat ×</button></header>
+<nav id="localNav" aria-label="Takım ve parçaları"></nav>
+<div class="stage"><button id="localLeft" aria-label="Önceki görsel">‹</button><img id="localPhoto" alt=""><button id="localRight" aria-label="Sonraki görsel">›</button></div>
+<div id="localInfo" aria-live="polite"></div><div id="localStrip"></div>
 </dialog>
 <template id="card"><article>
  <div class="frame">
