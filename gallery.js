@@ -150,6 +150,12 @@ const album=(()=>{
  for(const code of ["L2472","L2473","L2474"])stylingByCode.set(code,[33,"Siyah Meşe",""]);
  for(const code of ["L2475"])stylingByCode.set(code,[19,"5 raf / Meşe",""]);
  for(const code of ["L2156","L2157","L2476"])suitesByCode.set(code,{"id":"L2156","title":"Amora Üçlü Takım · Meşe / İnci Beyazı / Zeytin Yeşili","colors":["Meşe","İnci Beyazı","Zeytin Yeşili"],"family":["Amora"],"codes":["L2156","L2157","L2476"]});
+ for(const code of ["L2477","L2478","L2479"])stylingByCode.set(code,[34,"Meşe",""]);
+ for(const code of ["L2480","L2481","L2482"])stylingByCode.set(code,[34,"Ceviz",""]);
+ for(const code of ["L2483","L2484","L2485"])stylingByCode.set(code,[35,"Meşe",""]);
+ for(const code of ["L2486","L2487","L2488"])stylingByCode.set(code,[35,"Ceviz",""]);
+ for(const code of ["L2489","L2490","L2491"])stylingByCode.set(code,[35,"Siyah Meşe",""]);
+ for(const code of ["L2492","L2493","L2494"])stylingByCode.set(code,[33,"Ceviz",""]);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
