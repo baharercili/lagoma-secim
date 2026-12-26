@@ -135,6 +135,8 @@ const album=(()=>{
  for(const code of ["L2436","L2437","L2438"])suitesByCode.set(code,{"id":"L2436","title":"Addis Orta Sehpa + Rattan TV Sehpası · Ceviz","colors":["Ceviz"],"family":["Addis","Rattan"],"codes":["L2436","L2437","L2438"]});
  for(const code of ["L2439","L2440","L2441"])suitesByCode.set(code,{"id":"L2439","title":"Tigris Orta Sehpa + Cosmos TV Sehpası · Bronz Füzyon Cam / Ceviz","colors":["Bronz Füzyon Cam","Ceviz"],"family":["Tigris","Cosmos"],"codes":["L2439","L2440","L2441"]});
  for(const code of ["L2442","L2443","L2444"])suitesByCode.set(code,{"id":"L2442","title":"Avina Orta Sehpa + Harmonia Raflı TV Sehpası · Meşe","colors":["Meşe"],"family":["Avina","Harmonia"],"codes":["L2442","L2443","L2444"]});
+ for(const code of ["L2445","L2446","L2447"])suitesByCode.set(code,{"id":"L2445","title":"Vista Üçgen Orta Sehpa + Rattan TV Sehpası · Siyah Füzyon Cam / Ceviz","colors":["Siyah Füzyon Cam","Ceviz"],"family":["Vista","Rattan"],"codes":["L2445","L2446","L2447"]});
+ for(const code of ["L2448","L2449","L2450"])suitesByCode.set(code,{"id":"L2448","title":"Focus Masa + Rattan Konsol + Cosmos Kitaplık · Kahverengi Meşe / Ceviz / Ceviz","colors":["Kahverengi Meşe","Ceviz","Ceviz"],"family":["Focus","Rattan","Cosmos"],"codes":["L2448","L2449","L2450"]});
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
