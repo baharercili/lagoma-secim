@@ -75,6 +75,8 @@ const album=(()=>{
   for(const code of codes)suitesByCode.set(code,{id,title,colors,family,codes})
  }
  for(const [id,[title,colors,family,codes]] of Object.entries({"L2222":["Andora Masa + Rattan Konsol + Rattan Kitaplık Set 06",["Ceviz"],["Andora","Rattan"],["L2222","L2223","L2224"]],"L2225":["Helsinki Masa + Harmonia Raflı Konsol + Cosmos Kitaplık",["Meşe"],["Helsinki","Harmonia","Cosmos"],["L2225","L2226","L2227"]],"L2228":["Lirya Orta Sehpa + Lirya Yan Sehpa · Kahverengi Meşe",["Kahverengi Meşe"],["Lirya"],["L2228","L2229","L2230"]],"L2231":["Lirya Orta Sehpa + Lirya Yan Sehpa · Meşe",["Meşe"],["Lirya"],["L2231","L2232","L2233"]]}))for(const code of codes)suitesByCode.set(code,{id,title,colors,family,codes});
+ for(const [id,[title,colors,family,codes]] of Object.entries({"L2234":["Lirya İkili Takım · Meşe",["Meşe"],["Lirya"],["L2234"]],"L2235":["Lirya İkili Takım · Meşe",["Meşe"],["Lirya"],["L2235","L2240"]],"L2236":["Atlas İkili Takım · Koyu meşe",["Koyu meşe"],["Atlas"],["L2236","L2237"]],"L2238":["Mercan İkili Takım · Koyu meşe",["Koyu meşe"],["Mercan"],["L2238"]],"L2239":["Mercan İkili Takım · Meşe",["Meşe"],["Mercan"],["L2239"]]}))for(const code of codes)suitesByCode.set(code,{id,title,colors,family,codes});
+ for(const [code,row] of Object.entries({"L2254":[52,"Meşe",""],"L2255":[52,"Meşe",""],"L2256":[52,"Meşe",""],"L2257":[36,"Bordo Mat Lake",""],"L2258":[36,"Bordo Mat Lake",""],"L2259":[36,"Bordo Mat Lake",""]}))stylingByCode.set(code,row);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
