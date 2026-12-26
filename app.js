@@ -208,31 +208,35 @@ let flat58=params.get('gorunum')==='grupsuz';
 let order55={},drag55,view55=params.get('gorunum')==='kart';
 try{order55=JSON.parse(localStorage.getItem(storage55)||'{}')||{}}catch{}
 function save55(){try{localStorage.setItem(storage55,JSON.stringify(order55))}catch{alert('Bu cihazda sıralama kaydedilemedi.')}}
-function key55(list){const x=list[0];return x.setKey||x.soloGroup||x.room||x.code}
+function key55(list){if(list.shop)return productCards69.key(list.shop);const x=list[0];return x.setKey||x.soloGroup||x.room||x.code}
 function sort55(list,ids,key){if(!Array.isArray(ids))return;const pos=new Map(ids.map((c,i)=>[c,i]));list.sort((a,b)=>(pos.get(key(a))??1e5)-(pos.get(key(b))??1e5))}
 function card55(list,all){
- const key=key55(list),t=preview55[key],ui=(tag,css,txt)=>{const e=document.createElement(tag);e.className=css;if(txt)e.textContent=txt;return e},act=(txt,label,fn)=>{let b=ui('button','',txt);b.title=label;b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b};
- const el=ui('article','product55'),big=act('','Görseli büyüt',()=>zoom(cur)),img=ui('img',''),row=ui('div','pname55'),cost=ui('div','pcost55'),strip=ui('div','strip55'),ctrl=ui('div','ctrl55'),link=ui('a','link55'),where=all.indexOf(list);
- let cur=list.find(coverPicker.selected)||list.find(x=>x.code===order55[key]?.[0])||list.find(x=>x.code===t?.[3])||album.face(list);
+ const web=list.shop,key=key55(list),t=preview55[key],ui=(tag,css,txt)=>{const e=document.createElement(tag);e.className=css;if(txt)e.textContent=txt;return e},act=(txt,label,fn)=>{let b=ui('button','',txt);b.title=label;b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b};
+ const extra=ui('div','extra69'),el=ui('article','product55'),big=act('','Görseli büyüt',()=>web?productCards69.open(cur,web):zoom(cur)),img=ui('img',''),row=ui('div','pname55'),cost=ui('div','pcost55'),strip=ui('div','strip55'),ctrl=ui('div','ctrl55'),link=ui('a','link55'),where=all.indexOf(list);
+ let cur=web?(list.find(x=>x.code===productCards69.picked.get(key))||list.find(x=>x.code===fold($('q').value).toUpperCase())||list[0]):list.find(coverPicker.selected)||list.find(x=>x.code===order55[key]?.[0])||list.find(x=>x.code===t?.[3])||album.face(list);
  function paint(){
-  const v=id55[cur.code],p=price55[v],title=t?.[2]||cur.title,price=t?.[0]||p?.[0];
-  img.src=cur.src;img.alt=title;row.replaceChildren(ui('strong','',title),ui('span','',t?t[1]+' parça':cur.soloLabel||cur.color||''));cost.replaceChildren();
+  const v=web?.v||id55[cur.code],p=price55[v],title=web?.name||t?.[2]||cur.title,price=web?.price||t?.[0]||p?.[0];
+  if(cur.empty69){img.removeAttribute('src');img.hidden=true;big.textContent='Görsel eşleşmesi yok';big.disabled=true}else img.src=cur.src;img.alt=title;row.replaceChildren(ui('strong','',title),ui('span','',web?web.label:t?t[1]+' parça':cur.soloLabel||cur.color||''));cost.replaceChildren();
   if(price){const money=x=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2,minimumFractionDigits:0}).format(x/100);cost.append(ui('b','',money(price*(price>=6000000 ? .6 : .7))),ui('s','',money(price)),ui('small','','Sepette %'+(price>=6000000?40:30)))}
-  const h=cur.teamPath;link.hidden=!h&&!p;if(!link.hidden){link.href='https://lagoma.com'+(h?(h.startsWith('/')?h:'/products/'+h):'/products/'+p[1]+'?variant='+v);link.textContent=(h?'Takımı':'Ürünü')+' gör ↗'}
+  if(web){
+   link.href='https://lagoma.com/products/'+web.handle+(web.v?'?variant='+web.v:'');
+   link.textContent=web.set?'Takım açık ↗':'Ürünü gör ↗';link.hidden=false;
+   productCards69.details(extra,web,cur,list.indexOf(cur),list.length)
+  }else{const h=cur.teamPath;link.hidden=!h&&!p;if(!link.hidden){link.href='https://lagoma.com'+(h?(h.startsWith('/')?h:'/products/'+h):'/products/'+p[1]+'?variant='+v);link.textContent=(h?'Takımı':'Ürünü')+' gör ↗'}}
   for(const [j,b] of Array.from(strip.children).entries())b.setAttribute('aria-pressed',String(list[j]===cur))
  }
- function move(src,dst,photos=false){const a=photos?list:all;if(src===dst||src<0||dst<0||dst>=a.length)return;const focus=photos?el:all[src];const ids=a.map(photos?x=>x.code:key55);const [id]=ids.splice(src,1);ids.splice(dst,0,id);const k=photos?key:'cards';const visible=new Set(ids);let old=(order55[k]||[]).filter(v=>!visible.has(v));order55[k]=ids.concat(old);save55();draw();const dest=Array.from($('grid').children).find(x=>x.dataset.orderKey===key55(photos?list:focus));dest?.scrollIntoView({block:'nearest'})}
+ function move(src,dst,photos=false){const a=photos?list:all;if(src===dst||src<0||dst<0||dst>=a.length)return;const focus=photos?el:all[src];const ids=a.map(photos?x=>x.code:key55);const [id]=ids.splice(src,1);ids.splice(dst,0,id);const k=photos?key:'cards';if(photos&&web)productCards69.picked.set(key,id);const visible=new Set(ids);let old=(order55[k]||[]).filter(v=>!visible.has(v));order55[k]=ids.concat(old);save55();draw();const dest=Array.from($('grid').children).find(x=>x.dataset.orderKey===key55(photos?list:focus));dest?.scrollIntoView({block:'nearest'})}
  function drag(e,i,photos){e.draggable=true;e.ondragstart=ev=>{ev.stopPropagation();drag55={i,k:photos?key:'cards'};ev.dataTransfer.setData('text/plain',String(i))};e.ondragover=ev=>{if(drag55?.k===(photos?key:'cards')){ev.preventDefault();ev.stopPropagation()}};e.ondrop=ev=>{if(!drag55||drag55.k!==(photos?key:'cards'))return;ev.preventDefault();ev.stopPropagation();move(drag55.i,i,photos);drag55=null};e.ondragend=()=>{drag55=null}}
  el.dataset.orderKey=key;big.className='big55';img.loading='lazy';img.draggable=false;big.append(img);drag(el,where,false);
- if(list.length>1)for(const [j,x]of list.entries()){const b=act('',x.code,()=>{cur=x;paint()}),im=ui('img','');im.src=x.src;im.alt=x.code;im.draggable=false;im.loading='lazy';b.append(im);drag(b,j,true);strip.append(b)}
+ if(list.length>1)for(const [j,x]of list.entries()){const b=act('',x.code,()=>{cur=x;if(web)productCards69.picked.set(key,x.code);paint()}),im=ui('img','');im.src=x.src;im.alt=x.code;im.draggable=false;im.loading='lazy';b.append(im);drag(b,j,true);strip.append(b)}
  ctrl.append(act('←','Kartı öne taşı',()=>move(where,where-1)),ui('span','',(where+1)+' / '+all.length),act('→','Kartı geriye taşı',()=>move(where,where+1)));
  if(list.length>1)ctrl.append(act('‹ Fotoğraf','Fotoğrafı öne taşı',()=>move(list.indexOf(cur),list.indexOf(cur)-1,true)),act('Fotoğraf ›','Fotoğrafı geriye taşı',()=>move(list.indexOf(cur),list.indexOf(cur)+1,true)));
- link.target='_blank';link.rel='noopener';el.append(big,row,cost,strip,ctrl,link);paint();return el
+ link.target='_blank';link.rel='noopener';el.append(big,row,cost,strip,ctrl,link);if(web)el.append(extra);paint();return el
 }
 function previewMode55(grouped,enabled){
  const picker=$('cardView55'),on=view55&&enabled,help=$('cardHelp55');if(!picker)return false;picker.hidden=!enabled;picker.value=flat58?'grupsuz':view55?'kart':'secim';help.hidden=!on;$('grid').classList.toggle('preview55',on);
  picker.onchange=()=>{flat58=picker.value==='grupsuz';view55=picker.value==='kart';shown=48;const u=new URL(location.href);if(view55||flat58)u.searchParams.set('gorunum',picker.value);else u.searchParams.delete('gorunum');history.replaceState(history.state,'',u);draw()};
- $('clear55').onclick=()=>{order55={};save55();draw()};
+ $('clear55').onclick=()=>{order55={};if(typeof productCards69!=='undefined')productCards69.picked.clear();save55();draw()};
  if(on){sort55(grouped,order55.cards,key55);for(const list of grouped)sort55(list,order55[key55(list)],x=>x.code)}
  return on
 }
@@ -250,7 +254,7 @@ function draw(){
  if(styleView){
    const choices=$('styleShade'),prev=choices.value,opts=new Set();
    for(const x of base)if((!f||x.family.includes(f))&&(!lib.grouping||!['solo','teams'].includes(lib.grouping)||x.isTeam===(lib.grouping==='teams')))for(const c of x.colors||[])opts.add(c);
-   const labels=[...opts].sort((a,b)=>a.localeCompare(b,'tr'));
+   if(view55&&typeof productCards69!=='undefined')productCards69.shades(opts,f);const labels=[...opts].sort((a,b)=>a.localeCompare(b,'tr'));
    if(choices.dataset.options!==labels.join('|')){
     choices.replaceChildren(new Option('Tüm renkler',''),...labels.map(x=>new Option(x,x)));
     choices.dataset.options=labels.join('|');
@@ -298,10 +302,12 @@ function draw(){
   grouped.splice(0,grouped.length,...frames);
   $('summary').textContent=frames.length+' fotoğraf · Grupsuz';
  }
+ if($('coverage69'))$('coverage69').hidden=true;
+ if(styleView&&typeof productCards69!=='undefined'){album.removedControl69?.();productCards69.groups(grouped,f,shade,q,marked)}
  const limit=styleView&&!singleFrames58?grouped.length:shown;
  const asCards55=previewMode55(grouped,styleView);
- if(styleView)for(const list of grouped)list.sort((a,b)=>(Number(coverPicker.selected(b))-Number(coverPicker.selected(a)))||(coverPicker.selected(a)&&coverPicker.selected(b)?Number(b.code==='L2199')-Number(a.code==='L2199'):0));
- view=grouped.flat();
+ if(styleView&&!asCards55)for(const list of grouped)list.sort((a,b)=>(Number(coverPicker.selected(b))-Number(coverPicker.selected(a)))||(coverPicker.selected(a)&&coverPicker.selected(b)?Number(b.code==='L2199')-Number(a.code==='L2199'):0));
+ view=grouped.flat().filter(x=>!x.ref69);if(asCards55)view=[...new Set(view)];
  for(const k of modes){
   $(k).setAttribute('aria-pressed',String(k===mode));
   const modeName=({covers:'Kapaklar',banners:'Bannerlar',homes:'Gerçek ev',pending:wowPage?'Benimkiler':'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar',reviewWow:'✦ WOW'})[k];
@@ -318,7 +324,7 @@ function draw(){
  const cards=document.createDocumentFragment();
  for(const code in wowButtons)delete wowButtons[code];
  for(const list of grouped.slice(0,limit)){
-  const x=library&&!singleFrames58?album.face(list):list[0];
+  const x=library&&!singleFrames58&&!list.shop?album.face(list):list[0];
   if(asCards55){cards.append(card55(list,grouped));continue}
   const el=$('card').content.firstElementChild.cloneNode(true),getPart=s=>el.querySelector(s),img=getPart('img');
   img.src=x.src;img.alt=lucea?x.title+' · '+x.desc:x.title;
@@ -351,7 +357,7 @@ function draw(){
  if(mode==='banners'&&!view.length)$('empty').textContent=bannerPicker.ready()?'Bu görünümde banner yok. Fotoğrafın altındaki “Banner” düğmesiyle ekleyebilirsin.':'Bannerlar yükleniyor…';
  else if(mode==='covers'&&!view.length)$('empty').textContent=coverPicker.ready()?'Bu görünümde seçilmiş kapak yok. Fotoğrafın altındaki “Kapak yap” düğmesini kullanabilirsin.':'Kapaklar yükleniyor…';
  else if(lucea)$('empty').textContent='Bu filtrelere uygun kayıt bulunamadı.';
- $('empty').hidden=view.length>0;$('more').hidden=grouped.length<=limit
+ $('empty').hidden=grouped.length>0;$('more').hidden=grouped.length<=limit
 }
 function showOthers(){
  const box=$('others');box.replaceChildren();
@@ -515,7 +521,7 @@ async function start(){
   $('summary').textContent='Instagram, ana sayfa ve blog için en çok WOW alan kareler önce gelir.';
   $('wowIntro').textContent='Styling ve Lucea ürün fotoğrafları burada birleşir. Yalnızca Gitsin oyu olanlar görünmez.';
  }
- if(library)lib.init();
+ if(library){lib.init();if(!inspiration&&!wowPage&&!revisionPage&&typeof productCards69!=='undefined')productCards69.init()}
  for(const id of ['tools','modes','undo'])$(id).hidden=false;
  $('grid').setAttribute('aria-busy','true');
  revisions.init();
