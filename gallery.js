@@ -132,6 +132,8 @@ const album=(()=>{
  for(const code of ["L2427","L2428","L2429"])stylingByCode.set(code,[19,"5 raf / Meşe",""]);
  for(const code of ["L2430","L2431","L2432"])stylingByCode.set(code,[79,"Ceviz",""]);
  for(const code of ["L2433","L2434","L2435"])stylingByCode.set(code,[34,"Siyah Meşe",""]);
+ for(const code of ["L2436","L2437","L2438"])suitesByCode.set(code,{"id":"L2436","title":"Addis Orta Sehpa + Rattan TV Sehpası · Ceviz","colors":["Ceviz"],"family":["Addis","Rattan"],"codes":["L2436","L2437","L2438"]});
+ for(const code of ["L2439","L2440","L2441"])suitesByCode.set(code,{"id":"L2439","title":"Tigris Orta Sehpa + Cosmos TV Sehpası · Bronz Füzyon Cam / Ceviz","colors":["Bronz Füzyon Cam","Ceviz"],"family":["Tigris","Cosmos"],"codes":["L2439","L2440","L2441"]});
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
