@@ -249,6 +249,11 @@ const album=(()=>{
  for(const code of ["L2651","L2652","L2653"])stylingByCode.set(code,[44,"Meşe / Siyah Meşe / Siyah",""]);
  for(const code of ["L2654","L2655","L2656"])stylingByCode.set(code,[44,"Meşe / Siyah Meşe / Beyaz",""]);
  for(const code of ["L2657","L2658","L2659"])stylingByCode.set(code,[44,"Meşe / Ceviz / Siyah",""]);
+ for(const code of ["L2660","L2661","L2662"])stylingByCode.set(code,[44,"Meşe / Ceviz / Beyaz",""]);
+ for(const code of ["L2663","L2664","L2665"])stylingByCode.set(code,[44,"Siyah Meşe / Meşe / Siyah",""]);
+ for(const code of ["L2666","L2667","L2668"])stylingByCode.set(code,[44,"Siyah Meşe / Siyah Meşe / Siyah",""]);
+ for(const code of ["L2669","L2670","L2671"])stylingByCode.set(code,[44,"Siyah Meşe / Siyah Meşe / Beyaz",""]);
+ for(const code of ["L2672","L2673","L2674"])stylingByCode.set(code,[44,"Ceviz / Meşe / Siyah",""]);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
