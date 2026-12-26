@@ -69,14 +69,13 @@ function media(row){
  if(row.kind==='instagram'){
   const a=link(row.reel,'','tile reelPoster');
   a.setAttribute('aria-label',row.creator+' · '+row.label+' · Reels’i izle');
-  if(row.id==='Df2NgS_sgmt'){
-   const frame=node('iframe','embeddedCover');frame.src='https://www.instagram.com/reel/'+row.id+'/embed/';
-   frame.loading='lazy';frame.title=row.creator+' · Reels kapağı';frame.tabIndex=-1;
-   a.append(frame,node('span','play','▶'));return a
-  }
   const img=node('img');img.loading='lazy';img.decoding='async';
-  img.alt=row.creator+' · '+row.label;img.src='./reels/'+row.id+'.webp';
-  img.onerror=()=>{img.remove();a.append(node('span','noPhoto','Instagram’da izle ↗'))};
+  img.alt=row.creator+' · '+row.label;
+  const cdn='https://cdn.shopify.com/s/files/1/0565/2978/0790/files/lg-reel-'+row.id.replace(/-$/,'')+(row.id==='Df2NgS_sgmt'?'.jpg':'.webp')+'?width=480';
+  const local='./reels/'+row.id+'.webp';
+  const missing=()=>{img.remove();a.append(node('span','noPhoto','Instagram’da izle ↗'))};
+  img.onerror=()=>{if(!publishedReels.has(row.id)||row.id==='Df2NgS_sgmt'){missing();return}img.onerror=missing;img.src=cdn};
+  img.src=row.id==='Df2NgS_sgmt'?cdn:local;
   a.append(img,node('span','play','▶'));return a
  }
  const a=row.source?node('button','tile stream'):row.reel?link(row.reel,'','tile model'):node('div','tile model');
