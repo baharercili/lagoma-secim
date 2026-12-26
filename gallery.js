@@ -140,7 +140,7 @@ const album=(()=>{
   for(const codes of groups.copies){
    for(const code of codes)if(pool.has(code))pool.get(code).copy=codes[0]
   }
-  if(!inspiration)groupSingles(pool);
+  if(!inspiration){groupSingles(pool);if(typeof productCards69!=='undefined')for(const x of pool.values())productCards69.attach(x)}
   if(!inspiration&&typeof infVotes!=='undefined')prepareTeams(pool,groups.rooms);
   return [...pool.values()]
  }
@@ -368,5 +368,21 @@ const album=(()=>{
   }catch{saveError=x.code+' için kayıt doğrulanamadı. Durumu yenileyip tekrar dene.'}
   finally{busy.delete(code);repaint()}
  }
- return {combine,visible,accepted,group,bySite,filter,searchRoom,face,count,summary,decorate,footer,modal,sync}
+ async function syncRemoved69(){
+  const b=$('syncRemoved69');if(!b||!ready)return;
+  b.disabled=true;let done=0;
+  try{for(const [code,ver]of Object.entries(productCards69.removed)){
+   let old=places.get(code);if(!old||old.version!==ver||old.state!=='var'||old.requested)continue;
+   const res=await fetch(api+'yayin',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',body:JSON.stringify({code,state:'yok',requested:false,version:ver}),signal:AbortSignal.timeout(12000)});
+   if(!res.ok)throw Error();let row=await res.json();if(row.code!==code||row.state!=='yok'||row.version!==ver+1)throw Error();apply(row);done++;
+   b.textContent=done+' kayıt eşitlendi'
+  }}catch{saveError='Yayın durumları kısmen kaydedildi. Kalan kayıtları yeniden eşitleyebilirsin.'}
+  finally{b.disabled=false;repaint()}
+ }
+ function removedControl69(){
+  const b=$('syncRemoved69');if(!b||typeof productCards69==='undefined')return;
+  const n=Object.entries(productCards69.removed).filter(([c,v])=>{let x=places.get(c);return x?.version===v&&x.state==='var'&&!x.requested}).length;
+  b.hidden=!ready||!n;if(!b.disabled)b.textContent='Yayından kaldırılan '+n+' kaydı “Yok” olarak eşitle';b.onclick=syncRemoved69
+ }
+ return {combine,visible,accepted,group,bySite,filter,searchRoom,face,count,summary,decorate,footer,modal,sync,siteActions,removedControl69}
 })();
