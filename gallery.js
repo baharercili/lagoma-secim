@@ -243,6 +243,8 @@ const album=(()=>{
  for(const code of ["L2633","L2634","L2635"])stylingByCode.set(code,[39,"Siyah Meşe",""]);
  for(const code of ["L2636","L2637","L2638"])stylingByCode.set(code,[40,"Siyah Meşe",""]);
  for(const code of ["L2639","L2640","L2641"])stylingByCode.set(code,[41,"Meşe",""]);
+ for(const code of ["L2642","L2643","L2644"])stylingByCode.set(code,[40,"Meşe",""]);
+ for(const code of ["L2645","L2646","L2647"])stylingByCode.set(code,[39,"Ceviz",""]);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
