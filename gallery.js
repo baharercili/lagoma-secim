@@ -146,6 +146,10 @@ const album=(()=>{
  for(const code of ["L8101","L8102","L8103"])stylingByCode.set(code,[2,"Ceviz",""]);
  for(const code of ["L8104","L8105","L8106"])stylingByCode.set(code,[31,"Bej",""]);
  for(const code of ["L8107","L8108","L8109"])stylingByCode.set(code,[37,"Meşe / Doğal Ahşap Kaplama",""]);
+ for(const code of ["L2469","L2470","L2471"])stylingByCode.set(code,[34,"Siyah Meşe",""]);
+ for(const code of ["L2472","L2473","L2474"])stylingByCode.set(code,[33,"Siyah Meşe",""]);
+ for(const code of ["L2475"])stylingByCode.set(code,[19,"5 raf / Meşe",""]);
+ for(const code of ["L2156","L2157","L2476"])suitesByCode.set(code,{"id":"L2156","title":"Amora Üçlü Takım · Meşe / İnci Beyazı / Zeytin Yeşili","colors":["Meşe","İnci Beyazı","Zeytin Yeşili"],"family":["Amora"],"codes":["L2156","L2157","L2476"]});
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
