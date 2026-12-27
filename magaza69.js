@@ -117,6 +117,11 @@ const productCards69=(()=>{
    if(!r.set&&!r.solo&&(!coverType||coverType==='eksik'))zero++;
    if(coverType==='eksik'&&(r.set||r.solo)||coverType==='tekil'&&(r.set||!r.solo)||coverType==='yalniztakim'&&(r.set||r.solo||!r.extra))return;
    if(!tiles.length){if(filtered||lgCollection.noWow||r.draft)return;tiles.push({code:'bos-'+key(r),empty69:true,ref69:true,title:r.name,src:''})}
+   // Blok yerleşimi tam kadrajda okunur. Seçilen kapağı ve kodla aramayı koru.
+   if(r.id==='73'&&tiles[0]?.flowId&&!tiles.some(coverPicker.selected)){
+    const overview=tiles.findIndex(p=>p.flowId&&(/^(?:\d+ raf\b|Beş raf,)/.test(p.desc||'')));
+    if(overview>0&&tiles[overview].room===tiles[0].room)tiles.unshift(...tiles.splice(overview,1))
+   }
    tiles.shop=r;rows.push(tiles)
   }
   for(const r of [...variants.values()].sort((a,b)=>cmp.compare(a.name,b.name)||cmp.compare(a.label,b.label))){
