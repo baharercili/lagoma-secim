@@ -167,6 +167,11 @@ const productCards69=(()=>{
   function add(tag,text,cls){let e=document.createElement(tag);e.textContent=text;e.className=cls||'';box.append(e);return e}
   const team=r.set,associated=!team&&x.isTeam;
   const desc=x.empty69?'Görsel eşleşmesi yok':x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım kapağı':x.ref69?'Dekupe':associated?'Takımda':team?'Takım':'Tekil';
+  const mod=r.id==='73'&&/^(\d+) raf\s*\/\s*(\d+)\s*\/\s*(\d+)$/.exec(r.label);
+  if(mod){
+   add('div',mod[1]+' raf · '+mod[2]+' kapaklı blok · '+mod[3]+' açık raflı blok','meta69');
+   if(x.ref69&&['D57C3E358','D5C7E63C8','D0F3F51C5','D8334C581'].includes(x.code))add('div','Ortak katalog görseli · Raf iskeleti','localState')
+  }
   if(!team)add('div',r.solo+' tekil · '+r.extra+' takım karesi','quantity69'+(r.solo?'':' gap69'));
   if(!x.empty69)add('div',desc+' · '+x.code+' · '+(index+1)+' / '+total,'meta69');
   const hint=lgCollection.status(x);if(hint)add('div',hint,'localState');

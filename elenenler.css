@@ -30,3 +30,7 @@ dialog.ret-view[open]{display:block}
 .ret-bar button{padding:8px 12px}
 .ret-bar button:last-child{margin-left:auto}
 @media(max-width:630px){.ret-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 12px}.ret-meta h2{font-size:14px}.ret-meta p,.ret-meta .ret-context,.ret-meta a{font-size:12px}.ret-label{font-size:11px;gap:3px}.ret-filters button,.ret-bar button{padding:6px 10px;font-size:12px}.ret-tools input{width:100%;font-size:16px}.ret-view>img{height:56dvh}.ret-filters{gap:5px}.ret-bar{gap:4px}}
+
+.ret-meta .ret-delete,.ret-meta .ret-restore{width:100%;min-height:42px;border:1px solid #d9bbb6;border-radius:8px;color:#873532;background:#fffbfa;font-size:14px;font-weight:600;margin:8px 0 0}
+.ret-meta .ret-delete:hover{background:#f9e9e6}
+.ret-meta .ret-restore{color:#254a3e;border-color:#afc8bd;background:#eff6f2}
