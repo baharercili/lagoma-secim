@@ -283,6 +283,14 @@ const album=(()=>{
  for(const code of ["L2753","L2754","L2755"])stylingByCode.set(code,[46,"Meşe / Meşe / Beyaz",""]);
  for(const code of ["L2756","L2757","L2758"])stylingByCode.set(code,[46,"Meşe / Siyah Meşe / Siyah",""]);
  for(const code of ["L2759","L2760","L2761"])stylingByCode.set(code,[46,"Meşe / Siyah Meşe / Beyaz",""]);
+ for(const code of ["L2762","L2763","L2764"])stylingByCode.set(code,[46,"Meşe / Ceviz / Siyah",""]);
+ for(const code of ["L2765","L2766","L2767"])stylingByCode.set(code,[46,"Meşe / Ceviz / Beyaz",""]);
+ for(const code of ["L2768","L2769","L2770"])stylingByCode.set(code,[46,"Siyah Meşe / Meşe / Siyah",""]);
+ for(const code of ["L2771","L2772","L2773"])stylingByCode.set(code,[46,"Siyah Meşe / Meşe / Beyaz",""]);
+ for(const code of ["L2774","L2775","L2776"])stylingByCode.set(code,[46,"Siyah Meşe / Siyah Meşe / Siyah",""]);
+ for(const code of ["L2777","L2778","L2779"])stylingByCode.set(code,[46,"Siyah Meşe / Siyah Meşe / Beyaz",""]);
+ for(const code of ["L2780","L2781","L2782"])stylingByCode.set(code,[46,"Siyah Meşe / Ceviz / Siyah",""]);
+ for(const code of ["L2783","L2784","L2785"])stylingByCode.set(code,[46,"Siyah Meşe / Ceviz / Beyaz",""]);
  function groupSingles(pool){
   const byProduct=new Map();
   for(const x of pool.values()){
