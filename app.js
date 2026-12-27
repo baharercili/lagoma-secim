@@ -1,6 +1,11 @@
 'use strict';
 const api='https://lagoma-fotograf-notlari.createandgotr.chatgpt.site/api/';
 const params=new URLSearchParams(location.search);
+if(params.get('sekme')==='elenenler'){
+ const u=new URL(location.href);
+ for(const k of ['sekme','kaynak','ara','kod']){u.searchParams.delete(k);params.delete(k)}
+ history.replaceState(null,'',u)
+}
 if(params.get('sekme')==='lucea'){const u=new URL(location.href);u.searchParams.delete('sekme');u.searchParams.delete('galeri');history.replaceState(null,'',u);params.delete('sekme');params.delete('galeri')}
 const inspiration=params.get('sekme')==='ilham'||(params.get('sekme')==='prompt'&&params.get('galeri')==='ilham');
 const auditPage=params.get('sekme')==='dekupe';
@@ -288,7 +293,6 @@ function previewMode55(grouped,enabled){
  return on
 }
 function draw(){
- if(params.get('sekme')==='elenenler')return rejectedGallery.paint();
  setVideoLink();
  if(auditPage)return cutouts.draw();
  if(!synced||!revisions.ready)return;
@@ -475,7 +479,7 @@ $('more').onclick=()=>{shown+=48;draw()};
 if('IntersectionObserver' in window){const loadMore58=new IntersectionObserver(entries=>{
  if(flat58&&entries.some(e=>e.isIntersecting)&&!$('more').hidden&&view.length>shown){shown+=48;draw()}
 },{rootMargin:'640px 0px'});loadMore58.observe($('more'))}
-function retry(){if(params.get('sekme')==='elenenler')return refresh();bannerPicker.sync();if(auditPage){coverPicker.sync();return revisions.sync()}if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync();coverPicker.sync()}
+function retry(){bannerPicker.sync();if(auditPage){coverPicker.sync();return revisions.sync()}if(params.get('sekme')==='eksik')return;refresh();send();revisions.sync();if(library)album.sync();coverPicker.sync()}
 $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
@@ -492,7 +496,7 @@ window.addEventListener('storage',e=>{
 async function readGallery(file){
  const asset=document.querySelector('script[src*="gallery.js?v="]');
  const edition=asset&&new URL(asset.src).searchParams.get('v');
- const res=await fetch('./'+file+'.json?v='+(['fotograflar','boyutlar','elenenler'].includes(file)?encodeURIComponent(edition||'flowL2273'):'ev53'),{cache:'no-cache'});
+ const res=await fetch('./'+file+'.json?v='+(['fotograflar','boyutlar','elenenler','eksik'].includes(file)?encodeURIComponent(edition||'flowL2273'):'ev53'),{cache:'no-cache'});
  if(!res.ok)throw Error();
  return res.json()
 }
@@ -504,7 +508,6 @@ async function start(){
  if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)){token=hex(crypto.getRandomValues(new Uint8Array(32)));persist('visitor',token)}
  person=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).slice(0,7).toUpperCase();
  ortak.init();
- if(params.get('sekme')==='elenenler')return rejectedGallery.start();
  if(auditPage){
   data=await cutouts.load();restoreFamily();
   revisions.init();synced=true;draw();retry();
