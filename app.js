@@ -226,6 +226,12 @@ const flowOrder76={"L2234":2222,"L2235":2223,"L2236":2224,"L2237":2225,"L2238":2
 function rank76(x){
  if(x.ref69||!x.code)return -1;
  if(Number.isFinite(x.productionOrder))return x.productionOrder;
+ // These 15 shoots used parallel archive IDs between three regular deliveries.
+ const code=Number(x.code.slice(1));
+ if(x.code.startsWith('L')&&code>=8141&&code<=8155){
+  const after=code<=8143?2536:code<=8146?2539:2572;
+  return after+(code-8140)/20
+ }
  return flowOrder76[x.code]??(/^L\d+$/.test(x.code)?Number(x.code.slice(1)):0)
 }
 function byProduction76(groups,cards){
@@ -479,15 +485,28 @@ function retry(){if(params.get('sekme')==='elenenler')return refresh();bannerPic
 $('retry').onclick=()=>{if(!data.length)location.reload();else retry()};
 window.addEventListener('online',retry);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retry()});
+// Coalesce a burst of decisions from another tab into a single gallery repaint.
+let storagePaint=false;
+function repaintChoices(){
+ if(storagePaint)return;
+ storagePaint=true;
+ requestAnimationFrame(()=>{
+  storagePaint=false;
+  draw();$('localGallery')?.refreshSelection?.();
+  if(dlg.open&&current){wowCaption($('wowZoom'),current);pick($('pick'),current)}
+ })
+}
 window.addEventListener('storage',e=>{
- if(e.key?.startsWith('lagoma.review3.')){ortak.refreshAsset();draw();$('localGallery')?.refreshSelection?.();return}
+ if(e.key?.startsWith('lagoma.review3.')){ortak.refreshAsset();repaintChoices();return}
  if(!e.key?.startsWith(key))return;
  const code=e.key.slice(key.length);
  if(!/^(?:[LPGF]\d+|A:.+)$/.test(code))return;
- loadRecord(code);draw();$('localGallery')?.refreshSelection?.();
- if(dlg.open&&current?.code===code){
-  wowCaption($('wowZoom'),current);pick($('pick'),current);
+ const prior=mine(code),next=get(code);
+ if(!next||next.version<prior.version)return;
+ if(next.version===prior.version&&next.choice===prior.choice&&next.note===prior.note&&!!next.wow===!!prior.wow){
+  loadRecord(code);syncStatus();return
  }
+ loadRecord(code);repaintChoices()
 });
 async function readGallery(file){
  const asset=document.querySelector('script[src*="gallery.js?v="]');
@@ -496,6 +515,93 @@ async function readGallery(file){
  if(!res.ok)throw Error();
  return res.json()
 }
+function searchText(x){return fold([x.title,x.originalTitle,x.desc,x.colors?.join(' '),x.code,...x.family,x.ref,x.series,x.palette,x.scene,x.summary,x.layout,x.vibe,x.tags?.join(' '),x.room,x.info?.name,x.info?.description,x.info?.styles?.join(' '),x.text&&lib?.texts[x.text]].join(' '))}
+// The shared review cursor only tracks decisions. The published photo list changes independently.
+const liveShots=(()=>{
+ let busy=false,checked=0,queued=[],known=new Set(),button,label,notice;
+ const rowOK=x=>/^L\d{4,7}$/.test(x?.code)&&x.src==='foto/'+x.code+'.webp'&&
+   x.tags?.includes('Flow yeni seri')&&x.tags.includes('Tekil')&&Array.isArray(x.family)&&
+   typeof x.title==='string'&&typeof x.desc==='string'&&/^\d+$/.test(x.cover);
+ const time=()=>new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+ function message(t){if(label)label.textContent=t}
+ function pending(){
+  return dlg.open||document.querySelector('dialog[open]')||document.activeElement?.matches('textarea,input,[contenteditable=true]');
+ }
+ function mount(){
+  const p=document.createElement('p');p.id='liveShots';
+  label=document.createElement('span');label.setAttribute('role','status');
+  button=document.createElement('button');button.type='button';button.textContent='Yeni çekimleri kontrol et';
+  button.onclick=()=>check(true);
+  notice=document.createElement('button');notice.type='button';notice.hidden=true;
+  notice.style.cssText='position:fixed;right:16px;bottom:18px;z-index:12;color:white;background:#1f5144;border:0;border-radius:24px;padding:12px 18px;box-shadow:0 3px 18px #0002';
+  notice.onclick=()=>apply(true);
+  p.append(button,' ',label);$('summary').after(p);document.body.append(notice);
+ }
+ function apply(explicit=false){
+  if(!queued.length||pending()||document.hidden)return;
+  if(!explicit&&window.scrollY>80)return;
+  const fresh=queued.filter(x=>!data.some(item=>item.code===x.code));
+  if(!fresh.length){queued=[];notice.hidden=true;return}
+  const families=new Set([...$('family').options].map(o=>o.value));
+  for(const x of fresh){
+   for(const f of x.family)if(!families.has(f)){$('family').add(new Option(f,f));families.add(f)}
+   if(!records.has(x.code))loadRecord(x.code);
+  }
+  data.unshift(...fresh);
+  queued=[];notice.hidden=true;
+  draw();
+  message(fresh.length+' yeni fotoğraf eklendi · '+time());
+  if(explicit)window.scrollTo(0,0);
+ }
+ async function read(name,stamp){
+  const res=await fetch('./'+name+'.json?canli='+stamp,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
+  if(!res.ok)throw Error('liste');
+  return res.json()
+ }
+ async function check(manual=false){
+  if(busy||document.hidden||!button||(!manual&&Date.now()-checked<45000))return;
+  if(queued.length){apply(manual);return}
+  busy=true;button.disabled=true;checked=Date.now();
+  if(manual)message('Yeni çekimler kontrol ediliyor…');
+  try{
+   const stamp=manual?checked:Math.floor(checked/60000);
+   const photos=await read('fotograflar',stamp);
+   if(!Array.isArray(photos)||!photos.length)throw Error('liste');
+   const missing=photos.filter(x=>!known.has(x.code));
+   if(!missing.length){message('Son kontrol · '+time());return}
+   const sizes=await read('boyutlar',stamp),added=new Map();
+   for(const raw of missing){
+    if(!rowOK(raw)||lgCollection.excluded.has(raw.code))continue;
+    const asset=sizes[raw.code];
+    if(asset?.url!=='tam/'+raw.code+'.jpg'||!(asset.w>0&&asset.h>0))continue;
+    const x={...raw,asset,kind:'photo',fromStyle:true,isTeam:false,originalTitle:raw.title};
+    productCards69.attach(x);
+    if(x.variant69!==raw.cover)continue;
+    x.search=searchText(x);added.set(x.code,x);
+   }
+   queued=[...added.values()];
+   if(queued.length){
+    for(const x of queued)known.add(x.code);
+    notice.textContent=queued.length+' yeni fotoğrafı göster';notice.hidden=false;
+    message(queued.length+' yeni fotoğraf hazır');
+    apply(manual);
+   }else message('Yeni yayın algılandı · Listeyi yeniden açarak kontrol edebilirsin.');
+  }catch{message('Fotoğraf listesi alınamadı. Tekrar denenecek.')}
+  finally{busy=false;button.disabled=false}
+ }
+ function start(){
+  if(!library||inspiration||wowPage||revisionPage||params.get('sekme')==='elenenler')return;
+  known=new Set(data.filter(x=>x.fromStyle).map(x=>x.code));
+  mount();check();
+  setInterval(()=>check(),60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+  window.addEventListener('online',()=>check(true));
+  dlg.addEventListener('close',()=>apply());
+  window.addEventListener('scroll',()=>{if(queued.length&&window.scrollY<=80)apply()},{passive:true});
+ }
+ return {start,check}
+})();
+
 const homeAliases=new Set(['L0247']);
 async function start(){
  if(params.get('sekme')==='eksik')return openMissing();
@@ -524,7 +630,7 @@ async function start(){
  }
  const sizes=await files;
  for(const x of data)x.asset=sizes[x.code];
- for(const x of data){x.search=fold([x.title,x.originalTitle,x.desc,x.colors?.join(' '),x.code,...x.family,x.ref,x.series,x.palette,x.scene,x.summary,x.layout,x.vibe,x.tags?.join(' '),x.room,x.info?.name,x.info?.description,x.info?.styles?.join(' '),x.text&&lib?.texts[x.text]].join(' '));loadRecord(x.code)}
+ for(const x of data){x.search=searchText(x);loadRecord(x.code)}
  for(const f of [...new Set(data.flatMap(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
  if(library&&!inspiration)restoreFamily();
  if(coverPicker.active()&&params.get('secim')==='kapak')mode='covers';
@@ -543,6 +649,7 @@ async function start(){
  for(const id of ['tools','modes','undo'])$(id).hidden=false;
  $('grid').setAttribute('aria-busy','true');
  revisions.init();
- draw();retry();setInterval(()=>{if(!document.hidden)retry()},20000)
+ draw();retry();setInterval(()=>{if(!document.hidden)retry()},20000);
+ liveShots.start()
 }
 start().catch(()=>{$('status').textContent='Liste yüklenemedi';$('alert').hidden=false;$('failure').textContent='Fotoğraflar açılamadı.'});
