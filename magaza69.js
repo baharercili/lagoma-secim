@@ -72,7 +72,7 @@ const productCards69=(()=>{
  const color=(c)=>c.trim().replace(/^Koyu meşe$/i,'Koyu Meşe');
  function init(){
   const select=control();if(!select)return;
-  const rule=params.get('styling');if(['eksik','tekil','yalniztakim','tum','dis','flowyok'].includes(rule))select.value=rule;
+  const rule=params.get('styling');if(['eksik','tekil','yalniztakim','tum','dis','flowyok','plan'].includes(rule))select.value=rule;
   select.onchange=()=>{let u=new URL(location.href);if(select.value)u.searchParams.set('styling',select.value);else u.searchParams.delete('styling');history.replaceState(history.state,'',u);draw()};
   let family=$('family'),known=new Set([...family.options].map(o=>o.value));
   for(const fam of [...new Set([...variants.values()].map(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))if(!known.has(fam))family.add(new Option(fam,fam));
@@ -119,7 +119,7 @@ const productCards69=(()=>{
   const albums=new Map();let zero=0;
   function put(r,tiles){
    if(coverType==='dis'&&!(r.draft&&(!r.set||!r.parts?.length)))return;
-   if(coverType==='flowyok'&&r.set)return;
+   if((coverType==='flowyok'||coverType==='plan')&&r.set)return;
    if(!r.families.some(name=>!f||name===f)||shade&&!r.colors.some(c=>fold(color(c))===fold(shade)))return;
    if(q&&!fold([r.name,r.label,r.set,r.handle,r.v,...r.families,...(r.parts||[]).map(p=>p.name),...tiles.map(i=>i.code)].join(' ')).includes(q)&&!tiles.some(x=>x.search?.includes(q)))return;
    if(!r.set&&!r.solo&&(!coverType||coverType==='eksik'))zero++;
@@ -140,7 +140,16 @@ const productCards69=(()=>{
    const item={...r,album:full,solo:solo.length,families:[r.family],extra:extra.length};
    albums.set(r.v,item);
    if(group==='teams'||rule.startsWith('team')||coverType==='dis')continue;
-   if(coverType==='flowyok'&&[...solo,...extra].some(x=>x.flowTry||x.tags?.some(t=>/^Flow\b/i.test(t))||/^L(?:22[3-9]\d|2[3-7]\d\d|81\d\d)$/.test(x.code)))continue;
+   if(coverType==='flowyok'||coverType==='plan'){
+    const hasFlow=[...solo,...extra].some(x=>x.flowId||x.flowTry||x.tags?.some(t=>/^Flow\b/i.test(t))||/^L(?:22[3-9]\d|2[3-7]\d\d|81\d\d)$/.test(x.code));
+    if(coverType==='flowyok'&&hasFlow)continue;
+    if(coverType==='plan'){
+     // A team photo can document a Flow shoot, but never fills a solo slot.
+     const needed=Math.max(3-solo.length,hasFlow?0:1);
+     if(r.family==='Yedek'||!needed)continue;
+     item.plan={needed,hasFlow};
+    }
+   }
    const visibleStyles=solo.concat(extra).filter(allow);
    if(!rule&&['keep','pending'].includes(mode))visibleStyles.push(...assets.filter(x=>mode==='keep'?cardReview.vote(x)==='k':!cardReview.vote(x)));
    if((filtered||lgCollection.noWow)&&!visibleStyles.length)continue;
@@ -173,6 +182,12 @@ const productCards69=(()=>{
   }
   grouped.splice(0,grouped.length,...rows);
   const n=rows.filter(r=>r.shop.set).length,unverified=rows.filter(r=>!r.shop.set&&r.shop.draft).length;
+  if(coverType==='plan'){
+   const total=rows.reduce((n,row)=>n+row.shop.plan.needed,0);
+   const noFlow=rows.filter(row=>!row.shop.plan.hasFlow).length;
+   $('summary').textContent=rows.length+' seçenek · '+total+' yeni tekil çekim gerekiyor'+(noFlow?' · '+noFlow+' seçenekte Flow kaydı yok':'');
+   return
+  }
   $('summary').textContent=[rows.length-n-unverified?(rows.length-n-unverified)+' varyant':'',n?n+' takım':'',unverified?unverified+' kontrol kartı':'',zero&&(!coverType||coverType==='eksik')?zero+' varyantta tekil styling yok':''].filter(Boolean).join(' · ')||'0 kart';
  }
  function details(box,r,x,index,total,list){
@@ -186,6 +201,7 @@ const productCards69=(()=>{
    if(x.ref69&&['D57C3E358','D5C7E63C8','D0F3F51C5','D8334C581'].includes(x.code))add('div','Ortak katalog görseli · Raf iskeleti','localState')
   }
   if(!team)add('div',r.solo+' tekil · '+r.extra+' takım karesi','quantity69'+(r.solo?'':' gap69'));
+  if(r.plan)add('strong',r.plan.needed+' yeni tekil çekim'+(r.plan.hasFlow?' gerekiyor':' gerekiyor · Flow kaydı yok'),'meta69');
   if(!x.empty69)add('div',desc+' · '+x.code+' · '+(index+1)+' / '+total,'meta69');
   const hint=lgCollection.status(x);if(hint)add('div',hint,'localState');
   if(!x.empty69){

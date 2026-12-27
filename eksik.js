@@ -6,6 +6,10 @@ async function openMissing(){
  document.title='Lagoma · Styling eksikleri';
  $('wowIntro').textContent='Ürün seçeneğini mağazada açmak için karta dokun.';
  $('wowIntro').nextElementSibling.hidden=true;
+ const planLink=document.createElement('a');
+ planLink.href='./?v=plan27c&gorunum=kart&grup=tekil&styling=plan';
+ planLink.textContent='Güncel çekim planı';
+ $('wowIntro').replaceChildren(planLink,' · Seçimlere göre güncellenen tekil çekim ihtiyaçlarını gör. Aşağıdaki eşleşme listesi ayrı tutulur.');
  const items=await readGallery('eksik');
  const counts=k=>items.filter(x=>x[5]===k).length;
  $('summary').textContent=counts('Ürünler')+' ürün seçeneği · '+counts('Takımlar')+' takım · '+counts('Yedek parçalar')+' yedek parça';
