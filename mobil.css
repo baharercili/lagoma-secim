@@ -1,0 +1,73 @@
+#showFilters,.actionLine .moreTools{display:none}
+.actionLine{display:flex;gap:5px;align-items:stretch;margin:6px 0}
+#grid .actionLine>button,#localActions .actionLine>button,#revisionBox .requestAngle{
+ display:inline-flex;justify-content:center;align-items:center;gap:4px;min-width:0;min-height:40px;flex:1 1 auto;
+ border:1px solid #d5d6cf;border-radius:9px;background:#fffdf9;color:#36362f;padding:5px 7px;margin:0;
+ font:600 13px/1.13 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;width:auto;height:auto;white-space:normal}
+#grid .actionLine .moreTools,#localActions .actionLine .moreTools{display:none}
+#grid .actionLine svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.75;fill:none;flex:none}
+#grid .actionLine>[aria-pressed=true],#localActions .actionLine>[aria-pressed=true],#revisionBox .requestAngle[aria-pressed=true]{background:#285544;color:#fff;border-color:#285544}
+#app .makeBanner[aria-pressed=true],#localGallery .makeBanner[aria-pressed=true],#zoom .makeBanner[aria-pressed=true]{background:#7c4723!important;color:white!important;border-color:#7c4723!important}
+#grid .actionLine .shared,#localGallery .shared,#zoom .shared{color:#275847;border-color:#628879}
+#grid article.compactCard .revTools{grid-template-columns:1fr 1fr}
+.pick .joint:after{content:' · Ortak';font-size:11px;font-weight:500}
+#app .voteCount{display:none}
+#quickNotice{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:12px;max-width:94vw;background:#242722;color:white;font-size:14px;z-index:10000}
+#revisionBox .revTools:has(.requestAngle){display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+@media(max-width:740px){
+ #app .wrap{width:100%;padding-inline:12px;box-sizing:border-box;max-width:100%}
+ #app .top{padding:8px 0;min-height:0;gap:6px}
+ #app .brand{font-size:15px;line-height:1.2}#app #status{font-size:11px}
+ #app .title{margin:0;padding:0 0 6px;display:block}
+ #app .lists{display:flex;overflow-x:auto;flex-wrap:nowrap;gap:5px;margin:0;padding:1px 0 4px;scrollbar-width:none}
+ #app .lists a{display:inline-flex;flex:0 0 auto;align-items:center;padding:7px 10px;border-radius:20px;min-height:38px;font-size:13px;line-height:1.2}
+ #app .lists a[hidden]{display:none}
+ #app #normalList{order:-3}#app #revisionList{order:-2}#app #angleList{order:-1}
+ #app .lists a[aria-current=page]{order:-4}
+ #app #pageTitle{font-size:19px;letter-spacing:-.5px;line-height:1.2;margin:6px 0 3px}
+ #app #summary,#app #carryStatus,#app #shareNotice,#app #wowIntro{font-size:12px;line-height:1.3;margin:3px 0}
+ #app:not(.filtersOpen) :is(#wowIntro,#shareNotice,#hmView,#cardHelp55,.title p:has(#exportChoices)){display:none!important}
+ #app .styleMenu:not([hidden]){padding:2px 12px 4px;gap:6px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+ #app .styleMenu:has(#cardView55[hidden]):has(#stylingTypes[hidden]){display:none}
+ #app #stylingTypes{gap:2px;flex:0 0 auto;width:auto;margin:0;padding:0;flex-wrap:nowrap}
+ #app #stylingTypes button,#app .styleMenu select,#app #tools button,#app #tools select{font-size:13px;min-height:40px;line-height:1.17;border-radius:9px;padding:6px 9px;margin:0;max-width:100%;white-space:nowrap}
+ #app .styleMenu select{width:auto;min-width:124px;flex:none}
+ #app #tools{top:0;padding:6px 0;position:sticky;z-index:6}
+ #app #tools .controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-start;max-height:56svh;overflow:auto;overscroll-behavior:contain}
+ #app #tools #q{order:-4;width:1%;min-width:50px;flex:1 1 0;padding:6px 9px;margin:0;min-height:40px;font-size:16px}
+ #app #showFilters{display:block;order:-3;color:#244e42;border-color:#97aea4}
+ #app #showFilters[aria-expanded=true]{background:#244e42;color:white}
+ #app #tools #undo{order:-2;margin-left:0}
+ #app #tools .controls [hidden]{display:none!important}
+ #app:not(.filtersOpen) #tools .controls>:not(#q,#showFilters,#undo){display:none!important}
+ #app #tools .pair{flex-wrap:wrap;gap:4px;width:100%;margin:0}
+ #app #tools #modes button{flex:1 0 auto}
+ #app #grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:8px}
+ #app #grid article{min-width:0;margin:0;padding:0 0 12px;border-bottom:1px solid #dfdfd9;overflow:hidden}
+ #app #grid .frame,#app #grid .big55{width:100%;border-radius:11px;overflow:hidden;max-height:63svh}
+ #app #grid .frame .photo,#app #grid .big55 img,#app #grid .frame .photo img{height:100%;width:100%;object-fit:contain;max-height:63svh}
+ #app #grid .wow,#app #grid .expand{min-height:38px;min-width:38px;font-size:13px;padding:5px 10px;top:8px}
+ #app #grid .cardInfo{margin:7px 0;padding:0;gap:3px 8px}
+ #app #grid .cardInfo .name,#app #grid .pname55 strong{font-size:15px;line-height:1.23;letter-spacing:-.15px}
+ #app #grid .cardInfo :is(.caption,.download,.download a),#app #grid .pname55 span{font-size:12px;line-height:1.3}
+ #app #grid .thumbs,#app #grid .strip55,#zoom .thumbs{gap:5px;display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:3px 0;margin:4px 0;scrollbar-width:none}
+ #app #grid :is(.thumbs,.strip55) button,#zoom .thumbs button{width:44px;flex:0 0 44px;height:54px;min-height:0;padding:2px;border-radius:7px}
+ #app #grid .extra69{margin-inline:0;gap:5px}
+ #app #grid .pick,#localActions .pick,#zoom .pick{gap:6px;margin:0}
+ #app #grid .pick button,#localActions .pick button,#zoom .pick button{min-height:43px;height:auto;font-size:15px;line-height:1.1;border-radius:10px;padding:8px 3px}
+ #app #grid .actionLine,#localActions .actionLine{gap:4px;margin:5px 0 0}
+ #app #grid .actionLine>button,#localActions .actionLine>button{font-size:12px;min-height:42px;flex:1 1 0;padding:5px 2px;letter-spacing:-.1px;line-height:1.15;overflow-wrap:break-word}
+ #app #grid .actionLine .moreTools,#localActions .actionLine .moreTools{display:flex;flex:0 0 40px;letter-spacing:1px}
+ #app #grid .actionLine button svg{display:none}
+ #app #grid .actionLine .write{width:auto;display:flex}
+ #app #grid .hasLine:not(.toolsOpen)>:is(.placement,.localState,.revTools),#localActions.hasLine:not(.toolsOpen)>:is(.placement,.localState,.revTools){display:none!important}
+ #app #grid .hasLine .revTools{grid-template-columns:1fr 1fr}
+ #app #grid .hasLine .revTools button{min-height:40px;font-size:12px;flex-direction:row}
+ #app #grid .product55 :is(.pname55,.pcost55,.ctrl55){padding:4px 0;margin:0;gap:6px}
+ #app #grid .product55 .pcost55 b{font-size:17px}
+ #app #grid .product55 :is(.ctrl55 button,.link55,.insideLink){padding:6px 8px;font-size:13px;min-height:38px}
+ #zoom #canvasBox #big{max-height:54svh;object-fit:contain}
+ #zoom #revisionBox .revTools{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #zoom #revisionBox .revTools button,#zoom #modalStatus button{min-height:40px;padding:6px;font-size:13px}
+ #zoom textarea{font-size:16px} #localGallery #localActions{padding-bottom:env(safe-area-inset-bottom)}
+}

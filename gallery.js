@@ -380,6 +380,7 @@ const album=(()=>{
  function visible(x){
   if(x.flowTry&&!accepted(x))return false;
   if(stats(x).blocked||lgCollection.excluded.has(x.code))return false;
+  if(anglePage)return choices(x.code).some(r=>r.angle);
   if(revisionPage)return revisions.get(x).requested;
   return inspiration||x.fromStyle||!x.fromPrompt||accepted(x)
  }
@@ -532,7 +533,7 @@ const album=(()=>{
   part('.revTools').append(write);
   write.title=action;
   tool(part('.classification'),'classification','Gerçek ev');
-  tool(part('.revFlag'),'revFlag',rev.requested?(revisionPage?'Bitir':'Revizede'):'Revize');
+  tool(part('.revFlag'),'revFlag',rev.requested?(revisionPage&&!anglePage?'Bitir':'Revizede'):'Revize');
   tool(part('.markArea'),'markArea',rev.marks.length?'Bölgeler':'İşaretle',rev.marks.length);
   tool(write,'write',mine(x.code).note?'Notum':notes?'Notlar':'Not ekle',notes)
  }

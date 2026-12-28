@@ -13,18 +13,19 @@
 <script src="./eksik.js?v=plan27c" defer></script>
 <script src="./secim.js?v=ortak8146" defer></script>
 <script src="./kapak.js?v=hm8155" defer></script>
-<script src="./banner.js?v=ortak8146" defer></script>
+<script src="./banner.js?v=ortak8146&amp;ui=mob91" defer></script>
 <script src="./inf-choices.js?v=ev46" defer></script>
 <link rel="stylesheet" href="./parcalar.css?v=hmkeep">
-<script src="./baglantilar.js?v=ortak8146" defer></script>
+<script src="./baglantilar.js?v=ortak8146&amp;ui=mob91" defer></script>
 <script src="./magaza69.js?v=secim27d" defer></script>
-<script src="./gallery.js?v=flowL8840" defer></script>
+<script src="./gallery.js?v=flowL8840&amp;ui=mob91" defer></script>
 <script src="./download.js?v=hmkeep" defer></script>
-<script src="./revision.js?v=ortak8146" defer></script>
+<script src="./revision.js?v=ortak8146&amp;ui=mob91" defer></script>
 <script src="./audit.js?v=ev70" defer></script>
 <script src="./yedek.js?v=hm8146" defer></script>
 <script src="./ortak.js?v=paylasim3" defer></script>
-<script src="./app.js?v=secim27d" defer></script>
+<script src="./mobil.js?v=mob91" defer></script>
+<script src="./app.js?v=secim27d&amp;ui=mob91" defer></script>
 <style>
 #coverage69[hidden],#syncRemoved69[hidden]{display:none!important}
 #syncRemoved69{padding:10px 14px;border-radius:7px;background:#285644;color:#fff}
@@ -42,6 +43,7 @@
 #grid .quantity69,#grid .meta69,#grid .parts69{font-size:13px;color:#625f57;line-height:1.4}
 #grid .gap69{color:#893c22;font-weight:600}#grid .meta69{font-variant-numeric:tabular-nums}
 </style>
+<link rel="stylesheet" href="./mobil.css?v=mob91">
 </head>
 <body>
 <div id="app">
@@ -54,6 +56,7 @@
     <a id="missingList" href="./?v=33&amp;sekme=eksik">Styling eksikleri</a>
     <a id="wowList" href="./?v=33&amp;sekme=wow"><span aria-hidden="true">✦</span> WOW</a>
     <a id="revisionList" href="./?v=33&amp;sekme=revize">Revize edilecek</a>
+    <a id="angleList" href="./?v=mob91&amp;sekme=aci">Açı istekleri</a>
     <a id="cutoutList" href="./?v=33&amp;sekme=dekupe">Dekupe denetimi</a>
     <a id="videoList" href="./videolar.html?v=ev66">Influencer videoları</a>
     <a id="rawList" href="./videolar.html?v=ev66&amp;filtre=ham">Ham çekimler</a>
@@ -73,6 +76,7 @@
  </div>
  <select aria-label="Görünüm" id="cardView55" hidden><option value="secim">Gruplu seçim</option><option value="grupsuz">Tüm görseller · Grupsuz</option><option value="kart">Ürün kartları</option></select> <select id="sort76" aria-label="Sıralama" title="Çekim sırasına göre göster. Eski fotoğraflarda kod sırası yaklaşık olarak kullanılır." hidden><option value="mevcut">Mevcut sıra</option><option value="yeni">En yeni üretilen</option></select> <select id="coverage69" aria-label="Styling durumu" hidden><option value="">Tüm kartlar</option><option value="dis">Kart dışı · Eşleşme kontrolü</option><option value="plan">Güncel çekim planı</option><option value="flowyok">Flow kaydı yok</option><option value="eksik">Tekil styling yok</option><option value="yalniztakim">Yalnız takımda</option><option value="tekil">Tekil styling var</option></select> <select id="styleShade" aria-label="Renk" hidden></select></div>
  <header hidden id="tools"><div class="wrap controls">
+  <button type="button" id="showFilters" aria-expanded="false">Filtreler</button>
   <div id="modes" class="pair" hidden><button id="pending" aria-pressed="true">Bekleyen</button><button id="keep" aria-pressed="false">Kalsın</button><button id="reviewWow" aria-pressed="false" hidden>WOW</button><button id="homes" hidden aria-pressed="false">Gerçek ev</button><button id="covers" aria-pressed="false" hidden>Kapaklar</button><button id="banners" aria-pressed="false" hidden>Bannerlar</button></div>
   <div id="auditModes" class="pair" role="group" aria-label="Denetim durumu" hidden></div>
   <button type="button" id="noWow" aria-pressed="false" hidden>WOW hariç</button>
@@ -134,47 +138,7 @@
  <p class="warning" id="coverError" role="status"></p>
  <div class="coverActions"><button id="coverCancel" type="button">Vazgeç</button><button class="main" type="button" id="coverSave">Kapağı değiştir</button></div>
 </dialog>
-<dialog id="bannerDialog" aria-labelledby="bannerHeading">
- <form id="bannerForm">
-  <header class="bannerHead">
-   <div><h2 id="bannerHeading">Banner bilgileri</h2><div id="bannerName"></div></div>
-   <button type="button" id="bannerClose" aria-label="Kapat">×</button>
-  </header>
-  <div class="bannerContent">
-   <div class="bannerView">
-    <div class="bannerSample" aria-label="Banner önizlemesi">
-     <img id="bannerImage" alt="">
-     <div class="bannerCopy">
-      <span id="sampleEyebrow"></span>
-      <strong id="sampleTitle"></strong>
-      <p id="sampleBody"></p>
-      <span id="sampleButton"></span>
-     </div>
-    </div>
-    <div class="sampleCaption">Önizleme</div>
-   </div>
-   <div class="bannerFields">
-    <label>Üst başlık<input name="eyebrow" maxlength="100" placeholder="Yeni koleksiyon"></label>
-    <label>Ana başlık<input name="title" maxlength="180" placeholder="Banner başlığı"></label>
-    <label>Açıklama<textarea name="body" maxlength="600" rows="3" placeholder="Kısa tanıtım metni"></textarea></label>
-    <div class="bannerOptions">
-     <label>Buton yazısı<input name="button" maxlength="60" placeholder="Koleksiyonu keşfet"></label>
-     <label>Renk<input name="color" type="color" value="#285544" aria-label="Buton rengi"></label>
-     <label>Sıra<input name="position" type="text" inputmode="numeric" maxlength="3" placeholder="1" pattern="[1-9][0-9]{0,2}" title="1 ile 999 arasında bir sayı gir"></label>
-    </div>
-    <label>Bağlantı<input name="href" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024" placeholder="/collections/addis veya https://…"></label>
-    <label>Görselin alternatif metni<input name="alt" maxlength="300" placeholder="Fotoğrafta ne görünüyor?"></label>
-   </div>
-  </div>
-  <p class="bannerHint">Alanlar isteğe bağlı. Taslak bağlantıyı açan herkese görünür. Mağazada otomatik yayımlanmaz.</p>
-  <p id="bannerError" class="warning" role="alert"></p>
-  <div class="bannerActions">
-   <button type="button" id="bannerRemove" hidden>Banner’dan çıkar</button>
-   <button type="button" id="bannerCancel">Vazgeç</button>
-   <button type="submit" id="bannerSave" class="main">Kaydet</button>
-  </div>
- </form>
-</dialog>
+<div id="quickNotice" role="status" aria-live="polite" hidden></div>
 <dialog id="localGallery" aria-labelledby="localName">
 <header><div><strong id="localName"></strong><div id="localLabel"></div></div><button type="button" id="localClose" aria-label="Kapat">Kapat ×</button></header>
 <nav id="localNav" aria-label="Takım ve parçaları"></nav>

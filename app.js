@@ -12,7 +12,8 @@ const auditPage=params.get('sekme')==='dekupe';
 const library=!auditPage&&params.get('sekme')!=='eksik';
 let synced=false;
 const wowPage=params.get('sekme')==='wow';
-const revisionPage=params.get('sekme')==='revize';
+const anglePage=params.get('sekme')==='aci';
+const revisionPage=anglePage||params.get('sekme')==='revize';
 const $=id=>document.getElementById(id),dlg=$('zoom'),modes=['pending','keep','all','notes'];
 let lib,hasText=false;
 if(library&&!wowPage&&!revisionPage)modes.push('reviewWow');
@@ -69,23 +70,23 @@ function loadRecord(code){
  if(ortak.dormant(code))return;
  if(r&&['','k','g'].includes(r.choice)&&typeof r.note==='string'&&Number.isSafeInteger(r.version))records.set(code,r)
 }
-const mine=code=>records.get(code)||{choice:'',note:'',version:0};
-const others=code=>[...(shared.get(code)?.values()||[])].filter(r=>r.person!==person);
+const mine=code=>mobile.decode(records.get(code)||{choice:'',note:'',version:0});
+const others=code=>[...(shared.get(code)?.values()||[])].filter(r=>r.person!==person).map(mobile.decode);
 function choices(code){
  const me=mine(code),rows=others(code);
- if(me.choice||me.note||me.wow)rows.unshift({...me,person});
+ if(me.choice||me.note||me.wow||me.angle)rows.unshift({...me,person});
  return rows
 }
 function syncStatus(){
  ortak.show();
  const n=[...records.values()].filter(x=>x.dirty).length;
  const localPending=[...records.values()].some(x=>x.local&&x.version>0);
- $('status').textContent=n?(sending?'Kaydediliyor…':'Bekleyen kayıt · '+n):offline?'Bağlantı bekleniyor':localPending?'Aktarım bekliyor':(storage?'Ortak kayıt · ':'Geçici oturum · ')+person;
+ $('status').textContent=n?(sending?'Kaydediliyor…':'Bekleyen kayıt · '+n):offline?'Bağlantı bekleniyor':localPending?'Aktarım bekliyor':(storage?'Ortak kayıt':'Geçici oturum');
  $('alert').hidden=!offline&&!failed;
  $('failure').textContent=failed?n+' seçim ortak kayda ulaşmadı. Sayfayı kapatmadan tekrar dene.':'Ortak kayıt güncellenemedi. Bağlantını kontrol et.';
 }
 function storeRow(row){
- const local=mine(row.code);
+ const local=records.get(row.code)||{version:0};
  if(row.person===person&&(local.dirty||local.local)&&row.version>=local.version){
   if(row.choice===local.choice&&row.note===local.note&&(!Object.hasOwn(local,'wow')||row.wow===local.wow)){
    const saved={choice:row.choice,note:row.note,version:row.version,wow:row.wow,dirty:false,local:false};records.set(row.code,saved);persist(row.code,saved)
@@ -166,12 +167,14 @@ function noteStatus(){
  $('hint').textContent=lgCollection.localCode(current.code)?'Ortak kayıt bağlantısı bekleniyor. Seçim ve notların bu cihazda korunuyor.':r.dirty?(failed?'Gönderilemedi. Yeniden dene.':'Kaydediliyor…'):r.note?'Ortak kayıtta görünüyor.':'Notunu herkes görebilir. Kişisel bilgi yazma.';
  $('hint').classList.toggle('error',r.dirty&&failed)
 }
-function save(code,choice,note,remember=true,wow=!!mine(code).wow){
+function save(code,choice,note,remember=true,wow=!!mine(code).wow,angle=!!mine(code).angle){
  const before=mine(code);
- if(before.choice===choice&&before.note===note&&!!before.wow===wow)return;
+ if(before.choice===choice&&before.note===note&&!!before.wow===wow&&!!before.angle===angle)return;
+ const encoded=mobile.encode(note,angle);
+ if(encoded.length>600){mobile.tell('Açı isteği için notu en fazla '+mobile.max+' karakterde tut.');return false}
  if(lgCollection.protectedPhoto(code)&&choice!==before.choice&&choice!=='k'&&!window.confirm('Bu Harmonia sehpa fotoğrafı webde korunuyor. Galerideki kararını değiştirmek istiyor musun? Fotoğraf mağazada yayında kalır.'))return false;
- if(remember)historyStack.push({code,choice:before.choice,note:before.note,wow:!!before.wow});
- const row={choice,note,wow,version:Math.max(Date.now(),before.version+1),dirty:!lgCollection.localCode(code),local:lgCollection.localCode(code)};
+ if(remember)historyStack.push({code,choice:before.choice,note:before.note,wow:!!before.wow,angle:!!before.angle});
+ const row={choice,note:encoded,wow,version:Math.max(Date.now(),before.version+1),dirty:!lgCollection.localCode(code),local:lgCollection.localCode(code)};
  records.set(code,row);persist(code,row);syncStatus();send()
 }
 function choose(x,choice){
@@ -191,7 +194,11 @@ function pick(el,x){
  el.replaceChildren();
  for(const v of ['k','g']){
   const b=document.createElement('button');b.className=v;b.textContent=(v==='k'?'✓ ':'✕ ')+label(v);
-  const active=mine(x.code).choice===v;b.setAttribute('aria-pressed',String(active));b.disabled=active;
+  const own=mine(x.code).choice,votes=new Set(choices(x.code).map(r=>r.choice).filter(Boolean));
+  const common=!own&&votes.size===1&&votes.has(v),active=own===v||common;
+  b.setAttribute('aria-pressed',String(active));b.disabled=active;
+  if(common){b.title='Ortak seçim';b.classList.add('joint');b.setAttribute('aria-label',label(v)+' · Ortak seçim')}
+  if(votes.size>1)el.dataset.conflict='true';else delete el.dataset.conflict;
   b.onclick=()=>choose(x,v);el.append(b)
  }
 }
@@ -275,6 +282,7 @@ function card55(list,all){
    productCards69.details(extra,web,cur,list.indexOf(cur),list.length,list)
   }else{const h=cur.teamPath;link.hidden=!h&&!p;if(!link.hidden){link.href='https://lagoma.com'+(h?(h.startsWith('/')?h:'/products/'+h):'/products/'+p[1]+'?variant='+v);link.textContent=(h?'Takımı':'Ürünü')+' gör ↗'}}
   if(!web){extra.replaceChildren();const choice=ui('div','pick');pick(choice,cur);extra.append(choice,album.siteActions(cur))}
+  mobile.product(el,extra,cur);
   for(const [j,b] of Array.from(strip.children).entries())b.setAttribute('aria-pressed',String(list[j]===cur))
  }
  function move(src,dst,photos=false){const a=photos?list:all;if(src===dst||src<0||dst<0||dst>=a.length)return;const focus=photos?el:all[src];const ids=a.map(photos?x=>x.code:key55);const [id]=ids.splice(src,1);ids.splice(dst,0,id);const k=photos?key:'cards';if(photos&&web)productCards69.picked.set(key,id);const visible=new Set(ids);let old=(order55[k]||[]).filter(v=>!visible.has(v));order55[k]=ids.concat(old);save55();draw();const dest=Array.from($('grid').children).find(x=>x.dataset.orderKey===key55(photos?list:focus));dest?.scrollIntoView({block:'nearest'})}
@@ -320,7 +328,8 @@ function draw(){
  }
  const find=data.find(x=>x.code===q.toUpperCase()&&marked.has(x.copy||x.code));
  if(find&&!dlg.open){location.replace('./influencer.html?v=ev46&ara='+encodeURIComponent(revisions.get(find).realHome?find.code:data.find(y=>(y.copy||y.code)===(find.copy||find.code)&&revisions.get(y).realHome)?.code||find.code));return}
- if(revisionPage){
+ if(anglePage)$('summary').textContent=base.length+' fotoğraf';
+ else if(revisionPage){
   const n=base.reduce((sum,x)=>sum+revisions.get(x).marks.length,0);
   $('summary').textContent=base.length+' fotoğraf · '+n+' işaretli bölge';
  }
@@ -341,7 +350,7 @@ function draw(){
  }
  if(library&&!wowPage&&!revisionPage)album.summary(lists[mode],lib.grouping);
  const singleFrames58=styleView&&flat58;
- const grouped=library?album.group(lists[mode]):lists[mode].map(x=>[x]);
+ const grouped=library&&!anglePage?album.group(lists[mode]):lists[mode].map(x=>[x]);
  if(styleView&&!['banners','covers'].includes(mode)){
   const cmp=new Intl.Collator('tr',{numeric:true,sensitivity:'base'});
   const rank=list=>Math.max(...list.map(x=>x.code.startsWith('L')?+x.code.slice(1):0));
@@ -390,11 +399,13 @@ function draw(){
   pick(getPart('.pick'),x);
   revisions.card(el,x);
   cardFooter(el,x);getPart('.write').onclick=()=>zoom(x,true);
+  mobile.card(el,x);
   cards.append(el)
  }
- $('grid').replaceChildren(cards);
+ $('grid').replaceChildren(cards);mobile.refresh();
  if(library)$('empty').textContent='Bu filtrelere uygun kayıt bulunamadı.';
- if(revisionPage&&!base.length)$('empty').textContent='Henüz revize edilecek fotoğraf yok. Fotoğraf kartındaki “Revize edilecek” düğmesine dokun veya bir bölgeye not ekle.';
+ if(anglePage&&!base.length)$('empty').textContent='Henüz açı isteği yok. Bir fotoğrafta “Açı eklet”e dokunduğunda burada görünür.';
+ else if(revisionPage&&!base.length)$('empty').textContent='Henüz revize edilecek fotoğraf yok. Fotoğraf kartındaki “Revize edilecek” düğmesine dokun veya bir bölgeye not ekle.';
  if(wowPage)$('empty').textContent=q||f||mode!=='all'?'Bu filtreye uygun WOW seçimi yok.':'Henüz öncelikli kare yok. Styling seçiminde fotoğrafın sol üstündeki ✦ WOW düğmesine dokun.';
  if(mode==='banners'&&!view.length)$('empty').textContent=bannerPicker.ready()?'Bu görünümde banner yok. Fotoğrafın altındaki “Banner” düğmesiyle ekleyebilirsin.':'Bannerlar yükleniyor…';
  else if(mode==='covers'&&!view.length)$('empty').textContent=coverPicker.ready()?'Bu görünümde seçilmiş kapak yok. Fotoğrafın altındaki “Kapak yap” düğmesini kullanabilirsin.':'Kapaklar yükleniyor…';
@@ -405,7 +416,7 @@ function showOthers(){
  const rows=others(current.code);
  for(const r of rows){
   const p=document.createElement('p'),s=document.createElement('b');
-  s.textContent='Katılımcı '+r.person+' · '+label(r.choice)+(r.wow?' · ✦ WOW':'');p.append(s,document.createTextNode(r.note));
+  s.textContent='Ortak kayıt · '+label(r.choice)+(r.angle?' · Açı istendi':'')+(r.wow?' · ✦ WOW':'');p.append(s,document.createTextNode(r.note));
   box.append(p)
  }
 }
@@ -424,7 +435,7 @@ function zoom(x,focus=false,checked=false){
  if(focus===true){$('note').focus();$('note').scrollIntoView({block:'center'})}
 }
 function saveNote(){
- const {code}=current;save(code,mine(code).choice,$('note').value.trim());
+ const {code}=current;if(save(code,mine(code).choice,$('note').value.trim())===false)return;
  $('note').value=mine(code).note;noteStatus();draw();showOthers();
  if(view.includes(current))$('pos').textContent=(view.indexOf(current)+1)+' / '+view.length;
  else if(!revisions.editing()&&(!library||lib.allowLeave()))dlg.close()
@@ -463,7 +474,7 @@ $('big').ontouchend=e=>{
  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx>0?-1:1);
  touchStart=null
 };
-$('undo').onclick=()=>{const prev=historyStack.at(-1);if(!prev||save(prev.code,prev.choice,prev.note,false,prev.wow)===false)return;historyStack.pop();draw()};
+$('undo').onclick=()=>{const prev=historyStack.at(-1);if(!prev||save(prev.code,prev.choice,prev.note,false,prev.wow,prev.angle)===false)return;historyStack.pop();draw()};
 const reset=()=>{shown=48;draw();window.scrollTo(0,0)};
 for(const k of modes)$(k).onclick=()=>{mode=k;reset()};
 $('family').onchange=reset;$('model').onchange=reset;$('q').oninput=()=>{
@@ -515,14 +526,15 @@ async function start(){
   return
  }
  const files=readGallery('boyutlar').catch(()=>({}));
- $(inspiration?'inspirationList':wowPage?'wowList':revisionPage?'revisionList':'normalList').setAttribute('aria-current','page');
+ $(inspiration?'inspirationList':wowPage?'wowList':anglePage?'angleList':revisionPage?'revisionList':'normalList').setAttribute('aria-current','page');
  lib=await openLibrary();
  data=lib.items;mode='all';
  if(wowPage||revisionPage){
   $('app').classList.add(revisionPage?'revisionPage':'wowPage');
-  $('pageTitle').textContent=revisionPage?'Revize edilecek':'WOW seçkisi';
+  $('pageTitle').textContent=anglePage?'Açı istekleri':revisionPage?'Revize edilecek':'WOW seçkisi';
   document.title='Lagoma · '+$('pageTitle').textContent;
-  if(revisionPage)$('wowIntro').textContent='İşaretleri görmek için fotoğrafı aç. “Revizeyi bitir” kareyi bu listeden çıkarır ve notlarını korur.';
+  if(anglePage)$('wowIntro').textContent='Aynı sahnenin başka bir açıdan çekilmesini istediğin fotoğraflar. İsteğini geri almak için tekrar dokun.';
+  else if(revisionPage)$('wowIntro').textContent='İşaretleri görmek için fotoğrafı aç. “Revizeyi bitir” kareyi bu listeden çıkarır ve notlarını korur.';
   mode='all'
  }
  const sizes=await files;
@@ -548,4 +560,5 @@ async function start(){
  revisions.init();
  draw();retry();setInterval(()=>{if(!document.hidden)retry()},20000)
 }
+mobile.init();
 start().catch(()=>{$('status').textContent='Liste yüklenemedi';$('alert').hidden=false;$('failure').textContent='Fotoğraflar açılamadı.'});

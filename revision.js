@@ -115,7 +115,7 @@ const revisions=(()=>{
    b.onclick=()=>save(x,{action:'check',status:on?'pending':'error'});
    return
   }
-  b.textContent=on?(revisionPage?'Revizeyi bitir':'✓ Revizede'):'Revize edilecek';
+  b.textContent=on?(revisionPage&&!anglePage?'Revizeyi bitir':'✓ Revizede'):'Revize edilecek';
   b.title=on?'Notları koru ve revize listesinden çıkar':'Revize listesine ekle';
   b.onclick=()=>save(x,{action:'flag',requested:!on})
  }
@@ -160,7 +160,7 @@ const revisions=(()=>{
  function render(){
   if(!active)return;
   const marks=get(active).marks,busyHere=busy.has(active.code);
-  flagButton(flag,active);
+  flagButton(flag,active);mobile.modal(active);
   tool.disabled=!ready||busyHere;
   tool.textContent=drawing?'İşaretlemeyi bırak':draft?'Yeniden çiz':'Bölge işaretle';
   tool.setAttribute('aria-pressed',String(drawing));
@@ -276,5 +276,13 @@ const revisions=(()=>{
  function close(){
   resetEditor();active=null;layer.hidden=true
  }
- return {init,sync,open,close,card,get,notes,editing,canLeave,get ready(){return ready}}
+ function compact(b,x){
+  const on=get(x).requested;
+  b.disabled=!ready||busy.has(x.code);
+  b.setAttribute('aria-pressed',String(on));
+  b.textContent=on?'✓ Revizede':'Revize';
+  b.title=on?'Revize listesinden çıkar':'Revize listesine ekle';
+  b.onclick=()=>save(x,{action:'flag',requested:!on}).then(()=>$('localGallery')?.refreshSelection?.())
+ }
+ return {compact,init,sync,open,close,card,get,notes,editing,canLeave,get ready(){return ready}}
 })();

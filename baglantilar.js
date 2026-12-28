@@ -79,7 +79,7 @@ const lgCollection=(()=>{
      pick(box,x);
      for(const b of box.children){const act=b.onclick;b.onclick=()=>{act();render(i,x.code)}}
      const wow=button(mine(x.code).wow?'✓ WOW':'✦ WOW',()=>{toggleWow(x);render(i,x.code)});box.append(wow);
-     actions.append(album.siteActions(x))
+     actions.append(album.siteActions(x));mobile.product(null,actions,x)
     }
     Array.from(strip.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(currentIndex===k)));
     const el=strip.children[currentIndex];if(el)strip.scrollLeft=el.offsetLeft-strip.offsetLeft-strip.clientWidth/2+el.offsetWidth/2

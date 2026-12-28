@@ -1,17 +1,14 @@
 'use strict';
 const bannerPicker=(()=>{
- const rows=new Map();
- let ready=false, loading=false, saving=false, session, error='';
+ const rows=new Map(),busy=new Set(),previous=new Map();
+ let ready=false,loading=false,error='';
+ const live=new Map('L2220 L3210 L2813 L8147 L2307 L2337 L2424 L2317 L1879 L2269 L2347 L2102 L1929 L1867 L2475 L1844 L2168 L2313 L8120 L2376 L2340 L1858 L2367 L2053 L2280 L1849 L2192 L2349 L2421 L2144'.split(' ').map((code,i)=>[code,String(i+1)]));
  const key=x=>x.copy||x.code;
- const read=code=>rows.get(code)||ortak.selected('banner',code);
+ const blank=code=>({eyebrow:'',title:'',body:'',button:'',href:'',alt:'',color:'#285544',position:live.get(code)||''});
+ const read=code=>rows.get(code)||ortak.selected('banner',code)||(live.has(code)?{code,draft:blank(code),version:0}:null);
  const selected=x=>!!read(key(x))?.draft;
  const rank=x=>Number(read(key(x))?.draft?.position)||Infinity;
  const list=items=>items.filter(selected).sort((a,b)=>rank(a)-rank(b));
- const field=k=>$('bannerForm').elements.namedItem(k);
- const dispose=()=>{
-  $('bannerDialog').close();
-  session=null
- };
  function apply(row){
   if(!row.code||!Number.isSafeInteger(row.version))throw Error();
   if((rows.get(row.code)?.version||0)>=row.version)return false;
@@ -45,89 +42,46 @@ const bannerPicker=(()=>{
   }catch{changed=!error;error='Banner seçimleri alınamadı.'}
   finally{loading=false;if(changed)render()}
  }
- const names=['eyebrow','title','body','button','href','alt','color','position'];
- const values=()=>Object.fromEntries(names.map(k=>[k,field(k).value.trim()]));
- function preview(){
-  const d=values();
-  $('sampleEyebrow').textContent=d.eyebrow;
-  $('sampleTitle').textContent=d.title||(!d.eyebrow&&!d.body&&!d.button?session.title:'');
-  $('sampleBody').textContent=d.body;
-  $('bannerImage').alt=d.alt;
-  const sample=$('sampleButton');
-  sample.textContent=d.button;sample.style.backgroundColor=d.color;
-  const [r,g,b]=d.color.slice(1).match(/../g).map(c=>parseInt(c,16)/255).map(n=>n<.04045?n/12.92:((n+.055)/1.055)**2.4);
-  sample.style.color=.2126*r+.7152*g+.0722*b>.179?'#111':'#fff'
+
+ async function post(code,draft,version){
+  const r=await fetch(api+'banner',{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},
+   body:JSON.stringify({code,draft,version}),signal:AbortSignal.timeout(15000)});
+  if(r.status===409){await sync();throw Error('conflict')}
+  if(!r.ok)throw Error();
+  const row=await r.json();
+  if(row.code!==code||row.version!==version+1||!!row.draft!==!!draft)throw Error();
+  apply(row);return row.version
  }
- function open(x){
-  const code=key(x),row=read(code),pop=$('bannerDialog'),form=$('bannerForm');
-  if((!ready&&!lgCollection.localCode(code))||saving||pop.open)return;
-  const d=row?.draft;
-  for(const k of names)field(k).value=d?.[k]||(k==='color'?'#285544':'');
-  field('href').setCustomValidity('');
-  session={title:x.title,code,version:row?.version||0,start:JSON.stringify(values())};
-  $('bannerName').textContent=x.title+' · '+x.code;
-  $('bannerImage').src=x.src;
-  $('bannerRemove').hidden=!d;
-  $('bannerSave').textContent=d?'Güncelle':'Kaydet';
-  $('bannerError').textContent='';
-  const cancel=()=>{
-   if(!saving&&(session.start===JSON.stringify(values())||confirm('Kaydetmediğin değişikliklerden vazgeçmek istiyor musun?')))dispose()
-  };
-  $('bannerCancel').onclick=$('bannerClose').onclick=cancel;
-  pop.oncancel=e=>{e.preventDefault();cancel()};
-  form.oninput=()=>{field('href').setCustomValidity('');preview()};
-  form.onsubmit=e=>{
-   e.preventDefault();
-   const draft=values();
-   if(draft.href&&!validLink(draft.href)){
-    field('href').setCustomValidity('Bağlantıyı / ile başlat veya tam bir web adresi gir.');
-    field('href').reportValidity();return
-   }
-   save(draft)
-  };
-  $('bannerRemove').onclick=()=>{
-   if(confirm('Bu fotoğrafın banner seçimi ve metinleri kaldırılsın mı?'))save(null)
-  };
-  preview();pop.showModal();pop.scrollTop=0
- }
- function validLink(href){
-  if(!/^(?:https?:\/\/[^/]|\/(?!\/))/i.test(href)||/[\s\\]/.test(href))return false;
-  try{const u=new URL(href,'https://lagoma.com');return !u.username&&!u.password&&['https:','http:'].includes(u.protocol)}catch{return false}
- }
- async function save(draft){
-  if(saving||!session)return;
-  const {code,version}=session;
-  if(lgCollection.localCode(code)){
-   if(cardReview.set('banner',code,{code,version:version+1,draft})){dispose();render()}
-   return
-  }
-  const form=$('bannerForm'),fields=Array.from(form.elements);
-  saving=true;
-  for(const e of fields)e.disabled=true;
-  $('bannerError').textContent='';
+ async function toggle(x,b){
+  const code=key(x),old=read(code),local=lgCollection.localCode(code);
+  if(busy.has(code)||!local&&!ready)return;
+  const draft=old?.draft?null:previous.get(code)||blank(code);
+  let version=old?.version||0;
+  if(old?.draft)previous.set(code,old.draft);
+  busy.add(code);b.disabled=true;b.setAttribute('aria-busy','true');
   try{
-   const r=await fetch(api+'banner',{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},
-    body:JSON.stringify({code,draft,version}),signal:AbortSignal.timeout(15000)});
-   if(r.status===409){
-    $('bannerError').textContent='Bu banner başka bir yerde güncellendi. Metinlerini kopyalayıp formu yeniden aç.';
-    await sync();return
+   if(local){
+    if(!cardReview.set('banner',code,{code,version:version+1,draft}))throw Error()
+   }else{
+    // A live store photo may have no editable row yet. Register it before clearing it.
+    if(!draft&&!version)version=await post(code,old.draft,0);
+    await post(code,draft,version)
    }
-   if(!r.ok)throw Error();
-   const row=await r.json();
-   if(row.code!==code||row.version!==version+1)throw Error();
-   apply(row);dispose();error='';render()
-  }catch{$('bannerError').textContent='Kaydedilemedi. Bilgileri kaybetmeden tekrar deneyebilirsin.'}
-  finally{for(const e of fields)e.disabled=false;saving=false}
+   error=''
+  }catch(e){
+   error=e.message==='conflict'?'Banner seçimi başka bir cihazda değişti. Güncel durumu kontrol et.':'Banner seçimi kaydedilemedi.';
+   mobile.tell(error)
+  }finally{busy.delete(code);render()}
  }
  function button(x){
-  const b=document.createElement('button'),d=read(key(x))?.draft;
+  const b=document.createElement('button'),code=key(x),on=selected(x);
   b.type='button';b.className='makeBanner';
-  b.textContent=d?'✓ Banner':'Banner';
-  b.disabled=!ready&&!lgCollection.localCode(x.code);
-  b.setAttribute('aria-pressed',String(!!d));
-  b.title=d?['Banner bilgilerini düzenle',d.title,d.position&&'Sıra '+d.position].filter(Boolean).join(' · '):'Banner olarak seç ve bilgileri gir';
-  b.setAttribute('aria-label',x.code+' · '+b.textContent+' · '+b.title);
-  b.onclick=()=>open(x);
+  b.textContent=on?'✓ Banner':'Banner';
+  b.disabled=busy.has(code)||!ready&&!lgCollection.localCode(code);
+  b.setAttribute('aria-pressed',String(on));
+  b.title=on?'Banner seçimini kaldır':'Banner olarak işaretle';
+  b.setAttribute('aria-label',x.code+' · '+b.title);
+  b.onclick=()=>toggle(x,b);
   return b
  }
  function actions(x){
