@@ -54,7 +54,7 @@ const lgCollection=(()=>{
   const button=(text,fn)=>{const a=document.createElement('button');a.type='button';a.textContent=text;a.onclick=fn;return a};
   const sets=[{r,seq},...(r.parts||[]).map(p=>({r:p,seq:p.album}))];
   let currentIndex=0,section=0;
-  function render(i,code){
+  function render(i,code,fallback=0){
    section=i;
    const s=sets[i],record=s.r;
    const pics=s.seq.filter(x=>!x.empty69&&(x.ref69?(record.catalogStrip||!cardReview.removed(x)):!stats(x).blocked&&matches(x)));
@@ -79,10 +79,10 @@ const lgCollection=(()=>{
     meta.textContent=[(currentIndex+1)+' / '+pics.length,archived?'Gitsin · Arşiv':'',info,x.studio?'':x.code,x.ref69?'':x.desc,status(x)].filter(Boolean).join(' · ');
     const box=document.createElement('div');box.className='pick';actions.append(box);
     if(archived){box.className='localState';box.textContent='Elenmiş görsel · Yalnızca arşivde görünür.'}
-    else if(x.ref69)cardReview.add(box,x,()=>render(i));
+    else if(x.ref69)cardReview.add(box,x,()=>render(i,x.code,currentIndex));
     else{
      pick(box,x);
-     for(const b of box.children){const act=b.onclick;b.onclick=()=>{act();render(i,x.code)}}
+     for(const b of box.children){const act=b.onclick;b.onclick=()=>{const at=currentIndex;act();render(i,x.code,at)}}
      box.append(likeControl(x,()=>render(i,x.code)));
      actions.append(album.siteActions(x));mobile.product(null,actions,x)
     }
@@ -95,7 +95,8 @@ const lgCollection=(()=>{
    }
    $('localLeft').disabled=$('localRight').disabled=pics.length<2;
    $('localLeft').onclick=()=>select(currentIndex-1);$('localRight').onclick=()=>select(currentIndex+1);
-   select(Math.max(0,pics.findIndex(x=>x.code===code)));
+   const found=pics.findIndex(x=>x.code===code);
+   select(found>=0?found:Math.max(0,Math.min(fallback,pics.length-1)));
   }
   modal.refreshSelection=()=>{if(modal.open)render(section,strip.querySelector('[aria-pressed=true] img')?.alt)};
   if(!modal.open){last=document.activeElement;modal.showModal()}

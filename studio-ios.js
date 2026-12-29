@@ -10,6 +10,9 @@
    return n;
  };
  const paths = {
+   check:'M4 12l5 5L20 6',
+   prev:'M15 5l-7 7 7 7',
+   next:'M9 5l7 7-7 7',
    album:'M4 5h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 17l6-6 5 5 3-3 6 6M17 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z',
    heart:'M12 21C8 17.7 2 13.3 2 7.9A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 2.9c0 5.4-6 9.8-10 13.1Z',
    star:'M10 3c.6 5.7 2.6 8 8 9-5.4.9-7.4 3.4-8 9-.8-5.6-2.8-8.1-8-9 5.2-1 7.2-3.3 8-9ZM19 2v5m-2.5-2.5h5',
@@ -115,7 +118,7 @@
  const intro=$('wowIntro'), backup=intro.nextElementSibling;
  help.content.append(intro,backup,$('shareNotice'),$('cardHelp55'),$('hmView'));
  if(!$('app').classList.contains('missing')&&new URLSearchParams(location.search).get('sekme')!=='dekupe'){
-   help.content.prepend(el('p','','Fotoğrafa çift dokunarak beğen, tek dokunarak büyüt. Beğeniyi kaldırmak için kalbe dokun. Beğeni, Kalsın veya Gitsin kararını değiştirmez.'));
+   help.content.prepend(el('p','','Fotoğrafı tek dokunuşla aç, sağa veya sola kaydırarak gez. Çift dokunarak beğen. Beğeniyi kaldırmak için kalbe dokun. Beğeni, Kalsın veya Gitsin kararını değiştirmez.'));
  }
  if($('app').classList.contains('missing'))top.append(intro,backup);
  const controls=$('tools').firstElementChild;controls.className='wrap lgControls';
@@ -190,6 +193,157 @@
    if(e.target.closest('textarea,input,select,[contenteditable]'))return;
    if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();$('q').focus()}
  });
+ /* Compact photo review on phones. Every command uses the original gallery action. */
+ const phone=matchMedia('(max-width:760px), (max-width:960px) and (max-height:520px)');
+ function mountViewer(local){
+   const d=$(local?'localGallery':'zoom'), img=$(local?'localPhoto':'big');
+   const stage=local?d.querySelector('.stage'):$('canvasBox');
+   const prev=$(local?'localLeft':'prev'), next=$(local?'localRight':'next'), close=$(local?'localClose':'close');
+   const name=$(local?'localName':'label'), summary=$(local?'localInfo':'details');
+   const before=el('div','pvHead'), title=el('strong','pvTitle'), position=el('span','pvPosition');
+   const rail=el('div','pvNav'), actions=el('div','pvActions'), panel=el('div','pvPanel');
+   const cap=el('div','pvCap'), notice=el('div','pvNotice');
+   notice.setAttribute('role','status');
+   cap.append(title,position);cap.setAttribute('aria-live','polite');
+   const quit=button('pvClose','close','Fotoğrafı kapat',()=>close.click());
+   const back=button('pvBack','prev','Önceki fotoğraf',()=>go(-1));
+   const forward=button('pvNext','next','Sonraki fotoğraf',()=>go(1));
+   rail.append(back,forward);
+   before.append(quit,cap,rail);
+   actions.setAttribute('role','group');actions.setAttribute('aria-label','Hızlı seçim');
+   panel.id=local?'pvLocalDetails':'pvDetails';
+   panel.setAttribute('role','region');panel.setAttribute('aria-label','Fotoğraf ayrıntıları');
+   const defs=[
+     ['keep','check','Kalsın',local?'#localActions .pick .k':'#pick .k'],
+     ['drop','close','Gitsin',local?'#localActions .pick .g':'#pick .g'],
+     ['like','heart','Beğen',local?'#localActions .cardWow':'#wowZoom'],
+     ['flag','flag','Revize',local?'#localActions .actionLine .revFlag':'#revisionBox .revFlag'],
+     ['angle','angle','Açı',local?'#localActions .actionLine .requestAngle':'#revisionBox .requestAngle']
+   ];
+   const commands=defs.map(([key,glyph,label,selector])=>{
+     const b=button('pvAct pv-'+key,glyph,label,()=>{
+       const source=d.querySelector(selector);
+       if(!source||source.disabled||source.hidden)return;
+       source.click();
+       sync()
+     },label);
+     actions.append(b);
+     return {key,label,selector,b}
+   });
+   const more=button('pvAct pv-more','more','Diğer işlemler',()=>expand(!d.classList.contains('pvOpen')),'Diğer');
+   more.setAttribute('aria-controls',panel.id);
+   actions.append(more);
+   const lower=local?[$('localNav'),$('localInfo'),$('localStrip'),$('localActions')]:
+     [$('revisionBox'),$('zoomFile'),$('label'),$('details'),$('angles'),$('modalStatus'),$('coverModalError'),$('wowInfo'),$('pick'),$('promptBox'),d.querySelector('.annotate'),$('others')];
+   const original=lower.map(node=>[node,document.createComment('photo details')]);
+   let held, lastCode='', ignoreUntil=0;
+   function expand(show){
+     if(!d.classList.contains('pv'))return;
+     if(!local&&(!$('drawHint').hidden||!$('editor').hidden))show=true;
+     d.classList.toggle('pvOpen',show);
+     more.setAttribute('aria-expanded',String(show));
+     more.setAttribute('aria-label',show?'Ayrıntıları kapat':'Diğer işlemler');
+     more.lastChild.textContent=show?'Kapat':'Diğer';
+     if(show){
+       panel.scrollTop=0;
+       const current=panel.querySelector('.thumbs [aria-pressed=true],#localStrip [aria-pressed=true]');
+       if(current)current.parentElement.scrollLeft=current.offsetLeft-current.parentElement.offsetLeft-current.parentElement.clientWidth/2+current.offsetWidth/2
+     }
+   }
+   function sync(){
+     if(!d.open||!d.classList.contains('pv'))return;
+     const parts=summary.textContent.split(' · ');
+     const code=local?parts.find(x=>/^[A-Z][0-9A-F]{3,}$/i.test(x)):$('wowZoom').dataset.likeCode;
+     const number=local?parts[0]:$('pos').textContent;
+     const id=code||summary.textContent;
+     if(lastCode!==id){lastCode=id;held=null;panel.scrollTop=0}
+     title.textContent=name.textContent;
+     position.textContent=[code,number].filter(Boolean).join('  ·  ');
+     back.disabled=prev.disabled;forward.disabled=next.disabled;
+     const marking=!local&&(!$('drawHint').hidden||!$('editor').hidden);
+     for(const {key,label,selector,b} of commands){
+       const source=d.querySelector(selector);
+       b.hidden=!source||source.hidden;
+       if(b.hidden)continue;
+       const on=source.getAttribute('aria-pressed')==='true';
+       b.disabled=source.disabled||marking;
+       b.setAttribute('aria-pressed',String(on));
+       b.setAttribute('aria-label',source.getAttribute('aria-label')||source.title||label);
+       b.title=source.title||label;
+       const text=on?({flag:source.textContent.includes('bitir')?'Bitir':'Revizede',angle:'İstendi',like:'Beğenildi'})[key]||label:label;
+       b.lastChild.textContent=text;
+     }
+     const conflict=d.querySelector('.pick[data-conflict=true]');
+     const err=!local&&[$('revError'),$('coverModalError')].find(n=>!n.hidden&&n.textContent.trim());
+     notice.textContent=err?err.textContent:conflict?'Oylar farklı':'';
+     notice.hidden=!notice.textContent;
+     if(marking&&!d.classList.contains('pvOpen'))expand(true)
+   }
+   function go(direction){
+     if(!d.open||img.hidden||(!local&&(!$('drawHint').hidden||!$('editor').hidden)))return;
+     const control=direction<0?prev:next;
+     if(control.disabled)return;
+     const was=lastCode;
+     control.click();sync();
+     if(lastCode!==was){
+       expand(false);
+       if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&img.animate)
+         img.animate([{transform:'translateX('+(direction*18)+'px)',opacity:.7},{transform:'translateX(0)',opacity:1}],{duration:155,easing:'ease-out'})
+     }
+   }
+   function setup(){
+     if(phone.matches===d.classList.contains('pv'))return;
+     if(phone.matches){
+       for(const [node,marker] of original){node.before(marker);panel.append(node)}
+       d.prepend(before);d.append(notice,panel,actions);
+       d.classList.add('pv');expand(false);sync()
+     }else{
+       held=null;
+       d.classList.remove('pv','pvOpen');
+       for(const [node,marker] of original)marker.replaceWith(node);
+       for(const node of [before,notice,panel,actions])node.remove()
+     }
+   }
+   phone.addEventListener('change',setup);setup();
+   const watch=new MutationObserver(sync);
+   for(const node of (local?[$('localActions'),$('localInfo'),$('localName')]:[$('revisionBox'),$('pick'),$('wowZoom'),$('pos'),$('details'),$('coverModalError')])){
+     watch.observe(node,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-pressed','disabled']})
+   }
+   watch.observe(d,{attributes:true,attributeFilter:['open']});
+   d.addEventListener('close',()=>{held=null;lastCode='';ignoreUntil=0;expand(false)});
+   d.addEventListener('lg-photo',e=>{
+     if(!d.classList.contains('pv'))return;
+     sync();expand(!!e.detail);
+   });
+   if(!local){
+     $('regions').addEventListener('click',e=>{if(e.target.closest('.region'))expand(true)},true);
+     document.addEventListener('click',e=>{
+       if(e.target.closest('.openPrompt')&&d.open){expand(true);$('promptBox').scrollIntoView({block:'nearest'})}
+     });
+   }
+   img.addEventListener('dragstart',e=>{if(d.classList.contains('pv'))e.preventDefault()});
+   img.addEventListener('pointerdown',e=>{
+     if(!d.classList.contains('pv')||!e.isPrimary||e.button!==0||
+       (!local&&(!$('drawHint').hidden||!$('editor').hidden))||(window.visualViewport?.scale||1)>1.01){
+       held=null;return
+     }
+     held={x:e.clientX,y:e.clientY,pointer:e.pointerId,code:lastCode};
+     if(img.setPointerCapture)img.setPointerCapture(e.pointerId)
+   });
+   img.addEventListener('pointercancel',()=>{held=null});
+   img.addEventListener('pointerup',e=>{
+     const s=held;held=null;
+     if(!s||s.pointer!==e.pointerId||s.code!==lastCode||!d.classList.contains('pv'))return;
+     const dx=e.clientX-s.x,dy=e.clientY-s.y;
+     if(Math.max(Math.abs(dx),Math.abs(dy))>12){cancel();ignoreUntil=performance.now()+260}
+     if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.35)go(dx<0?1:-1)
+   });
+   document.addEventListener('click',e=>{
+     if(e.target===img&&performance.now()<ignoreUntil){e.preventDefault();e.stopImmediatePropagation()}
+   },true)
+ }
+ if(new URLSearchParams(location.search).get('sekme')!=='dekupe')mountViewer(false);
+ mountViewer(true);
  /* Single tap opens the photo. Double tap only sets a like, the heart can also undo it. */
  let pending;
  const cancel=()=>{if(pending)clearTimeout(pending.timer);pending=null};

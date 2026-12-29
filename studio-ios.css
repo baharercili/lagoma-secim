@@ -245,3 +245,94 @@ html.ios #lgFilters .lgTags button:last-child{border-bottom:0}
 html.ios #lgFilters .lgRow:focus-within{box-shadow:inset 0 -2px var(--blue)}
 html.ios #lgFilters .lgRow select:focus-visible{outline:none}
 html.ios #app #tools .pair button:focus-visible{outline-offset:-3px}
+
+/* Phone viewer occupies the entire visible viewport, including the iOS safe areas. */
+html.ios body :is(#zoom,#localGallery).pv[open]{
+ --safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);
+ --safeL:env(safe-area-inset-left,0px);--safeR:env(safe-area-inset-right,0px);
+ box-sizing:border-box;position:fixed;inset:0;width:100%;max-width:none;height:100vh;height:100dvh;
+ min-width:0;max-height:none;margin:0;padding:0;border:0;border-radius:0;outline:0;
+ display:flex;align-items:stretch;flex-direction:column;overflow:hidden;overscroll-behavior:contain;
+ background:#080809;color:#fafafa;box-shadow:none;isolation:isolate;
+}
+.ios :is(#zoom,#localGallery).pv::backdrop{background:#080809}
+html.ios body #zoom.pv>.nav,html.ios body #localGallery.pv>header,html.ios body #localGallery.pv>.stage>button{display:none!important}
+html.ios body :is(#zoom,#localGallery).pv :is(.pvHead,.pvActions){
+ flex:0 0 auto;display:flex;align-items:center;margin:0;min-width:0;color:white;z-index:2;box-shadow:none;
+}
+html.ios body :is(#zoom,#localGallery).pv .pvHead{
+ padding:calc(var(--safeT) + 7px) max(10px,var(--safeR)) 7px max(10px,var(--safeL));gap:8px;
+}
+.ios .pvCap{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding-left:3px}
+.ios .pvTitle,.ios .pvPosition{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ios .pvTitle{font:600 15px/1.28 var(--font);letter-spacing:-.02em}
+.ios .pvPosition{font:450 12px/1.28 var(--font);font-variant-numeric:tabular-nums;color:#bcbcc4}
+.ios .pvNav{display:flex;background:#242426;border-radius:24px;gap:0}
+html.ios body :is(#zoom,#localGallery).pv .pvHead button{
+ display:grid;place-items:center;width:44px;height:44px;min-height:44px;min-width:44px;margin:0;
+ padding:0;background:none;color:#fcfcfd;border:0;box-shadow:none;border-radius:50%;flex:none;
+}
+html.ios body :is(#zoom,#localGallery).pv .pvHead .pvClose{background:#242426}
+.ios .pvHead .lgIcon{width:21px;height:21px;stroke-width:2}
+html.ios body #app #zoom.pv #canvasBox,html.ios body #localGallery.pv .stage{
+ box-sizing:border-box;display:block;position:relative;margin:0;border-radius:0;width:100%;min-width:0;
+ flex:1 1 0%;min-height:0;isolation:isolate;overflow:hidden;padding:0;background:#080809;
+}
+html.ios body #app #zoom.pv #canvasBox #big,html.ios body #localGallery.pv .stage #localPhoto{
+ display:block;position:absolute;inset:0;object-fit:contain;object-position:center;width:100%;height:100%;
+ min-height:0;min-width:0;max-height:none;max-width:none;touch-action:pinch-zoom;cursor:grab;
+ user-select:none;-webkit-user-select:none;-webkit-user-drag:none;margin:0;padding:0;opacity:1;border-radius:0;
+ background:#080809;color:transparent;
+}
+html.ios body :is(#zoom,#localGallery).pv .pvActions{
+ gap:3px;justify-content:space-around;padding:9px max(7px,var(--safeR)) calc(9px + var(--safeB)) max(7px,var(--safeL));
+ background:#131315;border-top:1px solid #ffffff16;
+}
+html.ios body :is(#zoom,#localGallery).pv .pvActions button.pvAct{
+ position:relative;flex:1 1 0%;display:flex;align-items:center;justify-content:center;flex-direction:column;
+ padding:5px 0;min-width:0;max-width:92px;min-height:53px;gap:5px;margin:0;border-radius:15px;
+ color:#e8e8ed;background:none;border:0;box-shadow:none;font:520 clamp(10px,2.9vw,12px)/1.1 var(--font);
+ letter-spacing:-.015em;white-space:nowrap;touch-action:manipulation;
+}
+.ios .pvAct .lgIcon{width:23px;height:23px;stroke-width:1.85}
+.ios .pvAct:is(.pv-keep,.pv-drop) .lgIcon{stroke-width:2.25}
+html.ios body :is(#zoom,#localGallery).pv .pvActions .pv-keep{color:#56df8b}
+html.ios body :is(#zoom,#localGallery).pv .pvActions .pv-drop{color:#ff706b}
+html.ios body :is(#zoom,#localGallery).pv .pvActions .pvAct:is([aria-pressed=true],[aria-expanded=true]){
+ opacity:1;background:#123154;color:#79bdff;
+}
+html.ios body :is(#zoom,#localGallery).pv .pvActions .pv-keep[aria-pressed=true]{background:#133e2a;color:#67eb9e}
+html.ios body :is(#zoom,#localGallery).pv .pvActions .pv-drop[aria-pressed=true]{background:#531e20;color:#ff9791}
+html.ios body :is(#zoom,#localGallery).pv .pvActions .pv-like[aria-pressed=true]{color:#ff5377;background:#451626}
+.ios .pv-like[aria-pressed=true] .lgIcon{fill:currentColor}
+.ios .pvNotice{padding:6px 14px;text-align:center;color:#ffcc83;background:#27211b;max-height:14dvh;overflow:auto;font-size:13px}
+html.ios body :is(#zoom,#localGallery).pv .pvPanel{
+ display:none;min-width:0;flex:none;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;padding:14px max(14px,var(--safeR)) 16px max(14px,var(--safeL));
+ overflow:auto;scroll-padding:12px;overscroll-behavior:contain;max-height:51vh;max-height:51dvh;
+}
+html.ios body :is(#zoom,#localGallery).pv.pvOpen .pvPanel{display:block}
+html.ios body #app #zoom.pv .pvPanel #pick,html.ios body #localGallery.pv .pvPanel #localActions .pick,
+html.ios body #app #zoom.pv .pvPanel #revisionBox :is(.revFlag,.requestAngle),
+html.ios body #localGallery.pv .pvPanel #localActions .actionLine :is(.moreTools,.revFlag,.requestAngle){display:none!important}
+html.ios body #app #zoom.pv .pvPanel #revisionBox .revTools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html.ios body #localGallery.pv .pvPanel #localActions.hasLine:not(.toolsOpen)>.placement:not([hidden]){display:grid!important}
+html.ios body #localGallery.pv .pvPanel #localActions.hasLine:not(.toolsOpen)>.localState:not([hidden]){display:block!important}
+.ios .pvPanel :is(button,input,textarea){touch-action:manipulation}
+html.ios body #app #zoom.pv .pvPanel textarea{font-size:16px}
+html.ios body :is(#zoom,#localGallery).pv #quickNotice{bottom:calc(var(--safeB) + 78px);width:max-content;max-width:90vw}
+@media(max-height:520px){
+ html.ios body :is(#zoom,#localGallery).pv .pvHead{padding-block:3px}
+ html.ios body :is(#zoom,#localGallery).pv .pvActions{padding-block:3px max(3px,var(--safeB))}
+ html.ios body :is(#zoom,#localGallery).pv .pvActions button.pvAct{flex-direction:row;min-height:44px;gap:4px}
+ html.ios body :is(#zoom,#localGallery).pv .pvPanel{max-height:46dvh}
+}
+@media(max-width:359px){
+ html.ios body :is(#zoom,#localGallery).pv .pvHead{gap:3px}
+ .ios .pvTitle{font-size:13px}
+ .ios .pvPosition{font-size:11px}
+ html.ios body :is(#zoom,#localGallery).pv .pvActions{gap:1px}
+}
+
+html.ios body #app #zoom.pv[open],html.ios body #localGallery.pv[open]{border-radius:0;max-height:100dvh;padding:0}
+html.ios body #app #zoom.pv #canvasBox #big:active,html.ios body #localGallery.pv #localPhoto:active{cursor:grabbing}
+html.ios body :is(#zoom,#localGallery).pv[open] .pvActions button:active{transform:scale(.95)}

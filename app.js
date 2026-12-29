@@ -275,7 +275,7 @@ function key55(list){if(list.shop)return productCards69.key(list.shop);const x=l
 function sort55(list,ids,key){if(!Array.isArray(ids))return;const pos=new Map(ids.map((c,i)=>[c,i]));list.sort((a,b)=>(pos.get(key(a))??1e5)-(pos.get(key(b))??1e5))}
 function card55(list,all){
  const web=list.shop,key=key55(list),t=preview55[key],ui=(tag,css,txt)=>{const e=document.createElement(tag);e.className=css;if(txt)e.textContent=txt;return e},act=(txt,label,fn)=>{let b=ui('button','',txt);b.title=label;b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b};
- const extra=ui('div','extra69'),el=ui('article','product55'),big=act('','Görseli büyüt',()=>web?productCards69.open(cur,web,list):zoom(cur)),img=ui('img',''),row=ui('div','pname55'),cost=ui('div','pcost55'),strip=ui('div','strip55'),ctrl=ui('div','ctrl55'),link=ui('a','link55'),where=all.indexOf(list);
+ const extra=ui('div','extra69'),el=ui('article','product55'),big=act('','Görseli büyüt',()=>web&&(!dlg.classList.contains('pv')||cur.ref69||!view.includes(cur))?productCards69.open(cur,web,list):zoom(cur)),img=ui('img',''),row=ui('div','pname55'),cost=ui('div','pcost55'),strip=ui('div','strip55'),ctrl=ui('div','ctrl55'),link=ui('a','link55'),where=all.indexOf(list);
  let cur=web?(list.find(x=>x.code===productCards69.picked.get(key))||list.find(x=>x.code===fold($('q').value).toUpperCase())||list.find(x=>!web.partPhotos?.has(x.code)&&coverPicker.selected(x))||list.find(x=>!web.partPhotos?.has(x.code))||list[0]):list.find(coverPicker.selected)||list.find(x=>x.code===order55[key]?.[0])||list.find(x=>x.code===t?.[3])||album.face(list);
  function paint(){
   const v=web?.v||id55[cur.code],p=price55[v],title=web?.name||t?.[2]||cur.title,price=web?.price||t?.[0]||p?.[0];
@@ -436,6 +436,7 @@ function zoom(x,focus=false,checked=false){
  if(!dlg.open)dlg.showModal();
  $('zoom').classList.toggle('localReview',!!(lgCollection.localCode(x.code)));
  revisions.open(x,focus==='mark');
+ dlg.dispatchEvent(new CustomEvent('lg-photo',{detail:focus}));
  dlg.scrollTop=0;
  if(focus===true){$('note').focus();$('note').scrollIntoView({block:'center'})}
 }
@@ -474,6 +475,7 @@ dlg.onkeydown=e=>{
 let touchStart;
 $('big').ontouchstart=e=>{touchStart=e.touches.length===1?e.touches[0]:null};
 $('big').ontouchend=e=>{
+ if(dlg.classList.contains('pv')){touchStart=null;return}
  if(!touchStart||e.touches.length||auditPage&&$('auditViewport').classList.contains('magnified'))return;
  const dx=e.changedTouches[0].clientX-touchStart.clientX,dy=e.changedTouches[0].clientY-touchStart.clientY;
  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx>0?-1:1);
