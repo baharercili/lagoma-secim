@@ -244,7 +244,7 @@ function byProduction76(groups,cards){
  const ranks=new Map();
  for(const group of groups){
   if(!cards)group.sort((a,b)=>rank76(b)-rank76(a));
-  ranks.set(group,group.reduce((s,x)=>Math.max(s,rank76(x)),-1));
+  ranks.set(group,group.reduce((s,x)=>group.shop?.partPhotos?.has(x.code)?s:Math.max(s,rank76(x)),-1));
  }
  groups.sort((a,b)=>ranks.get(b)-ranks.get(a))
 }
@@ -271,7 +271,7 @@ function sort55(list,ids,key){if(!Array.isArray(ids))return;const pos=new Map(id
 function card55(list,all){
  const web=list.shop,key=key55(list),t=preview55[key],ui=(tag,css,txt)=>{const e=document.createElement(tag);e.className=css;if(txt)e.textContent=txt;return e},act=(txt,label,fn)=>{let b=ui('button','',txt);b.title=label;b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b};
  const extra=ui('div','extra69'),el=ui('article','product55'),big=act('','Görseli büyüt',()=>web?productCards69.open(cur,web,list):zoom(cur)),img=ui('img',''),row=ui('div','pname55'),cost=ui('div','pcost55'),strip=ui('div','strip55'),ctrl=ui('div','ctrl55'),link=ui('a','link55'),where=all.indexOf(list);
- let cur=web?(list.find(x=>x.code===productCards69.picked.get(key))||list.find(x=>x.code===fold($('q').value).toUpperCase())||list.find(coverPicker.selected)||list[0]):list.find(coverPicker.selected)||list.find(x=>x.code===order55[key]?.[0])||list.find(x=>x.code===t?.[3])||album.face(list);
+ let cur=web?(list.find(x=>x.code===productCards69.picked.get(key))||list.find(x=>x.code===fold($('q').value).toUpperCase())||list.find(x=>!web.partPhotos?.has(x.code)&&coverPicker.selected(x))||list.find(x=>!web.partPhotos?.has(x.code))||list[0]):list.find(coverPicker.selected)||list.find(x=>x.code===order55[key]?.[0])||list.find(x=>x.code===t?.[3])||album.face(list);
  function paint(){
   const v=web?.v||id55[cur.code],p=price55[v],title=web?.name||t?.[2]||cur.title,price=web?.price||t?.[0]||p?.[0];
   if(cur.empty69){img.removeAttribute('src');img.hidden=true;big.textContent='Görsel eşleşmesi yok';big.disabled=true}else img.src=cur.src;img.alt=title;row.replaceChildren(ui('strong','',title),ui('span','',web?web.label:t?t[1]+' parça':cur.soloLabel||cur.color||''));cost.replaceChildren();

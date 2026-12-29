@@ -106,6 +106,17 @@ const cutouts=(()=>{
    b.onclick=()=>{filter=key;reset()};
    buttons.set(key,b);$('auditModes').append(b)
   }
+  // Keep the original catalog strips reachable only here. Their asset votes
+  // stay separate from the audit counts and D-code revision records.
+  if(typeof productCards69!=='undefined'&&productCards69.catalogRefs){
+   const {studio,teams}=productCards69.catalogRefs();
+   for(const [label,seq] of [['Takım dekupeleri',teams],['Stüdyo görselleri',studio]]){
+    if(!seq.length)continue;
+    const b=node('button','',label);b.type='button';
+    b.onclick=()=>lgCollection.display({name:label,label:'Katalog',catalogStrip:true},seq);
+    $('auditModes').append(b)
+   }
+  }
   for(const f of [...new Set(items.map(x=>x.family))].sort((a,b)=>a.localeCompare(b,'tr')))$('family').add(new Option(f,f));
   $('model').replaceChildren(new Option('Tüm fonlar',''),new Option('Şeffaf','Şeffaf'),new Option('Düz fon','Düz fon'));
   $('model').setAttribute('aria-label','Görsel fonu');

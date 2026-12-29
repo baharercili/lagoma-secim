@@ -70,8 +70,10 @@ const lgCollection=(()=>{
    function select(j){
     const actions=$('localActions');actions.replaceChildren();if(!pics.length){photo.hidden=true;photo.removeAttribute('src');meta.textContent='Bu filtrede görsel yok.';return}
     currentIndex=(j+pics.length)%pics.length;
-    const x=pics[currentIndex];photo.hidden=false;photo.src=x.full||x.src.split('?width=')[0];photo.alt=x.title||record.name;
-    const info=x.ref69?(x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım kapağı':'Dekupe'):x.isTeam?'Takım görünümü':'Tekil';
+    const x=pics[currentIndex];
+    if(record.catalogStrip)subtitle.textContent=x.title;
+    photo.hidden=false;photo.src=x.full||x.src.split('?width=')[0];photo.alt=x.title||record.name;
+    const info=x.ref69?(x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım dekupesi':'Dekupe'):x.isTeam?'Takım görünümü':'Tekil';
     meta.textContent=[(currentIndex+1)+' / '+pics.length,info,x.studio?'':x.code,x.ref69?'':x.desc,status(x)].filter(Boolean).join(' · ');
     const box=document.createElement('div');box.className='pick';actions.append(box);
     if(x.ref69)cardReview.add(box,x,()=>render(i));

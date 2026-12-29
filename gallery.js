@@ -355,9 +355,10 @@ const album=(()=>{
  };
  function combine(styling,images,groups){
   const pool=new Map();
-  for(const x of (inspiration?styling:lgCollection.append(styling)))pool.set(x.code,{...x,fromStyle:true,kind:'photo'});
+  const cutout=x=>x.kind==='cutout'||x.studio||x.catalog69||/^D[0-9A-F]{8}$/.test(x.code);
+  for(const x of (inspiration?styling:lgCollection.append(styling)))if(!cutout(x))pool.set(x.code,{...x,fromStyle:true,kind:'photo'});
   for(const x of images){
-   if(x.kind==='cutout')continue;
+   if(cutout(x))continue;
    if(!revisionPage&&x.kind!==(inspiration?'ref':'photo'))continue;
    const first=pool.get(x.code),info=groups.details[x.code];
    pool.set(x.code,{...x,...first,fromPrompt:true,info,

@@ -126,7 +126,11 @@ const productCards69=(()=>{
    if(q&&!fold([r.name,r.label,r.set,r.handle,r.v,...r.families,...(r.parts||[]).map(p=>p.name),...tiles.map(i=>i.code)].join(' ')).includes(q)&&!tiles.some(x=>x.search?.includes(q)))return;
    if(!r.set&&!r.solo&&(!coverType||coverType==='eksik'))zero++;
    if(coverType==='eksik'&&(r.set||r.solo)||coverType==='tekil'&&(r.set||!r.solo)||coverType==='yalniztakim'&&(r.set||r.solo||!r.extra))return;
-   if(!tiles.length){if(filtered||lgCollection.noWow||r.draft)return;tiles.push({code:'bos-'+key(r),empty69:true,ref69:true,title:r.name,src:''})}
+   if(!tiles.length){
+    // Keep text-only rows in coverage reports, not in the photo browser.
+    if(filtered||lgCollection.noWow||r.draft||!['eksik','plan','flowyok','tum'].includes(coverType))return;
+    tiles.push({code:'bos-'+key(r),empty69:true,ref69:true,title:r.name,src:''})
+   }
    // Blok yerleşimi tam kadrajda okunur. Seçilen kapağı ve kodla aramayı koru.
    if(r.id==='73'&&tiles[0]?.flowId&&!tiles.some(coverPicker.selected)){
     const overview=tiles.findIndex(p=>p.flowId&&(/^(?:\d+ raf\b|Beş raf,)/.test(p.desc||'')));
@@ -136,8 +140,8 @@ const productCards69=(()=>{
   }
   for(const r of [...variants.values()].sort((a,b)=>cmp.compare(a.name,b.name)||cmp.compare(a.label,b.label))){
    const solo=order(albumOf(owned,r.v),r.codes),extra=order(albumOf(extras,r.v));
-   const refs=lgCollection.extra(r.v,r.name).concat((cut[r.v]||[]).map(([code,file])=>({code,src:cdn(file),ref69:true,title:r.name})));
-   const assets=[...refs,...lgCollection.detailFiles(r.v,r.name)].filter(x=>!cardReview.removed(x));
+   // The card, its lightbox and all team part tabs share this album.
+   const assets=lgCollection.detailFiles(r.v,r.name).filter(x=>!cardReview.removed(x));
    const full=[...solo,...extra,...assets];
    const item={...r,album:full,solo:solo.length,families:[r.family],extra:extra.length};
    albums.set(r.v,item);
@@ -158,23 +162,30 @@ const productCards69=(()=>{
    put(item,filtered?visibleStyles:full.slice())
   }
   if(group!=='solo'){
-   for(const [set,[name,handle,price,ids,frames,original]]of Object.entries(sets)){
+   function putTeam(r,styles){
+    // Only the normal strip gets linked solo photos. Never retarget their votes or covers.
+    r.partPhotos=new Set();
+    if(!filtered){
+     const seen=new Set(styles.map(x=>x.copy||x.code));
+     for(const p of r.parts){
+      const shot=p.album.find(x=>!x.ref69&&!x.isTeam&&!x.fromTeam&&x.variant69===p.v&&
+       !seen.has(x.copy||x.code)&&album.accepted(x));
+      if(shot){styles.push(shot);seen.add(shot.copy||shot.code);r.partPhotos.add(shot.code)}
+     }
+    }
+    if(styles.length)put(r,styles)
+   }
+   for(const [set,[name,handle,price,ids,frames]]of Object.entries(sets)){
     const parts=ids.map(i=>albums.get(i)).filter(Boolean),families=parts.map(r=>r.family),colors=parts.flatMap(r=>r.colors);
     const styles=order(albumOf(bySet,set),frames).filter(allow);
-    if(original){
-     const asset={code:set,src:cdn(original),title:name,ref69:true,catalog69:true};
-     if(!cardReview.removed(asset)&&(!filtered||!rule&&(mode==='keep'?cardReview.vote(asset)==='k':mode==='pending'&&!cardReview.vote(asset)))){if(styles.some(x=>coverPicker.selected(x)))styles.push(asset);else styles.unshift(asset)}
-    }
-    if((filtered||lgCollection.noWow)&&!styles.length)continue;
-    const refs=filtered?[]:parts.flatMap(r=>r.album.filter(x=>x.ref69&&!x.studio).slice(0,1));
-    put({name,set,handle,price,parts,colors,families,label:ids.length+' parça'},styles.concat(refs))
+    putTeam({name,set,handle,price,parts,colors,families,label:ids.length+' parça'},styles)
    }
    for(const set of bySet.keys()){
     if(sets[set])continue;
     const styles=order(albumOf(bySet,set)).filter(allow);if(!styles.length)continue;
     const x=styles[0],ids=lgCollection.partIds[set]||x.variantIds||[],parts=ids.map(v=>albums.get(v)).filter(Boolean);
     const families=[...new Set(x.family.concat(parts.map(p=>p.family)))],colors=[...new Set([...(x.colors||[]),...parts.flatMap(p=>p.colors)])];
-    put({name:x.title,set,handle:x.teamPath||'',parts,colors,families,draft:true,label:(x.room||'Takım')+' · '+(parts.length?parts.length+' parça':'Varyant kontrolü')},styles)
+    putTeam({name:x.title,set,handle:x.teamPath||'',parts,colors,families,draft:true,label:(x.room||'Takım')+' · '+(parts.length?parts.length+' parça':'Varyant kontrolü')},styles)
    }
   }
   if(group!=='teams'&&!rule.startsWith('team')&&(!coverType||coverType==='dis'||coverType==='tum')){
@@ -195,12 +206,11 @@ const productCards69=(()=>{
  function details(box,r,x,index,total,list){
   box.replaceChildren();
   function add(tag,text,cls){let e=document.createElement(tag);e.textContent=text;e.className=cls||'';box.append(e);return e}
-  const team=r.set,associated=!team&&x.isTeam;
-  const desc=x.empty69?'Görsel eşleşmesi yok':x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım kapağı':x.ref69?'Dekupe':associated?'Takımda':team?'Takım':'Tekil';
+  const team=r.set,part=r.partPhotos?.has(x.code),associated=!team&&x.isTeam;
+  const desc=x.empty69?'Görsel eşleşmesi yok':x.detail26?'Mağaza detayı':part?'Parça · '+x.title:associated?'Takımda':team?'Takım':'Tekil';
   const mod=r.id==='73'&&/^(\d+) raf\s*\/\s*(\d+)\s*\/\s*(\d+)$/.exec(r.label);
   if(mod){
    add('div',mod[1]+' raf · '+mod[2]+' kapaklı blok · '+mod[3]+' açık raflı blok','meta69');
-   if(x.ref69&&['D57C3E358','D5C7E63C8','D0F3F51C5','D8334C581'].includes(x.code))add('div','Ortak katalog görseli · Raf iskeleti','localState')
   }
   if(!team)add('div',r.solo+' tekil · '+r.extra+' takım karesi','quantity69'+(r.solo?'':' gap69'));
   if(r.plan)add('strong',r.plan.needed+' yeni tekil çekim'+(r.plan.hasFlow?' gerekiyor':' gerekiyor · Flow kaydı yok'),'meta69');
@@ -221,7 +231,7 @@ const productCards69=(()=>{
   if(!x.ref69){
    const choice=add('div','','pick');pick(choice,x);
    const w=document.createElement('button');w.type='button';w.className='cardWow';w.textContent='✦ WOW';w.setAttribute('aria-pressed',String(!!mine(x.code).wow));w.onclick=()=>toggleWow(x);choice.append(w);
-   if(album.siteActions)box.append(album.siteActions(team&&!r.draft?{...x,teamScene:r.set,teamPath:r.handle}:x))
+   if(album.siteActions)box.append(album.siteActions(team&&!part&&!r.draft?{...x,teamScene:r.set,teamPath:r.handle}:x))
   }
  }
  function open(x,r,list){if(!x.empty69)lgCollection.display(r,list,x)}
@@ -236,6 +246,15 @@ const productCards69=(()=>{
   }
   return lookup
  }
+ // Original catalog files have shared asset votes, separate from D-code reviews.
+ function catalogRefs(){
+  const studio=[],teams=[];
+  for(const r of variants.values())for(const x of lgCollection.extra(r.v,r.name))
+   studio.push({...x,title:r.name+' · '+r.label});
+  for(const [code,[title,,,,,file]]of Object.entries(sets))if(file)
+   teams.push({code,src:cdn(file),ref69:true,catalog69:true,title});
+  return {studio,teams}
+ }
  function registerAssets(){
   for(const r of variants.values()){
    for(const x of [...lgCollection.extra(r.v,r.name),...lgCollection.detailFiles(r.v,r.name)])ortak.track(x);
@@ -243,5 +262,5 @@ const productCards69=(()=>{
   }
   for(const [code,[title,,,,,file]]of Object.entries(sets))if(file)ortak.track({code,src:cdn(file),ref69:true,catalog69:true,title})
  }
- return {registerAssets,init,groups,shades,details,open,attach,soloView,key,picked,removed,catalogName,cutIndex}
+ return {registerAssets,init,groups,shades,details,open,attach,soloView,key,picked,removed,catalogName,cutIndex,catalogRefs}
 })();
