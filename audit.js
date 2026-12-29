@@ -113,7 +113,19 @@ const cutouts=(()=>{
    for(const [label,seq] of [['Takım dekupeleri',teams],['Stüdyo görselleri',studio]]){
     if(!seq.length)continue;
     const b=node('button','',label);b.type='button';
-    b.onclick=()=>lgCollection.display({name:label,label:'Katalog',catalogStrip:true},seq);
+    b.onclick=async()=>{
+     // The D-code review screen normally only loads audit records. Load shared
+     // asset choices before opening the old catalog strips, as on product cards.
+     const controls=$('auditModes').querySelectorAll('button:not([data-state])');
+     for(const el of controls)el.disabled=true;
+     try{
+      await refresh();
+      if(!dlg.open&&!$('localGallery').open){
+       draw();
+       lgCollection.display({name:label,label:'Katalog',catalogStrip:true},seq)
+      }
+     }finally{for(const el of controls)el.disabled=false}
+    };
     $('auditModes').append(b)
    }
   }
