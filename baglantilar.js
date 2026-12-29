@@ -57,7 +57,7 @@ const lgCollection=(()=>{
   function render(i,code){
    section=i;
    const s=sets[i],record=s.r;
-   const pics=s.seq.filter(x=>!x.empty69&&(x.ref69?!cardReview.removed(x):!stats(x).blocked&&matches(x)));
+   const pics=s.seq.filter(x=>!x.empty69&&(x.ref69?(record.catalogStrip||!cardReview.removed(x)):!stats(x).blocked&&matches(x)));
    title.textContent=record.name;
    subtitle.textContent=record.label;
    nav.replaceChildren();
@@ -71,12 +71,15 @@ const lgCollection=(()=>{
     const actions=$('localActions');actions.replaceChildren();if(!pics.length){photo.hidden=true;photo.removeAttribute('src');meta.textContent='Bu filtrede görsel yok.';return}
     currentIndex=(j+pics.length)%pics.length;
     const x=pics[currentIndex];
+    // The audit keeps rejected originals visible as read-only archive items.
+    const archived=record.catalogStrip&&cardReview.removed(x);
     if(record.catalogStrip)subtitle.textContent=x.title;
     photo.hidden=false;photo.src=x.full||x.src.split('?width=')[0];photo.alt=x.title||record.name;
     const info=x.ref69?(x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım dekupesi':'Dekupe'):x.isTeam?'Takım görünümü':'Tekil';
-    meta.textContent=[(currentIndex+1)+' / '+pics.length,info,x.studio?'':x.code,x.ref69?'':x.desc,status(x)].filter(Boolean).join(' · ');
+    meta.textContent=[(currentIndex+1)+' / '+pics.length,archived?'Gitsin · Arşiv':'',info,x.studio?'':x.code,x.ref69?'':x.desc,status(x)].filter(Boolean).join(' · ');
     const box=document.createElement('div');box.className='pick';actions.append(box);
-    if(x.ref69)cardReview.add(box,x,()=>render(i));
+    if(archived){box.className='localState';box.textContent='Elenmiş görsel · Yalnızca arşivde görünür.'}
+    else if(x.ref69)cardReview.add(box,x,()=>render(i));
     else{
      pick(box,x);
      for(const b of box.children){const act=b.onclick;b.onclick=()=>{act();render(i,x.code)}}
