@@ -33,13 +33,13 @@ html.ios #app .title{padding:30px 0 8px;display:block;margin:0}
 .ios .lgHeading,.ios .lgMeta{display:flex;align-items:center;gap:12px}
 .ios .lgHeading{justify-content:space-between}
 html.ios #app #pageTitle{font:720 clamp(29px,2.4vw,36px)/1.15 var(--font);color:var(--ink);letter-spacing:-.04em;margin:0;min-width:0}
-html.ios #app #summary{font-size:14px;line-height:1.34;letter-spacing:-.01em;margin:5px 0 0;color:var(--muted)}
+html.ios #app #summary{font-weight:450;font-size:14px;line-height:1.34;letter-spacing:-.01em;margin:5px 0 0;color:var(--muted)}
 html.ios #app #status{color:var(--muted);font-size:12px;line-height:1.25;font-weight:500;max-width:145px}
 html.ios #app #status:before{content:"";background:#f6a321;width:7px;height:7px;margin:0 6px 1px 0;display:inline-block;border-radius:50%}
 html.ios #app #status.ok:before{background:#2eb760}
 html.ios #app #status.error:before{background:#e23e37}
 .ios .lgCircle,html.ios #app #tools :is(.lgFilter,#undo){display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;min-width:40px;margin:0;background:white;border:1px solid var(--line);color:var(--blue);border-radius:13px;font-size:14px;padding:0 12px;box-shadow:0 1px 2px #15152d04}
-.ios .lgCircle,html.ios #app #tools #undo{border-radius:50%;padding:0}
+.ios .lgCircle,html.ios #app #tools #undo{border-radius:50%;padding:0;order:0;flex:0 0 40px;width:40px;height:40px}
 .ios .lgCircle{display:none}
 html.ios #app #tools{background:var(--glass);-webkit-backdrop-filter:saturate(170%) blur(24px);backdrop-filter:saturate(170%) blur(24px);box-shadow:0 1px var(--line);padding:10px 0 0;top:0;position:sticky;z-index:10}
 .ios .lgBar{display:flex;align-items:center;gap:10px;padding-bottom:9px}
@@ -58,7 +58,7 @@ html.ios #app #tools .lgSearch #q{background:none;box-shadow:none;border:0;outli
 html.ios #app #tools .lgFilter.hasFilters{background:var(--blue);color:white;border-color:transparent}
 .ios .lgCount{font-size:11px;line-height:18px;min-width:18px;border-radius:12px;background:#fff;color:var(--blue)}
 html.ios #app #tools .pair:is(#modes,#auditModes):not([hidden]){display:flex!important;width:100%;align-items:center;flex-flow:row nowrap;overflow:auto;gap:clamp(15px,1.6vw,27px);scrollbar-width:none;scroll-padding-inline:5px;padding:0;margin:0;background:none;border-radius:0;box-shadow:none}
-html.ios #app #tools :is(#modes,#auditModes).pair button{display:flex!important;align-items:center;justify-content:center;gap:5px;position:relative;flex:0 0 auto;white-space:nowrap;width:auto;background:none;min-width:0;min-height:43px;height:auto;margin:0;padding:0 1px 2px;letter-spacing:-.012em;color:#61616b;border:none;border-radius:0;font-size:14px;font-weight:530;box-shadow:none}
+html.ios #app #tools :is(#modes,#auditModes).pair button{display:flex!important;order:0;align-items:center;justify-content:center;gap:5px;position:relative;flex:0 0 auto;white-space:nowrap;width:auto;background:none;min-width:0;min-height:43px;height:auto;margin:0;padding:0 1px 2px;letter-spacing:-.012em;color:#61616b;border:none;border-radius:0;font-size:14px;font-weight:530;box-shadow:none}
 html.ios #app #tools :is(#modes,#auditModes).pair button[hidden]{display:none!important}
 html.ios #app #tools :is(#modes,#auditModes).pair button[aria-pressed=true]{font-weight:650;color:var(--blue)}
 html.ios #app #tools :is(#modes,#auditModes).pair button[aria-pressed=true]:after{position:absolute;inset:auto 0 0;content:"";height:3px;background:var(--accent);border-radius:9px}
@@ -74,10 +74,10 @@ html.ios #app #tools :is(#modes,#auditModes) [aria-pressed=true] .modeCount{back
 .ios .sheetBody{padding:0 16px 20px;overflow-y:auto;overscroll-behavior:contain}
 .ios .lgRows,.ios .lgTags,.ios .lgReset,.ios #lgHelp .sheetBody>*{display:block;width:100%;border-radius:15px;background:white;margin:12px 0 0;overflow:hidden}
 .ios .lgRow:has(select:not([hidden])){display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-left:15px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
-.ios .lgRow:has(select[hidden]),.ios .lgTags:not(:has(button:not([hidden]),#groupFilter:not([hidden]))){display:none}
-.ios .lgRow select{background:white;border:0;color:var(--blue);text-align:right;padding:0 12px 0 0;text-overflow:ellipsis;max-width:62%;font-size:16px;min-height:46px}
+.ios .lgRow:has(select[hidden]),.ios .lgTags:not(:has(>:not([hidden]))){display:none}
+.ios #lgFilters .lgRow select{background:white;width:auto;min-width:0;border-radius:0;border:0;color:var(--blue);text-align:right;padding:0 12px 0 0;text-overflow:ellipsis;max-width:62%;font-size:16px;min-height:46px}
 .ios .lgTags #groupFilter{display:contents}
-.ios .lgTags button{margin-left:15px;display:flex;align-items:center;justify-content:space-between;min-height:48px;border:0;border-radius:0;border-bottom:1px solid var(--line);color:var(--ink);width:calc(100% - 15px);padding:6px 16px 6px 0;font-size:15px;font-weight:450;background:none}
+html.ios #lgFilters .lgTags button{margin:0 0 0 15px;display:flex;align-items:center;justify-content:space-between;min-height:48px;border:0;border-radius:0;border-bottom:1px solid var(--line);color:var(--ink);width:calc(100% - 15px);padding:6px 16px 6px 0;font-size:15px;font-weight:450;background:none}
 .ios .lgTags [aria-pressed=true]:after{content:"✓";font-weight:600;color:var(--blue);font-size:17px}
 .ios #lgHelp .sheetBody>*{font-size:15px;padding:15px;color:#44444b;line-height:1.45}
 .ios #lgHelp :is(#exportChoices,#clear55){padding:0;display:block}
@@ -192,7 +192,7 @@ html.ios #app #grid .placement button[aria-pressed=true]{background:white;color:
  .ios .lgSearch{max-width:none}
  html.ios #app #tools .lgSearch #q{font-size:16px;min-height:42px}
  html.ios #app #tools .lgViews button{width:33px;min-height:35px}
- html.ios #app #tools #stylingTypes button{min-height:33px}
+ html.ios #app #tools #stylingTypes button{min-height:36px}
  html.ios #app #tools .pair:is(#modes,#auditModes):not([hidden]){gap:17px}
  html.ios #app #tools :is(#modes,#auditModes).pair button{font-size:13px;min-height:40px}
  html.ios #app #tools .lgFilter{padding:0;position:relative;width:42px;height:42px}
@@ -215,7 +215,7 @@ html.ios #app #grid .placement button[aria-pressed=true]{background:white;color:
  .ios .lgViews{display:none!important}
  html.ios #app #tools .lgBar :is(#stylingTypes,.lgViews).lgViews:not([hidden]){display:none!important}
  html.ios #app #tools #stylingTypes:not([hidden]){position:relative}
- html.ios #app #tools #undo,.ios .lgCircle{min-height:42px;min-width:42px}
+ html.ios #app #tools #undo,.ios .lgCircle{min-height:42px;min-width:42px;flex-basis:42px}
  .ios #app #zoom,.ios #localGallery{border-radius:20px}
  .ios #app #zoom .nav{gap:5px}
 }
@@ -223,5 +223,25 @@ html.ios #app #grid .placement button[aria-pressed=true]{background:white;color:
 @media(prefers-reduced-motion:reduce){.ios *, .ios *::before,.ios *::after{animation:none!important;transition:none!important}}
 
 @media(max-width:760px){
- html.ios #app #tools:has(#stylingTypes:not([hidden])){top:-46px}
+ html.ios #app #tools:has(#stylingTypes:not([hidden])){top:-49px}
 }
+
+/* Keep touch actions clear of the bottom bar and the iPhone home indicator. */
+@media(max-width:960px){
+ html.ios{scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ html.ios #app #grid .frame .expand,html.ios #app #grid :is(.frame .wow,.pick .cardWow){min-width:44px;min-height:44px}
+ html.ios #app #grid :is(.thumbs,.strip55){scrollbar-width:none}
+ html.ios #app #tools .lgBar :is(#undo,.lgFilter){width:44px;height:44px;flex:0 0 44px}
+ html.ios #app #tools :is(#modes,#auditModes).pair button{min-height:44px}
+}
+@media(max-width:760px){
+ .ios .lgSearch{flex:1 1 0}
+ html.ios #app #tools .lgSearch #q{min-height:44px}
+}
+.ios #app #tools #undo:disabled{opacity:.45}
+.ios #lgFilters .lgRow:last-child{border-bottom:none}
+html.ios #lgFilters .lgTags button[aria-pressed=true]{background:white;color:var(--blue)}
+html.ios #lgFilters .lgTags button:last-child{border-bottom:0}
+html.ios #lgFilters .lgRow:focus-within{box-shadow:inset 0 -2px var(--blue)}
+html.ios #lgFilters .lgRow select:focus-visible{outline:none}
+html.ios #app #tools .pair button:focus-visible{outline-offset:-3px}
