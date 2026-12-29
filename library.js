@@ -22,7 +22,7 @@ async function openLibrary(){
   if(!wowPage&&!revisionPage){
    document.title='Lagoma · '+title;
    $('pageTitle').textContent=title;
-   $('wowIntro').textContent=inspiration?'Beğendiğin ilhamları ✦ WOW ile işaretleyebilirsin.':'“Yok” seçilince “Eklensin” görünür. “Takım olarak aç” sahneyi takım açma listesine alır. Yayındaki takıma “Takım açık” ile gidebilirsin.';
+   $('wowIntro').textContent=inspiration?'Beğendiğin ilhamları kalple işaretleyebilirsin.':'“Yok” seçilince “Eklensin” görünür. “Takım olarak aç” sahneyi takım açma listesine alır. Yayındaki takıma “Takım açık” ile gidebilirsin.';
   }
   $('reviewWow').hidden=wowPage||revisionPage;
   $('q').placeholder=revisionPage?'Ürün, kod veya not':inspiration?'İlham ara':'Ürün veya kod';

@@ -83,7 +83,7 @@ const lgCollection=(()=>{
     else{
      pick(box,x);
      for(const b of box.children){const act=b.onclick;b.onclick=()=>{act();render(i,x.code)}}
-     const wow=button(mine(x.code).wow?'✓ WOW':'✦ WOW',()=>{toggleWow(x);render(i,x.code)});box.append(wow);
+     box.append(likeControl(x,()=>render(i,x.code)));
      actions.append(album.siteActions(x));mobile.product(null,actions,x)
     }
     Array.from(strip.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(currentIndex===k)));

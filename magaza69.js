@@ -230,7 +230,7 @@ const productCards69=(()=>{
   }
   if(!x.ref69){
    const choice=add('div','','pick');pick(choice,x);
-   const w=document.createElement('button');w.type='button';w.className='cardWow';w.textContent='✦ WOW';w.setAttribute('aria-pressed',String(!!mine(x.code).wow));w.onclick=()=>toggleWow(x);choice.append(w);
+   choice.append(likeControl(x));
    if(album.siteActions)box.append(album.siteActions(team&&!part&&!r.draft?{...x,teamScene:r.set,teamPath:r.handle}:x))
   }
  }

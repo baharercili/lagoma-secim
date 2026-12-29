@@ -1,0 +1,227 @@
+/* Lagoma • the gallery surface uses the device font, native controls and independent edit dialogs. */
+html.ios{
+ --bg:#f5f5f8;--ink:#18181b;--muted:#67676f;--forest:#0067d5;--red:#c03430;--rule:#dedee4;
+ --blue:#006be0;--accent:#007aff;--tint:#e5f0ff;--rail:218px;--pad:clamp(18px,2.5vw,46px);
+ --line:rgba(55,55,75,.11);--glass:rgba(245,245,248,.89);--pill:#e6e6eb;
+ --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+ font-family:var(--font);-webkit-text-size-adjust:100%;scroll-padding-top:120px;
+}
+.ios body{font:15px/1.4 var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.ios :is(button,a,input,select,textarea){font-family:var(--font)}
+.ios :is(button,a,select){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ios button:not(:disabled),.ios a{transition:background-color .16s,color .16s,opacity .16s,box-shadow .16s}
+.ios :is(button:not(:disabled),a):active{opacity:.64}
+.ios :focus-visible{outline:3px solid #007aff94;outline-offset:2px}
+.ios body [hidden],html.ios #app [hidden],html.ios #app #grid [hidden],html.ios #app #tools [hidden]{display:none!important}
+.ios .lgIcon{width:21px;height:21px;display:block;flex:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ios .lgRail{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:27px 14px 18px;display:flex;flex-direction:column;background:#ededf2;border-right:1px solid var(--line);overflow:auto}
+.ios .lgLogo{display:flex;align-items:center;gap:10px;padding:2px 10px 8px;color:var(--ink);text-decoration:none}
+.ios .lgLogo b{font-size:16px;letter-spacing:.145em;font-weight:750}
+.ios .lgMark{display:grid;place-items:center;background:linear-gradient(155deg,#47adff,#0075f7 66%,#0062e1);color:white;width:34px;height:34px;border-radius:10px;box-shadow:0 2px 5px #007aff20}
+.ios .lgMark svg{margin-top:-2px}
+.ios .lgGroup{display:grid;gap:3px;margin-bottom:10px}
+.ios .lgGroup h2{margin:18px 12px 5px;font-size:12px;letter-spacing:.01em;color:var(--muted);font-weight:600}
+.ios .lgNav{display:flex;align-items:center;gap:11px;text-decoration:none;background:none;text-align:left;font-weight:480;font-size:14px;color:var(--ink);border:0;border-radius:11px;min-height:42px;line-height:1.22;padding:8px 12px}
+.ios .lgNav .lgIcon{color:var(--blue);width:20px;height:20px}
+.ios .lgNav[aria-current=page]{color:#005ecb;font-weight:610;background:#d9e7fa}
+.ios .lgAbout{margin-top:auto}
+.ios .lgDock{display:none}
+.ios #app{margin-left:var(--rail);padding-bottom:48px;min-height:100vh}
+html.ios #app>.wrap,html.ios #app #tools>.wrap{width:100%;max-width:1920px;margin:0 auto;padding:0 var(--pad)}
+html.ios #app :is(.top,.lists,.styleMenu,#showFilters){display:none!important}
+html.ios #app .title{padding:30px 0 8px;display:block;margin:0}
+.ios .lgHeading,.ios .lgMeta{display:flex;align-items:center;gap:12px}
+.ios .lgHeading{justify-content:space-between}
+html.ios #app #pageTitle{font:720 clamp(29px,2.4vw,36px)/1.15 var(--font);color:var(--ink);letter-spacing:-.04em;margin:0;min-width:0}
+html.ios #app #summary{font-size:14px;line-height:1.34;letter-spacing:-.01em;margin:5px 0 0;color:var(--muted)}
+html.ios #app #status{color:var(--muted);font-size:12px;line-height:1.25;font-weight:500;max-width:145px}
+html.ios #app #status:before{content:"";background:#f6a321;width:7px;height:7px;margin:0 6px 1px 0;display:inline-block;border-radius:50%}
+html.ios #app #status.ok:before{background:#2eb760}
+html.ios #app #status.error:before{background:#e23e37}
+.ios .lgCircle,html.ios #app #tools :is(.lgFilter,#undo){display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;min-width:40px;margin:0;background:white;border:1px solid var(--line);color:var(--blue);border-radius:13px;font-size:14px;padding:0 12px;box-shadow:0 1px 2px #15152d04}
+.ios .lgCircle,html.ios #app #tools #undo{border-radius:50%;padding:0}
+.ios .lgCircle{display:none}
+html.ios #app #tools{background:var(--glass);-webkit-backdrop-filter:saturate(170%) blur(24px);backdrop-filter:saturate(170%) blur(24px);box-shadow:0 1px var(--line);padding:10px 0 0;top:0;position:sticky;z-index:10}
+.ios .lgBar{display:flex;align-items:center;gap:10px;padding-bottom:9px}
+html.ios #app #tools :is(#stylingTypes,.lgViews):not([hidden]){display:flex!important;align-items:center;flex:none;gap:2px;padding:3px;width:auto;background:var(--pill);border:0;border-radius:13px;margin:0}
+html.ios #app #tools #stylingTypes{margin-right:auto!important}
+html.ios #app #tools :is(#stylingTypes,.lgViews) button{display:grid;place-items:center;min-height:34px;padding:0 16px;margin:0;background:transparent;box-shadow:none;border:0;color:#47474e;line-height:1.18;font-size:14px;font-weight:520;letter-spacing:-.02em;border-radius:10px}
+html.ios #app #tools .lgViews button{padding:0;width:37px}
+.ios .lgViews .lgIcon{width:18px;height:18px}
+html.ios #app #tools :is(#stylingTypes,.lgViews) button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #14142821,0 0 0 1px #14142805;font-weight:620}
+html.ios #app #tools .lgViews button[aria-pressed=true]{color:var(--blue)}
+.ios .lgSearch{flex:1;max-width:360px;min-width:0;display:flex;align-items:center;padding-left:12px;gap:7px;color:#76767e;background:#e8e8ed;border-radius:13px}
+.ios .lgSearch:focus-within{box-shadow:0 0 0 2px var(--accent);background:white}
+.ios .lgSearch .lgIcon{height:19px;width:19px;stroke-width:2}
+html.ios #app #tools .lgSearch #q{background:none;box-shadow:none;border:0;outline:none;min-width:0;width:100%;flex:auto;order:0;max-width:none;min-height:40px;padding:0 9px 0 0;margin:0;font-size:15px;letter-spacing:-.01em}
+.ios #q::placeholder{color:#6b6b74;opacity:1}
+html.ios #app #tools .lgFilter.hasFilters{background:var(--blue);color:white;border-color:transparent}
+.ios .lgCount{font-size:11px;line-height:18px;min-width:18px;border-radius:12px;background:#fff;color:var(--blue)}
+html.ios #app #tools .pair:is(#modes,#auditModes):not([hidden]){display:flex!important;width:100%;align-items:center;flex-flow:row nowrap;overflow:auto;gap:clamp(15px,1.6vw,27px);scrollbar-width:none;scroll-padding-inline:5px;padding:0;margin:0;background:none;border-radius:0;box-shadow:none}
+html.ios #app #tools :is(#modes,#auditModes).pair button{display:flex!important;align-items:center;justify-content:center;gap:5px;position:relative;flex:0 0 auto;white-space:nowrap;width:auto;background:none;min-width:0;min-height:43px;height:auto;margin:0;padding:0 1px 2px;letter-spacing:-.012em;color:#61616b;border:none;border-radius:0;font-size:14px;font-weight:530;box-shadow:none}
+html.ios #app #tools :is(#modes,#auditModes).pair button[hidden]{display:none!important}
+html.ios #app #tools :is(#modes,#auditModes).pair button[aria-pressed=true]{font-weight:650;color:var(--blue)}
+html.ios #app #tools :is(#modes,#auditModes).pair button[aria-pressed=true]:after{position:absolute;inset:auto 0 0;content:"";height:3px;background:var(--accent);border-radius:9px}
+html.ios #app #tools :is(#modes,#auditModes) button .modeCount{display:inline-block!important;line-height:1.35;font-size:11px;font-weight:600;color:inherit;border-radius:12px;background:#77778516;padding:2px 6px;margin:0;letter-spacing:0}
+html.ios #app #tools :is(#modes,#auditModes) [aria-pressed=true] .modeCount{background:#007aff18}
+.ios .lgSheet{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;max-height:min(86dvh,780px);max-width:none;width:min(440px,94vw);color:var(--ink);background:#f3f3f8;border:0;border-radius:25px;overflow:hidden;box-shadow:0 20px 90px #14142633}
+.ios .lgSheet[open]{display:flex;flex-direction:column;animation:sheetIn .22s ease-out}
+.ios body:has(.lgSheet[open]){overflow:hidden}
+.ios .lgSheet::backdrop{background:rgba(12,13,23,.34);backdrop-filter:blur(4px)}
+.ios .sheetHead{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 7px 22px;flex:none}
+.ios .sheetHead h2{font-size:21px;letter-spacing:-.025em;margin:0}
+.ios .lgDone,.ios .lgReset,.ios #lgHelp :is(#exportChoices,#clear55){font-weight:580;font-size:16px;background:transparent;border:0;color:var(--blue);padding:8px 10px;min-height:44px}
+.ios .sheetBody{padding:0 16px 20px;overflow-y:auto;overscroll-behavior:contain}
+.ios .lgRows,.ios .lgTags,.ios .lgReset,.ios #lgHelp .sheetBody>*{display:block;width:100%;border-radius:15px;background:white;margin:12px 0 0;overflow:hidden}
+.ios .lgRow:has(select:not([hidden])){display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-left:15px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
+.ios .lgRow:has(select[hidden]),.ios .lgTags:not(:has(button:not([hidden]),#groupFilter:not([hidden]))){display:none}
+.ios .lgRow select{background:white;border:0;color:var(--blue);text-align:right;padding:0 12px 0 0;text-overflow:ellipsis;max-width:62%;font-size:16px;min-height:46px}
+.ios .lgTags #groupFilter{display:contents}
+.ios .lgTags button{margin-left:15px;display:flex;align-items:center;justify-content:space-between;min-height:48px;border:0;border-radius:0;border-bottom:1px solid var(--line);color:var(--ink);width:calc(100% - 15px);padding:6px 16px 6px 0;font-size:15px;font-weight:450;background:none}
+.ios .lgTags [aria-pressed=true]:after{content:"✓";font-weight:600;color:var(--blue);font-size:17px}
+.ios #lgHelp .sheetBody>*{font-size:15px;padding:15px;color:#44444b;line-height:1.45}
+.ios #lgHelp :is(#exportChoices,#clear55){padding:0;display:block}
+.ios #lgMenu .lgNav{background:white;min-height:50px;gap:14px;font-size:16px}
+.ios #lgMenu .lgNav[aria-current=page]{background:var(--tint)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* Photo library */
+html.ios #app #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;margin:22px 0;align-items:start}
+html.ios #app #grid article{--g:14px;position:relative;display:flex;flex-direction:column;min-width:0;margin:0;padding:0 var(--g) 10px;gap:0;overflow:hidden;border:0;border-radius:21px;background:white;box-shadow:0 0 0 1px #14142809,0 3px 12px #16163009}
+html.ios #app #grid article>:is(.frame,.big55){flex:none;width:calc(100% + 2 * var(--g));max-height:none;margin:0 calc(-1 * var(--g)) 0;padding:0;border:0;border-radius:0;overflow:hidden}
+html.ios #app #grid article .frame .photo,html.ios #app #grid article .big55{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:none;padding:0;border-radius:0;background:#f0efed;touch-action:manipulation;overflow:hidden}
+html.ios #app #grid article.product55 .big55{width:calc(100% + 2 * var(--g))}
+html.ios #app #grid article :is(.photo,.big55) img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;margin:0;border-radius:0}
+html.ios #app #grid .frame .expand,html.ios #app #grid :is(.frame .wow,.pick .cardWow),html.ios :is(#zoom #wowZoom,#localGallery #localActions .pick .cardWow){
+ position:absolute;top:12px;left:12px;right:auto;z-index:2;display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;height:40px;min-width:40px;width:auto;padding:0 10px;background:rgba(255,255,255,.87);-webkit-backdrop-filter:blur(16px) saturate(145%);backdrop-filter:blur(16px) saturate(145%);color:#202126;box-shadow:0 1px 5px #19193315;border:0;border-radius:30px;font:600 13px/1 var(--font);opacity:1
+}
+html.ios #app #grid .frame .expand{left:auto;right:12px;width:40px}
+html.ios #app #grid .frame .expand svg{width:17px;height:17px}
+html.ios :is(#zoom #wowZoom,#localGallery #localActions .pick .cardWow){position:static;min-height:44px;background:#eeeef4;box-shadow:none;flex:0 0 auto}
+html.ios :is(#app #grid,#app #zoom,#localGallery #localActions) :is(.wow,button.cardWow)[aria-pressed=true]{color:#ed2f53!important;background:rgba(255,255,255,.95)!important}
+.ios :is(.wow,.cardWow)[aria-pressed=true] .likeGlyph,.ios .lgPop{fill:currentColor}
+html.ios body .wowCount{padding:0;border:0;color:inherit;font:600 13px/1 var(--font)}
+.ios #lgFilters .lgTags [hidden]{display:none!important}
+.ios #localPhoto,.ios #app:not(.audit) #big{touch-action:manipulation}
+.ios .lgPop{position:fixed;transform:translate(-50%,-50%);color:white;width:76px;height:76px;filter:drop-shadow(0 3px 8px #15112640);animation:lgBeat .69s ease-in-out forwards;z-index:100000;pointer-events:none}
+@keyframes lgBeat{0%{opacity:.1;transform:translate(-50%,-50%) scale(.3) rotate(-12deg)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.13) rotate(6deg)}48%,68%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-72%) scale(.83)}}
+html.ios #app #grid :is(.room,.cardInfo,.extra69,.pname55,.pcost55,.strip55,.ctrl55){width:100%;min-width:0;padding:0;margin:0}
+html.ios #app #grid .roomTitle{color:var(--muted);font-size:12px;font-weight:520;padding:10px 0 0;line-height:1.3}
+html.ios #app #grid :is(.thumbs,.strip55):not(:empty){display:flex;gap:4px;flex-flow:row nowrap;max-width:100%;margin:6px 0 0;padding:2px 0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+html.ios #app #grid :is(.thumbs,.strip55) button,html.ios #localStrip button{box-sizing:border-box;display:block;flex:0 0 44px;min-height:0;width:44px;height:54px;min-width:0;max-width:none;padding:2px;background:white;border:2px solid transparent;border-radius:10px;overflow:hidden;scroll-snap-align:start}
+html.ios #app #grid :is(.thumbs,.strip55) button img,html.ios #localStrip img{border-radius:6px;object-fit:cover;width:100%;height:100%;display:block}
+html.ios #app.audit #grid .dekupeStrip .thumb img{object-fit:contain}
+html.ios #app #grid :is(.thumbs,.strip55) button[aria-pressed=true],html.ios #localStrip button[aria-pressed=true],html.ios #zoom .thumb[aria-pressed=true]{border-color:var(--accent)}
+html.ios #app #grid .cardInfo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 9px;margin:11px 0 12px;padding:0}
+html.ios #app #grid .name,html.ios #app #grid .pname55 strong{font:640 16px/1.22 var(--font);letter-spacing:-.022em;color:var(--ink);overflow-wrap:anywhere}
+html.ios #app #grid .caption,html.ios #app #grid .pname55 span{font:400 13px/1.36 var(--font);color:var(--muted);letter-spacing:-.005em;gap:5px}
+html.ios #app #grid .cardInfo .download{display:flex;justify-content:center;align-items:flex-end;min-height:40px;max-width:100px;line-height:1.3}
+html.ios #app #grid .cardInfo .download :is(button,a){font-size:12px;line-height:1.35;color:var(--blue);font-weight:550;padding:0}
+html.ios #app #grid .download span{font-size:11px;color:var(--muted)}
+html.ios #app #grid .extra69{display:grid;gap:7px}
+html.ios #app #grid .product55 .pname55{margin-top:12px;align-items:flex-start;gap:3px;flex-direction:column}
+html.ios #app #grid .product55 .pcost55{gap:8px;margin-top:5px}
+html.ios #app #grid .pcost55 b{font:650 16px var(--font);color:var(--ink)}
+html.ios #app #grid .pcost55 :is(s,small){font-size:12px;color:var(--muted)}
+html.ios #app #grid .product55 :is(.ctrl55,.link55){margin:7px 0;background:none;color:var(--blue);font-size:13px;padding:0}
+html.ios #app #grid .product55 :is(.ctrl55 button,.insideLink){background:#f2f3f7;border:none;font:530 13px/1.35 var(--font);color:var(--blue);min-height:40px;padding:8px 12px;border-radius:11px;white-space:normal}
+html.ios #app #grid .product55 .insideLink.primary{background:var(--tint);text-align:center;font-weight:600}
+html.ios #app #grid .product55 :is(.quantity69,.meta69){font-size:12px;line-height:1.3;color:var(--muted)}
+html.ios #app #grid .product55:has(.hasLine:not(.toolsOpen)) :is(.ctrl55,.link55,.insideLink:not(.primary)){display:none}
+html.ios #app #grid .product55 .extra69{margin-top:9px}
+html.ios #app #grid .pick,html.ios #zoom #pick,html.ios #localGallery #localActions .pick{gap:8px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+html.ios :is(#app #grid,#app #zoom,#localGallery #localActions) .pick button:is(.k,.g){display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 2px;min-height:44px;min-width:0;font:600 15px/1.15 var(--font);letter-spacing:-.015em;border:0;border-radius:13px;opacity:1;white-space:normal;flex-wrap:wrap}
+html.ios :is(#app #grid,#app #zoom,#localGallery #localActions) .pick button.k{color:#128246;background:#e6f7ed}
+html.ios :is(#app #grid,#app #zoom,#localGallery #localActions) .pick button.g{color:#c83c35;background:#fff0ef}
+html.ios :is(#app #grid,#app #zoom,#localGallery #localActions) .pick button.k[aria-pressed=true]{color:white;background:#168348}
+html.ios :is(#app #grid,#app #zoom,#localGallery #localActions) .pick button.g[aria-pressed=true]{color:white;background:#cf3c35}
+html.ios :is(#app #grid,#localGallery #localActions) .actionLine{display:flex;gap:3px;margin:6px -4px -3px;align-items:stretch}
+html.ios :is(#app #grid,#localGallery #localActions) .actionLine>button{display:flex;flex-flow:column nowrap;flex:1 1 0;align-items:center;position:relative;justify-content:center;gap:5px;border:0;min-height:50px;min-width:0;line-height:1.1;font:500 11px/1.17 var(--font);border-radius:11px;text-align:center;letter-spacing:-.015em;padding:6px 1px;overflow-wrap:anywhere;background:none;color:#585962;margin:0}
+html.ios :is(#app #grid,#localGallery #localActions) .actionLine button svg{display:block;width:19px;height:19px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.ios .actionLine .toolCount{position:absolute;top:0;right:4px;color:white;background:var(--blue);padding:0 4px;line-height:15px;border-radius:10px}
+html.ios :is(#app #grid,#localGallery #localActions) .actionLine>button:is([aria-expanded=true],[aria-pressed=true],.shared),html.ios :is(#app,#zoom,#localGallery) button.makeBanner[aria-pressed=true]{background:var(--tint)!important;color:var(--blue)!important;border-color:transparent!important}
+html.ios #app #grid .hasLine:not(.toolsOpen)>:is(.placement,.localState,.revTools),html.ios #localActions.hasLine:not(.toolsOpen)>:is(.placement,.localState,.revTools){display:none!important}
+html.ios #app #grid .hasLine .revTools{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.ios #app #grid .hasLine .placement,html.ios #localActions .placement{margin-top:10px;background:var(--bg);border-radius:14px;padding:6px;gap:4px}
+html.ios :is(#app,#localActions) :is(.placement,.revTools,.editorialActions) button,html.ios #zoom .nav button,html.ios #localGallery :is(#localNav,header) button{min-height:40px;border:0;border-radius:11px;background:#f0f1f5;color:#454650;font-weight:520;font-size:13px}
+html.ios :is(#app,#localActions) :is(.placement,.revTools,.editorialActions) button[aria-pressed=true],html.ios #localGallery #localNav button[aria-pressed=true]{background:var(--tint);color:var(--blue)}
+html.ios #app #grid .placement button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 3px #10182410}
+.ios #app #empty{padding:36px 10px;text-align:center;font-size:16px}
+.ios #app #more{color:var(--blue);background:white;border:1px solid var(--line);border-radius:22px;padding:10px 25px}
+.ios :is(#zoom,#localGallery,#coverDialog){background:white;color:var(--ink);border-radius:22px;border:0;box-shadow:0 24px 90px #14142538}
+.ios :is(#localGallery header,#zoom .nav){background:#fffffff2;backdrop-filter:blur(16px);color:var(--ink)}
+.ios #app #zoom :is(#wowInfo,#hint){color:var(--muted)}
+.ios #app #zoom textarea{font-size:16px;border-radius:14px;padding:10px;background:var(--bg)}
+.ios #localGallery .stage{background:var(--bg);border-radius:14px}
+.ios :is(#localClose,#close,#saveNote,#coverSave){border-radius:14px}
+.ios #quickNotice{background:#202029ed;box-shadow:0 8px 28px #20202926;border-radius:20px}
+@media(hover:hover){
+ .ios .lgNav:hover,.ios #app #grid .actionLine>button:hover{background:#76768512;color:var(--blue)}
+ .ios #app #grid .pick :is(.k,.g):not(:disabled):hover{filter:brightness(.96)}
+ .ios #app #grid .frame .wow:hover{color:#ed2f53;background:white}
+}
+@media(min-width:1580px){html.ios #app #grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1179px){html.ios #app #grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:961px) and (max-width:1100px){
+ html.ios{--rail:192px;--pad:18px}
+ .ios .lgRail{padding-inline:9px}
+ html.ios #app #tools .lgFilter span{display:none}
+ html.ios #app #tools #stylingTypes button{padding-inline:12px}
+}
+@media(max-width:960px){
+ html.ios{--rail:0px;--pad:18px}
+ .ios .lgRail{display:none}
+ .ios .lgCircle{display:flex}
+ html.ios #app .title{padding-top:max(18px,env(safe-area-inset-top))}
+ .ios #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .ios .lgDock{display:flex;align-items:center;justify-content:space-around;margin:auto;width:min(500px,calc(100% - 24px));position:fixed;z-index:30;bottom:max(10px,env(safe-area-inset-bottom));left:0;right:0;border-radius:32px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:0 6px 24px #16162920,0 0 0 1px #1616290b,inset 0 1px 1px white;padding:5px}
+ .ios .lgDock .lgNav{flex:1;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:3px;font-size:11px;line-height:1.1;letter-spacing:-.01em;min-height:52px;min-width:0;border-radius:27px;padding:5px 1px;color:#484850;font-weight:550}
+ .ios .lgDock .lgNav .lgIcon{width:23px;height:23px;color:inherit}
+ .ios .lgDock .lgNav:is([aria-current=page],.isCurrent){color:var(--blue);background:#007aff14;font-weight:650}
+ .ios #quickNotice{bottom:calc(90px + env(safe-area-inset-bottom))}
+ html.ios #app #tools .lgFilter span{display:none}
+ html.ios #app #tools .lgSearch #q{font-size:16px}
+ html.ios #app #tools .lgFilter{padding:0 10px}
+}
+@media(max-width:760px){
+ html.ios{--pad:14px;scroll-padding:100px 0}
+ html.ios #app #tools{padding-top:7px}
+ .ios .lgBar{gap:7px;flex-wrap:wrap;padding-bottom:6px}
+ html.ios #app #tools #stylingTypes:not([hidden]){flex:1 0 100%;width:100%}
+ html.ios #app #tools #stylingTypes button{flex:1;padding:0 7px}
+ .ios .lgSearch{max-width:none}
+ html.ios #app #tools .lgSearch #q{font-size:16px;min-height:42px}
+ html.ios #app #tools .lgViews button{width:33px;min-height:35px}
+ html.ios #app #tools #stylingTypes button{min-height:33px}
+ html.ios #app #tools .pair:is(#modes,#auditModes):not([hidden]){gap:17px}
+ html.ios #app #tools :is(#modes,#auditModes).pair button{font-size:13px;min-height:40px}
+ html.ios #app #tools .lgFilter{padding:0;position:relative;width:42px;height:42px}
+ .ios .lgCount{position:absolute;top:-5px;right:-3px;box-shadow:0 1px 3px #14142215}
+ html.ios #app #summary{font-size:13px}
+ html.ios #app #pageTitle{font-size:26px}
+ html.ios #app #status{font-size:11px;max-width:100px}
+ .ios .lgHeading,.ios .lgMeta{gap:7px}
+ html.ios #app #grid{margin-top:15px;gap:18px 14px}
+ .ios .lgSheet{inset:auto 0 0;width:100%;max-height:88dvh;border-radius:25px 25px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ .ios .lgSheet::before{content:"";display:block;width:36px;height:5px;flex:none;border-radius:9px;margin:7px auto 0;background:#c8c8ce}
+ .ios .sheetHead{padding-block:4px}
+}
+@media(max-width:680px){
+ html.ios{--pad:12px}
+ html.ios #app #grid{grid-template-columns:minmax(0,1fr);width:100%;max-width:485px;margin:14px auto}
+ html.ios #app #grid article .frame .photo,html.ios #app #grid article.product55 .big55{max-height:62svh}
+ html.ios #app #grid :is(.thumbs,.strip55){scrollbar-width:none}
+ html.ios #app #grid .frame .expand,html.ios #app #grid :is(.frame .wow,.pick .cardWow){min-width:42px;min-height:42px;top:10px}
+ .ios .lgViews{display:none!important}
+ html.ios #app #tools .lgBar :is(#stylingTypes,.lgViews).lgViews:not([hidden]){display:none!important}
+ html.ios #app #tools #stylingTypes:not([hidden]){position:relative}
+ html.ios #app #tools #undo,.ios .lgCircle{min-height:42px;min-width:42px}
+ .ios #app #zoom,.ios #localGallery{border-radius:20px}
+ .ios #app #zoom .nav{gap:5px}
+}
+@media(max-width:360px){html.ios #app #pageTitle{font-size:23px}html.ios #app #grid article{--g:11px}html.ios #app #status{max-width:80px}}
+@media(prefers-reduced-motion:reduce){.ios *, .ios *::before,.ios *::after{animation:none!important;transition:none!important}}
+
+@media(max-width:760px){
+ html.ios #app #tools:has(#stylingTypes:not([hidden])){top:-46px}
+}

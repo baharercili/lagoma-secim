@@ -31,16 +31,21 @@ function stats(x){
 }
 function wowCaption(el,x){
  const active=!!mine(x.code).wow,{wows,blocked}=stats(x);
- const action=active?'WOW işaretimi kaldır':'WOW ver';
- const count=wows?wows+' kişi WOW verdi':'Henüz WOW yok';
- const info=x.kind==='ref'?'Bu işaret İlham görselleri sekmesinde görünür.':blocked?'Gitsin oyu olduğu için WOW seçkisine girmez.':'Instagram, ana sayfa ve blog için öncelikli seçim.';
+ const action=active?'Beğeniyi kaldır':'Beğen';
+ const count=wows?wows+' beğeni':'Henüz beğeni yok';
+ const info=x.kind==='ref'?'Bu işaret İlham görselleri sekmesinde görünür.':blocked?'Gitsin oyu olduğu için Beğeniler bölümünde görünmez.':'Instagram, ana sayfa ve blog için öncelikli seçim.';
  el.setAttribute('aria-pressed',String(active));
  el.setAttribute('aria-label',x.code+' · '+action+' · '+count);
  el.title=action+' · '+count+'. '+info;
  el.classList.toggle('popular',wows>0);
- el.querySelector('span').textContent=active?'✓':'✦';
+ el.dataset.likeCode=x.code;
  el.querySelector('.wowCount').textContent=wows?String(wows):'';
  if(el===$('wowZoom'))$('wowInfo').textContent=(wows?count+'. ':'')+(blocked||!wows?info:'');
+}
+function likeControl(x,after){
+ const b=$('card').content.querySelector('.wow').cloneNode(true);
+ b.type='button';b.className='cardWow';wowCaption(b,x);
+ b.onclick=()=>{toggleWow(x);if(after)after()};return b
 }
 function toggleWow(x){
  const me=mine(x.code),idx=view.indexOf(x);
@@ -281,7 +286,7 @@ function card55(list,all){
    link.textContent='Mağazada aç ↗';link.hidden=!web.handle;
    productCards69.details(extra,web,cur,list.indexOf(cur),list.length,list)
   }else{const h=cur.teamPath;link.hidden=!h&&!p;if(!link.hidden){link.href='https://lagoma.com'+(h?(h.startsWith('/')?h:'/products/'+h):'/products/'+p[1]+'?variant='+v);link.textContent=(h?'Takımı':'Ürünü')+' gör ↗'}}
-  if(!web){extra.replaceChildren();const choice=ui('div','pick');pick(choice,cur);extra.append(choice,album.siteActions(cur))}
+  if(!web){extra.replaceChildren();const choice=ui('div','pick');pick(choice,cur);choice.append(likeControl(cur));extra.append(choice,album.siteActions(cur))}
   mobile.product(el,extra,cur);
   for(const [j,b] of Array.from(strip.children).entries())b.setAttribute('aria-pressed',String(list[j]===cur))
  }
@@ -373,7 +378,7 @@ function draw(){
  view=grouped.flat().filter(x=>!x.ref69);if(asCards55)view=[...new Set(view)];
  for(const k of modes){
   $(k).setAttribute('aria-pressed',String(k===mode));
-  const modeName=({covers:'Kapaklar',banners:'Bannerlar',homes:'Gerçek ev',pending:wowPage?'Benimkiler':'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar',reviewWow:'✦ WOW'})[k];
+  const modeName=({covers:'Kapaklar',banners:'Bannerlar',homes:'Gerçek ev',pending:wowPage?'Benimkiler':'Bekleyen',keep:'Kalsın',all:'Tümü',notes:'Notlar',reviewWow:'Beğeniler'})[k];
   const count=library&&!revisionPage?album.count(lists[k]):lists[k].length;
   if($(k).parentElement===$('modes')&&coverPicker.active()){
    const number=document.createElement('span');number.className='modeCount';number.textContent=count;
@@ -406,7 +411,7 @@ function draw(){
  if(library)$('empty').textContent='Bu filtrelere uygun kayıt bulunamadı.';
  if(anglePage&&!base.length)$('empty').textContent='Henüz açı isteği yok. Bir fotoğrafta “Açı eklet”e dokunduğunda burada görünür.';
  else if(revisionPage&&!base.length)$('empty').textContent='Henüz revize edilecek fotoğraf yok. Fotoğraf kartındaki “Revize edilecek” düğmesine dokun veya bir bölgeye not ekle.';
- if(wowPage)$('empty').textContent=q||f||mode!=='all'?'Bu filtreye uygun WOW seçimi yok.':'Henüz öncelikli kare yok. Styling seçiminde fotoğrafın sol üstündeki ✦ WOW düğmesine dokun.';
+ if(wowPage)$('empty').textContent=q||f||mode!=='all'?'Bu filtreye uygun beğeni yok.':'Henüz beğeni yok. Beğenmek için fotoğrafa çift dokun veya kalbi seç.';
  if(mode==='banners'&&!view.length)$('empty').textContent=bannerPicker.ready()?'Bu görünümde banner yok. Fotoğrafın altındaki “Banner” düğmesiyle ekleyebilirsin.':'Bannerlar yükleniyor…';
  else if(mode==='covers'&&!view.length)$('empty').textContent=coverPicker.ready()?'Bu görünümde seçilmiş kapak yok. Fotoğrafın altındaki “Kapak yap” düğmesini kullanabilirsin.':'Kapaklar yükleniyor…';
  $('empty').hidden=grouped.length>0;$('more').hidden=grouped.length<=limit
@@ -416,7 +421,7 @@ function showOthers(){
  const rows=others(current.code);
  for(const r of rows){
   const p=document.createElement('p'),s=document.createElement('b');
-  s.textContent='Ortak kayıt · '+label(r.choice)+(r.angle?' · Açı istendi':'')+(r.wow?' · ✦ WOW':'');p.append(s,document.createTextNode(r.note));
+  s.textContent='Ortak kayıt · '+label(r.choice)+(r.angle?' · Açı istendi':'')+(r.wow?' · Beğendi':'');p.append(s,document.createTextNode(r.note));
   box.append(p)
  }
 }
@@ -531,7 +536,7 @@ async function start(){
  data=lib.items;mode='all';
  if(wowPage||revisionPage){
   $('app').classList.add(revisionPage?'revisionPage':'wowPage');
-  $('pageTitle').textContent=anglePage?'Açı istekleri':revisionPage?'Revize edilecek':'WOW seçkisi';
+  $('pageTitle').textContent=anglePage?'Açı istekleri':revisionPage?'Revize edilecek':'Beğeniler';
   document.title='Lagoma · '+$('pageTitle').textContent;
   if(anglePage)$('wowIntro').textContent='Aynı sahnenin başka bir açıdan çekilmesini istediğin fotoğraflar. İsteğini geri almak için tekrar dokun.';
   else if(revisionPage)$('wowIntro').textContent='İşaretleri görmek için fotoğrafı aç. “Revizeyi bitir” kareyi bu listeden çıkarır ve notlarını korur.';
@@ -551,8 +556,8 @@ async function start(){
  $('summary').textContent='Ortak seçimler yükleniyor…';
 
  if(wowPage){
-  $('summary').textContent='Instagram, ana sayfa ve blog için en çok WOW alan kareler önce gelir.';
-  $('wowIntro').textContent='WOW işaretli styling fotoğrafları burada görünür. Yalnızca Gitsin oyu olanlar görünmez.';
+  $('summary').textContent='Instagram, ana sayfa ve blog için en çok beğenilen kareler önce gelir.';
+  $('wowIntro').textContent='Beğenilen styling fotoğrafları burada görünür. Yalnızca Gitsin oyu olanlar görünmez.';
  }
  if(library){lib.init();if(!inspiration&&!wowPage&&!revisionPage)lgCollection.start();if(!inspiration&&!wowPage&&!revisionPage&&typeof productCards69!=='undefined')productCards69.init()}
  for(const id of ['tools','modes','undo'])$(id).hidden=false;
