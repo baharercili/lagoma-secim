@@ -36,11 +36,11 @@ async function openLibrary(){
   const intro=$('wowIntro').textContent;
   scope.hidden=false;
   $('copiesToggle').hidden=inspiration;
-  const groupCodes={room:'mekan',solo:'tekil',teams:'takim',copies:'tekrar'};
+  const groupCodes={room:'mekan',solo:'tekil',teams:'takim',control:'kontrol',copies:'tekrar'};
   $('stylingTypes').hidden=!styling;
   if(styling)grouping=Object.keys(groupCodes).find(k=>groupCodes[k]===params.get('grup'))||'';
   function markType(){
-   for(const b of $('stylingTypes').children)b.setAttribute('aria-pressed',String(b.dataset.group===(['solo','teams'].includes(grouping)?grouping:'')))
+   for(const b of $('stylingTypes').children)b.setAttribute('aria-pressed',String(b.dataset.group===(['solo','teams','control'].includes(grouping)?grouping:'')))
   }
   function showGroup(){
    markType();
@@ -54,6 +54,7 @@ async function openLibrary(){
    grouping=grouping===btn.dataset.group&&btn.parentElement===scope?'':btn.dataset.group;
    if(styling){
     const url=new URL(location.href);
+    if(grouping==='control'){mode='all';url.searchParams.delete('secim')}
     if(grouping)url.searchParams.set('grup',groupCodes[grouping]);
     else url.searchParams.delete('grup');
     history.replaceState(null,'',url)
@@ -173,5 +174,5 @@ async function openLibrary(){
   hint.textContent='Ortak sürümler yükleniyor…';renderActions();loadVersions(session,true)
  }
  function close(){session=null;body.value='';actions.replaceChildren()}
- return {items,texts,init,card,allowLeave,open,close,get grouping(){return grouping}}
+ return {items,texts,init,card,allowLeave,editing:()=>!!session?.busy||dirty(),open,close,get grouping(){return grouping}}
 }
