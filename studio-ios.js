@@ -118,7 +118,7 @@
  const intro=$('wowIntro'), backup=intro.nextElementSibling;
  help.content.append(intro,backup,$('shareNotice'),$('cardHelp55'),$('hmView'));
  if(!$('app').classList.contains('missing')&&new URLSearchParams(location.search).get('sekme')!=='dekupe'){
-   help.content.prepend(el('p','','Fotoğrafı tek dokunuşla aç, sağa veya sola kaydırarak gez. Telefonda tam ekrandayken Kalsın veya Gitsin’e dokununca sıradaki fotoğraf açılır. Çift dokunarak beğen. Beğeniyi kaldırmak için kalbe dokun. Beğeni, Kalsın veya Gitsin kararını değiştirmez.'));
+   help.content.prepend(el('p','','Fotoğrafı tek dokunuşla aç, sağa veya sola kaydırarak gez. Telefonda tam ekrandayken Kalsın veya Gitsin’e dokununca sıradaki fotoğraf açılır. Seçili karara tekrar dokunursan oy değişmeden ilerlersin. Çift dokunarak beğen. Beğeniyi kaldırmak için kalbe dokun. Beğeni, Kalsın veya Gitsin kararını değiştirmez.'));
  }
  if($('app').classList.contains('missing'))top.append(intro,backup);
  const controls=$('tools').firstElementChild;controls.className='wrap lgControls';
@@ -220,10 +220,14 @@
      ['flag','flag','Revize',local?'#localActions .actionLine .revFlag':'#revisionBox .revFlag'],
      ['angle','angle','Açı',local?'#localActions .actionLine .requestAngle':'#revisionBox .requestAngle']
    ];
+   // Repeating a decision (including a shared one) only navigates.
+   const sameVote=(key,source)=>(key==='keep'||key==='drop')&&source.disabled&&source.getAttribute('aria-pressed')==='true';
    const commands=defs.map(([key,glyph,label,selector])=>{
      const b=button('pvAct pv-'+key,glyph,label,()=>{
        const source=d.querySelector(selector);
-       if(!source||source.disabled||source.hidden)return;
+       if(!source||source.hidden)return;
+       if(sameVote(key,source)){go(1);return}
+       if(source.disabled)return;
        source.click();
        sync()
      },label);
@@ -266,10 +270,11 @@
        b.hidden=!source||source.hidden;
        if(b.hidden)continue;
        const on=source.getAttribute('aria-pressed')==='true';
-       b.disabled=source.disabled||marking;
+       const repeat=sameVote(key,source);
+       b.disabled=marking||(source.disabled&&!repeat);
        b.setAttribute('aria-pressed',String(on));
        b.setAttribute('aria-label',source.getAttribute('aria-label')||source.title||label);
-       b.title=source.title||label;
+       b.title=repeat?label+' seçili · Sıradaki fotoğrafa geç':source.title||label;
        const text=on?({flag:source.textContent.includes('bitir')?'Bitir':'Revizede',angle:'İstendi',like:'Beğenildi'})[key]||label:label;
        b.lastChild.textContent=text;
      }
