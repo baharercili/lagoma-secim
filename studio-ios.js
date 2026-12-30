@@ -165,7 +165,84 @@
      b.prepend(icon(key));
    }
  }
+ /* Photo library. Keep the actual mode controls, votes and share links. */
+ let photoHeader;
+ function installPhotoHeader(){
+   document.documentElement.classList.add('photoLibrary');
+   const chooser=sheet('lgAlbums','Fotoğrafları göster'),panel=$('lgAlbums');
+   const label=el('span','lgAlbumName','Galeri'),count=el('span','lgTotal');
+   const select=button('lgAlbumTitle',null,'Seçim durumu',chooser.show);
+   const arrow=el('span','lgDisclosure');arrow.append(icon('next'));
+   select.append(label,arrow);select.setAttribute('aria-haspopup','dialog');
+   select.setAttribute('aria-controls',panel.id);
+   const title=$('pageTitle'),heading=el('div','lgAlbumHeading'),sub=el('div','lgAlbumSub');
+   title.replaceChildren(select);sub.append(count,$('status'));heading.append(title,sub);
+   chooser.content.append(modes);
+   modes.addEventListener('click',e=>{if(e.target.closest('button:not(:disabled)'))panel.close()});
+   help.content.prepend($('summary'));
+   head.remove();
+   const details=button('lgNav lgDetails','info','Galeri bilgileri',()=>{$('lgMenu').close();help.show()},'Galeri bilgileri');
+   menu.content.append(details);
+   const actions=el('div','lgQuick'),field=$('q');
+   const searchBtn=button('lgFind','search','Ara',()=>toggleSearch(true));
+   const cancel=button('lgCancel',null,'Aramayı kapat',()=>toggleSearch(false),'Bitti');
+   search.append(cancel);
+   function toggleSearch(on){
+     tools.classList.toggle('searching',on);
+     if(on)field.focus();
+     else{
+       if(field.value){field.value='';field.dispatchEvent(new Event('input',{bubbles:true}))}
+       field.blur();searchBtn.focus({preventScroll:true})
+     }
+   }
+   field.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();toggleSearch(false)}});
+   document.addEventListener('keydown',e=>{
+     if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&
+       !e.target.closest('textarea,input,select,[contenteditable]')&&!document.querySelector('dialog[open]')&&
+       window.matchMedia('(max-width:760px)').matches){e.preventDefault();toggleSearch(true)}
+   },true);
+   actions.append(searchBtn,filter,undo);
+   tools.prepend(heading);tools.append(actions);
+   if(field.value)tools.classList.add('searching');
+   for(const link of links)if(link.id==='normalList')link.a.lastElementChild.textContent='Galeri';
+   const update=()=>{
+     const selected=modes.querySelector('button[aria-pressed=true]')||$('all');
+     const name=selected.id==='all'||!selected.querySelector('.modeCount')?'Galeri':selected.textContent.replace(/\s*\d+\s*$/,'').trim();
+     const n=selected.textContent.match(/(\d+)\s*$/)?.[1];
+     const size=n==null?'':Number(n).toLocaleString('tr-TR')+' fotoğraf';
+     if(label.textContent!==name)label.textContent=name;
+     if(count.textContent!==size)count.textContent=size;
+     select.setAttribute('aria-label',name+' · Seçim durumu');
+     select.title='Seçim durumu';
+   };
+   new MutationObserver(update).observe(modes,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden']});
+   return update;
+ }
+ function photoDetails(){
+   for(const box of $('grid').querySelectorAll('article.product55 .extra69:has(.cardWow:not([data-caption]))')){
+     const code=box.querySelector('.cardWow')?.dataset.likeCode;
+     const caption=box.parentElement.querySelector('.pname55 span');
+     if(!code||!caption||caption.querySelector('.lgPhotoCode'))continue;
+     box.querySelector('.cardWow').dataset.caption=code;
+     caption.append(el('small','lgPhotoCode',(caption.textContent?'  ·  ':'')+code));
+   }
+   for(const a of $('grid').querySelectorAll('article.product55 .insideLink.primary:not(.lgAlbumLink)')){
+     const box=a.parentElement;
+     if(!box.classList.contains('hasLine'))continue;
+     const line=Array.from(box.querySelectorAll('.meta69')).map(n=>n.textContent).find(t=>/\d+ \/ \d+$/.test(t));
+     const position=line?.match(/(\d+) \/ (\d+)$/);
+     if(!position)continue;
+     const name=a.textContent;
+     a.classList.add('lgAlbumLink');a.title=name;a.setAttribute('aria-label',name+' · '+position[0]);
+     a.replaceChildren(icon('stack'),el('span','',position[1]+' / '+position[2]));
+   }
+ }
  function sync(){
+   if(!$('stylingTypes').hidden){
+     if(!photoHeader)photoHeader=installPhotoHeader();
+     photoHeader();
+     photoDetails();
+   }
    decorate();
    layouts.hidden=view.hidden;
    for(const b of layouts.children)b.setAttribute('aria-pressed',String(b.dataset.value===view.value));

@@ -404,3 +404,137 @@ html.ios #photoSequence [hidden]{display:none!important}
  #photoSequence .seqFoot{padding-block:4px}
  #photoSequence .seqNote{margin-top:4px}
 }
+
+/* Gallery toolbar and native-sized selection sheet */
+html.ios.photoLibrary{--bg:#fff;--glass:rgba(255,255,255,.87);--pill:#eeeeF0;--blue:#06c;--ink:#19191c;--muted:#68686f;--pad:clamp(18px,2.2vw,36px);scroll-padding-top:98px}
+.photoLibrary .lgRail{background:#f7f7f9;border-right-color:#0000000d}
+.photoLibrary .lgRail .lgNav{font-size:15px;border-radius:13px;font-weight:450}
+.photoLibrary .lgRail .lgNav[aria-current=page]{background:#e5edf8;color:#0062c9;font-weight:600}
+.photoLibrary .lgRail .lgMark{background:#fff;box-shadow:0 1px 4px #0001;color:#007aff}
+.photoLibrary .lgRail .lgMark svg{color:#007aff}
+html.ios.photoLibrary #app .title{padding:0}
+html.ios.photoLibrary #app #tools{padding:0;top:0;box-shadow:none;border:0;background:var(--glass);backdrop-filter:saturate(180%) blur(25px);-webkit-backdrop-filter:saturate(180%) blur(25px)}
+.photoLibrary .lgBar{gap:12px;padding:19px 0 18px}
+.photoLibrary .lgAlbumHeading{margin-right:auto;flex:0 0 auto}
+html.ios.photoLibrary #app #pageTitle{font-size:31px;letter-spacing:-.044em;font-weight:720}
+html.ios.photoLibrary #app #tools .lgAlbumTitle{color:inherit;background:transparent;border:0;padding:0;min-height:36px;margin:0;font:inherit;letter-spacing:inherit;display:flex;gap:8px;align-items:center;border-radius:10px}
+.photoLibrary .lgDisclosure{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#76768020;color:#696970;transform:rotate(90deg)}
+.photoLibrary .lgDisclosure svg{height:14px;width:14px;stroke-width:3}
+.photoLibrary .lgAlbumSub{display:flex;align-items:center;gap:10px;line-height:1.3;color:var(--muted);font-size:13px;margin-top:2px;letter-spacing:-.012em}
+html.ios.photoLibrary #app .lgAlbumSub #status{max-width:132px;font-size:12px;font-weight:400}
+.photoLibrary #status.ok:before{width:6px;height:6px;background:#34c759;margin-right:5px}
+.photoLibrary .lgSearch{background:#f1f1f3;max-width:255px;border-radius:24px}
+html.ios.photoLibrary #app #tools .lgBar :is(#stylingTypes,.lgViews):not([hidden]){padding:4px;border-radius:26px;background:#eeeef0}
+html.ios.photoLibrary #app #tools .lgBar :is(#stylingTypes,.lgViews) button{border-radius:22px;padding-inline:13px;font:530 14px/1.2 var(--font);color:#373739}
+html.ios.photoLibrary #app #tools .lgBar :is(#stylingTypes,.lgViews) button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #1515271c,0 0 0 1px #00000006;font-weight:620}
+html.ios.photoLibrary #app #tools .lgViews button{padding:0;width:36px}
+.photoLibrary .lgQuick{display:flex;align-items:center;gap:2px;border-radius:28px;padding:1px;background:#ffffffd9;box-shadow:inset 0 0 0 1px #0000000b,0 2px 12px #14142110}
+html.ios.photoLibrary #app #tools .lgQuick button{padding:0;width:42px;height:42px;min-height:42px;min-width:42px;display:grid;place-items:center;color:#161619;background:none;border:0;border-radius:50%;box-shadow:none}
+html.ios.photoLibrary #app #tools .lgQuick button:hover{background:#76768012}
+html.ios.photoLibrary #app #tools .lgQuick .lgFilter.hasFilters{color:var(--blue)}
+html.ios.photoLibrary #app #tools .lgQuick .lgFilter{position:relative}
+html.ios.photoLibrary #app #tools .lgQuick .lgCount{position:absolute;top:0;right:0}
+html.ios.photoLibrary #app #tools .lgQuick .lgFilter span,html.ios.photoLibrary #app #tools .lgQuick #undo:disabled,html.ios.photoLibrary #app #tools .lgQuick .lgFind,html.ios.photoLibrary #app #tools .lgCancel{display:none}
+.photoLibrary #lgAlbums{background:#f4f4f7}
+html.ios.photoLibrary #lgAlbums #modes:not([hidden]){display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:0 0 0 16px;border-radius:20px;margin:5px 0 0;background:white;overflow:hidden}
+html.ios.photoLibrary #lgAlbums #modes button:not([hidden]){width:100%;border:0;border-radius:0;display:flex!important;background:none;align-items:center;gap:12px;box-shadow:none;padding:0 16px 0 0;min-height:51px;color:var(--ink);font:440 16px/1.2 var(--font);letter-spacing:-.018em;text-align:left}
+html.ios.photoLibrary #lgAlbums #modes button:not(:first-child){border-top:.5px solid #80808840}
+html.ios.photoLibrary #lgAlbums #modes button:before{content:"";width:14px;color:var(--blue);font-weight:600}
+html.ios.photoLibrary #lgAlbums #modes button[aria-pressed=true]:before{content:"✓"}
+html.ios.photoLibrary #lgAlbums #modes button[aria-pressed=true]{color:var(--blue);font-weight:600}
+html.ios.photoLibrary #lgAlbums #modes .modeCount{display:inline!important;color:var(--muted);margin-left:auto;background:none;font-weight:400;font-size:15px}
+html.ios.photoLibrary #lgAlbums #modes button:hover{background:#7676800c}
+@media(max-width:1279px){html.ios.photoLibrary #app #tools .lgBar .lgViews:not([hidden]){display:none!important}}
+@media(min-width:761px) and (max-width:1100px){
+ .photoLibrary .lgBar{gap:8px}
+ html.ios.photoLibrary #app #tools .lgBar #stylingTypes button{padding-inline:9px;font-size:13px}
+ .photoLibrary .lgAlbumSub{font-size:12px;gap:6px}
+}
+@media(max-width:760px){
+ html.ios.photoLibrary{--pad:15px;scroll-padding-top:66px}
+ html.ios.photoLibrary #app #tools:has(#stylingTypes:not([hidden])){top:calc(-1 * (76px + env(safe-area-inset-top,0px)))}
+ .photoLibrary .lgBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 6px;padding:calc(12px + env(safe-area-inset-top)) 0 8px;align-items:center}
+ .photoLibrary .lgAlbumHeading{min-height:55px;min-width:0}
+ .photoLibrary .lgQuick{justify-self:end;padding:1px 3px;gap:0}
+ html.ios.photoLibrary #app #tools .lgQuick .lgFind{display:grid}
+ html.ios.photoLibrary #app #tools .lgBar #stylingTypes:not([hidden]){grid-area:2/1/3/-1;width:100%;padding:3px;gap:0;flex-wrap:nowrap}
+ html.ios.photoLibrary #app #tools .lgBar #stylingTypes button{padding:0 2px;min-height:36px;min-width:0;letter-spacing:-.018em;font-size:14px;flex:1}
+ .photoLibrary .lgBar:not(.searching) .lgSearch,.photoLibrary .lgBar.searching :is(.lgQuick,.lgAlbumHeading){display:none}
+ .photoLibrary .lgBar.searching .lgSearch{grid-area:1/1/2/-1;width:100%;max-width:none;height:46px;margin:4.5px 0}
+ html.ios.photoLibrary #app #tools .lgCancel{display:block;background:none;color:var(--blue);border:0;font-size:16px;min-height:44px;padding:0 14px}
+ html.ios.photoLibrary #app #tools:has(.searching){top:0}
+ .photoLibrary .lgAlbumSub{gap:8px;font-size:12px}
+ .photoLibrary .lgDock{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);box-shadow:0 5px 22px #1010241a,0 0 0 .5px #1111,inset 0 1px 1px #fff;padding:4px;bottom:max(12px,env(safe-area-inset-bottom))}
+ .photoLibrary .lgDock .lgNav{gap:3px;font-size:10.5px;font-weight:540}
+ .photoLibrary .lgDock .lgNav[aria-current=page]{background:rgba(110,110,120,.105);color:#007aff}
+}
+@media(max-width:374px){
+ html.ios.photoLibrary{--pad:10px}
+ html.ios.photoLibrary #app #pageTitle{font-size:27px}
+ .photoLibrary .lgAlbumSub{gap:6px;font-size:11px}
+ html.ios.photoLibrary #app .lgAlbumSub #status{font-size:11px}
+ html.ios.photoLibrary #app #tools .lgBar #stylingTypes button{font-size:13px}
+}
+
+/* One photo, one set of decisions. Keep the full product details behind More. */
+html.ios.photoLibrary #app #grid{margin-top:6px;gap:30px 18px}
+html.ios.photoLibrary #app #grid article{--g:4px;box-shadow:none;background:none;padding-bottom:0;border-radius:0;container-type:inline-size}
+html.ios.photoLibrary #app #grid article>:is(.frame,.big55){border-radius:20px;isolation:isolate}
+html.ios.photoLibrary #app #grid article .frame .photo{border-radius:20px}
+html.ios.photoLibrary #app #grid article .big55{border-radius:20px}
+html.ios.photoLibrary #app #grid article :is(.pick .cardWow,.frame .wow,.frame .expand,.insideLink.lgAlbumLink){border-radius:30px;box-shadow:0 1px 5px #15151512,inset 0 0 0 .5px #ffffff80;backdrop-filter:saturate(160%) blur(20px);-webkit-backdrop-filter:saturate(160%) blur(20px);background:#ffffffcf;border:none;color:var(--ink);z-index:3}
+html.ios.photoLibrary #app #grid article :is(.frame .wow,.pick .cardWow)[aria-pressed=true]{color:#ff2d55;background:#fff}
+html.ios.photoLibrary #app #grid article.product55 .insideLink.lgAlbumLink{display:flex;position:absolute;top:12px;right:12px;align-items:center;justify-content:center;min-height:40px;width:auto;padding:0 13px;gap:7px;font-size:13px;letter-spacing:-.012em;font-weight:570;font-variant-numeric:tabular-nums}
+.photoLibrary .lgAlbumLink svg{width:17px;height:17px}
+html.ios.photoLibrary #app #grid article.product55 .pname55{gap:3px;margin-top:12px}
+html.ios.photoLibrary #app #grid article.product55 .pname55 strong,html.ios.photoLibrary #app #grid article .name{font-size:17px;letter-spacing:-.022em;font-weight:630;line-height:1.22}
+html.ios.photoLibrary #app #grid article .pname55 span{font-size:14px}
+html.ios.photoLibrary #app #grid article :is(.thumbs,.strip55) button{border-radius:10px;padding:2px;border-color:transparent;box-shadow:none}
+html.ios.photoLibrary #app #grid article :is(.thumbs,.strip55) button[aria-pressed=true]{border-color:#007aff}
+html.ios.photoLibrary #app #grid article .seqOpen{background:#f3f3f6;color:#0070df;border-radius:24px}
+html.ios.photoLibrary #app #grid article.product55:has(.hasLine:not(.toolsOpen)) :is(.pcost55,.quantity69:not(.gap69),.extra69 div.meta69,.link55,.ctrl55){display:none}
+html.ios.photoLibrary #app #grid article.product55:has(.hasLine.toolsOpen) :is(.link55,.ctrl55){display:flex;flex-wrap:wrap}
+html.ios.photoLibrary #app #grid article.product55 .extra69.hasLine{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:7px 6px;margin:8px 0 0}
+html.ios.photoLibrary #app #grid article.product55 .extra69.hasLine>*{grid-column:1/-1}
+html.ios.photoLibrary #app #grid article.product55 .extra69.hasLine .pick{grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:0}
+html.ios.photoLibrary #app #grid article.product55 .extra69.hasLine .actionLine{grid-column:2;min-width:0;gap:1px;padding:0;margin:0;display:flex;align-items:center;justify-content:space-around}
+html.ios.photoLibrary #app #grid article .pick button:is(.k,.g){min-height:44px;gap:3px;letter-spacing:-.015em;padding:4px 1px;line-height:1.15;border-radius:24px;border:none;font-size:14px;font-weight:580;box-shadow:none;opacity:1}
+html.ios.photoLibrary #app #grid article .pick button.k{color:#087b39;background:#e8f7ed}
+html.ios.photoLibrary #app #grid article .pick button.k[aria-pressed=true]{color:#fff;background:#178446}
+html.ios.photoLibrary #app #grid article .pick button.g{background:#fff1f0;color:#c6352e}
+html.ios.photoLibrary #app #grid article .actionLine>button{display:flex;align-items:center;justify-content:center;gap:3px;min-height:46px;background:none;color:#585860;font-size:10.5px;font-weight:500;padding:0;border:0;border-radius:14px;letter-spacing:-.014em}
+html.ios.photoLibrary #app #grid article .actionLine>button:is([aria-expanded=true],[aria-pressed=true],.shared){background:#e9f3ff;color:#0067d5}
+html.ios.photoLibrary #app #grid article .actionLine>button svg{width:20px;height:20px}
+html.ios.photoLibrary #app #grid article .actionLine>button.moreTools{flex:1 1 0}
+html.ios.photoLibrary #app #grid article.product55 .extra69.hasLine.toolsOpen>.placement{padding:8px;border-radius:18px;background:#f3f3f6}
+@container (max-width:335px){
+ html.ios.photoLibrary #app #grid article.product55 .extra69.hasLine>.pick,html.ios.photoLibrary #app #grid article.product55 .extra69.hasLine>.actionLine{grid-column:1/-1}
+}
+@media(max-width:760px){
+ html.ios.photoLibrary #app #grid{margin:4px auto 0;gap:22px 12px}
+ html.ios.photoLibrary #app #grid article>:is(.frame,.big55),html.ios.photoLibrary #app #grid article .frame .photo{border-radius:23px}
+ html.ios.photoLibrary #app #grid article.product55 .insideLink.lgAlbumLink{min-height:44px}
+}
+@media(hover:hover){
+ html.ios.photoLibrary #app #grid article .actionLine>button:hover{background:#76768012;color:var(--blue)}
+}
+
+html.ios.photoLibrary #app #grid article .pick .joint:after{content:none}
+.photoLibrary .lgPhotoCode{font-size:12px;font-weight:450;color:var(--muted);font-variant-numeric:tabular-nums;white-space:pre}
+html.ios.photoLibrary #app #tools:has(#stylingTypes:not([hidden])):has(.searching){top:0}
+html.ios.photoLibrary #app #tools .lgQuick button{color:var(--ink);box-shadow:none;background:transparent}
+html.ios.photoLibrary #app #tools .lgQuick .lgFilter:not(.hasFilters){color:var(--ink);box-shadow:none;background:transparent}
+@media(max-width:760px){
+ html.ios.photoLibrary #app #tools #stylingTypes{margin:0!important}
+ html.ios.photoLibrary #app #tools .lgQuick #undo{width:40px;min-width:40px;flex-basis:40px}
+ .photoLibrary .lgAlbumName{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ html.ios.photoLibrary #app #tools .lgAlbumTitle{max-width:100%}
+ .photoLibrary .lgAlbumSub #status{white-space:nowrap}
+ .photoLibrary .lgAlbumSub{flex-wrap:wrap;row-gap:1px}
+}
+@media(max-width:374px){
+ html.ios.photoLibrary #app #tools .lgQuick button{width:40px;min-width:40px}
+}
+
+html.ios.photoLibrary #app #tools .lgBar .lgQuick .lgFilter:not(.hasFilters){background:none!important;box-shadow:none!important;color:var(--ink)!important}
+html.ios.photoLibrary #app #tools .lgBar .lgQuick .lgFilter{border:0!important}
