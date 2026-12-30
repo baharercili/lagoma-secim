@@ -10,6 +10,10 @@
    return n;
  };
  const paths = {
+   sequence:'M4 5h11M4 10h8M4 15h5M18 8v12m-4-4 4 4 4-4',
+   grip:'M4 7h16M4 12h16M4 17h16',
+   up:'M5 11l7-7 7 7M12 5v15',down:'M5 13l7 7 7-7M12 19V4',
+   first:'M5 4h14M6 14l6-6 6 6M12 8v13',last:'M5 20h14M6 10l6 6 6-6M12 16V3',
    check:'M4 12l5 5L20 6',
    prev:'M15 5l-7 7 7 7',
    next:'M9 5l7 7-7 7',
@@ -195,6 +199,176 @@
  });
  /* Compact photo review on phones. Every command uses the original gallery action. */
  const phone=matchMedia('(max-width:760px), (max-width:960px) and (max-height:520px)');
+ /* Photo order is scoped to one product or set, using the existing card-order store. */
+ const ordering=(()=>{
+   const groups=new Map();
+   const sheet=el('dialog','lgSheet');sheet.id='photoSequence';
+   const header=el('header','seqHead'), heading=el('h2','','Fotoğraf sırası');
+   heading.id='seqTitle';sheet.setAttribute('aria-labelledby',heading.id);
+   const cancelButton=button('seqCancel',null,'Vazgeç',()=>sheet.close(),'Vazgeç');
+   const confirm=button('seqSave',null,'Sıralamayı kaydet',commit,'Kaydet');
+   header.append(cancelButton,heading,confirm);
+   const name=el('strong','seqProduct'),help=el('p','seqHint','Sağdaki çizgilerden sürükle veya bir kare seçip oklarla taşı.');
+   const list=el('div','seqList'),foot=el('footer','seqFoot'),tools=el('div','seqTools');
+   const info=el('span','seqInfo'),note=el('p','seqNote','Sıra bu tarayıcıda saklanır. Kapak değişmez.');
+   info.setAttribute('role','status');note.setAttribute('role','status');
+   const moves=[['first','Başa',()=>0],['up','Yukarı',()=>active-1],['down','Aşağı',()=>active+1],['last','Sona',()=>rows.length-1]].map(([glyph,label,to])=>button('seqMove',glyph,label+' taşı',()=>move(to()),label));
+   tools.append(moves[0],moves[1],info,moves[2],moves[3]);foot.append(tools,note);
+   sheet.append(header,name,help,list,foot);document.body.append(sheet);
+
+   let session,rows=[],active=0,drag=null,raf=0;
+   function index(lists,enabled){
+     groups.clear();
+     if(!enabled)return;
+     for(const pics of lists){
+       if(pics.length<2||pics.some(x=>x.empty69)||new Set(pics.map(x=>x.code)).size!==pics.length)continue;
+       const key=key55(pics);
+       if(!key||key==='cards')continue;
+       if(!view55)sort55(pics,order55[key],x=>x.code);
+       groups.set(key,pics)
+     }
+   }
+   function context(local){
+     if(local)return $('localGallery').orderList55;
+     if(!current)return;
+     const own=key55([current]);
+     const contains=pics=>pics?.some(x=>x.code===current.code);
+     for(const key of [dlg.orderKey55,own]){
+       const pics=groups.get(key);
+       if(contains(pics))return {key,pics,code:current.code}
+     }
+     for(const [key,pics] of groups)if(contains(pics))return {key,pics,code:current.code}
+   }
+   function attach(strip,pics,selected){
+     if(!strip||pics.length<2||groups.get(key55(pics))!==pics)return;
+     const key=key55(pics),wrap=el('div','seqStrip');
+     const b=button('seqOpen','sequence','Fotoğrafları sırala',()=>open({key,pics,code:selected().code}),'Sırala');
+     b.setAttribute('aria-haspopup','dialog');
+     strip.before(wrap);wrap.append(strip,b)
+   }
+   function open(ctx){
+     if(!ctx||ctx.pics.length<2||sheet.open)return;
+     const {key,pics,code}=ctx;
+     const original=pics.map(x=>x.code);
+     if(new Set(original).size!==original.length)return;
+     const record=ctx.record||pics.shop;
+     session={key,original,full:record?.album?.map(x=>x.code)||original};
+     name.textContent=[record?.name||pics[0].title,record?.label||pics[0].soloLabel].filter(Boolean).join(' · ');
+     note.textContent='Sıra bu tarayıcıda saklanır. Kapak değişmez.';
+     rows=pics.map(x=>{
+       const row=el('div','seqRow'),num=el('span','seqNum'),pic=el('img','seqPic');
+       pic.alt='';pic.draggable=false;pic.src=x.src;
+       const label=el('span','seqCaption');
+       label.append(el('strong','',x.code),el('span','',x.desc||x.scene||x.title));
+       const pick=button('seqPick',null,x.code,()=>select(rows.indexOf(item)));
+       const grip=el('span','seqGrip');grip.append(icon('grip'));grip.setAttribute('aria-hidden','true');
+       const item={row,num,pick,code:x.code};
+       pick.append(num,pic,label);row.append(pick,grip);
+       grip.addEventListener('pointerdown',e=>start(e,item));
+       return item
+     });
+     active=Math.max(0,original.indexOf(code));
+     list.replaceChildren(...rows.map(x=>x.row));
+     update();sheet.showModal();list.scrollTop=0;reveal()
+   }
+   function reveal(){
+     const r=rows[active].row.getBoundingClientRect(),b=list.getBoundingClientRect();
+     if(r.top<b.top)list.scrollTop+=r.top-b.top-5;
+     else if(r.bottom>b.bottom)list.scrollTop+=r.bottom-b.bottom+5
+   }
+   function update(){
+     rows.forEach(({num,pick,code},i)=>{
+       num.textContent=i+1;
+       pick.setAttribute('aria-pressed',String(i===active));
+       pick.setAttribute('aria-label',(i+1)+'. fotoğraf · '+code)
+     });
+     info.textContent=(active+1)+' / '+rows.length;
+     moves.forEach((b,i)=>b.disabled=i<2?active===0:active===rows.length-1);
+     confirm.disabled=rows.every((x,i)=>x.code===session.original[i])
+   }
+   function select(i){if(drag||i<0)return;active=i;update()}
+   function move(to){
+     if(drag||to<0||to>=rows.length||to===active)return;
+     const [item]=rows.splice(active,1);
+     rows.splice(to,0,item);active=to;
+     list.insertBefore(item.row,rows[to+1]?.row||null);
+     update();reveal()
+   }
+   function start(e,item){
+     if(!e.isPrimary||e.button!==0||drag)return;
+     e.preventDefault();select(rows.indexOf(item));
+     const row=item.row,rect=row.getBoundingClientRect();
+     const pitch=rows[1].row.offsetTop-rows[0].row.offsetTop;
+     if(pitch<=0)return;
+     e.currentTarget.setPointerCapture(e.pointerId);
+     drag={id:e.pointerId,row,pitch,dy:e.clientY-rect.top,top:rect.top,y:e.clientY,scroll:list.scrollTop,to:active};
+     list.classList.add('seqMoving');
+     row.classList.add('seqHeld')
+   }
+   function preview(){
+     raf=0;
+     if(!drag)return;
+     const bounds=list.getBoundingClientRect();
+     const edge=drag.y<bounds.top+35?-9:drag.y>bounds.bottom-35?9:0;
+     const prior=list.scrollTop;
+     if(edge)list.scrollTop+=edge;
+     if(list.scrollTop!==prior)raf=requestAnimationFrame(preview);
+     const delta=drag.y-drag.dy-drag.top+list.scrollTop-drag.scroll;
+     const to=Math.min(rows.length-1,Math.max(0,active+Math.round(delta/drag.pitch)));
+     drag.row.style.transform='translateY('+Math.max(-active*drag.pitch,Math.min(delta,(rows.length-1-active)*drag.pitch))+'px)';
+     if(to===drag.to)return;
+     drag.to=to;
+     rows.forEach(({row},i)=>{
+       if(i===active)return;
+       const shift=i>active&&i<=to?-1:i<active&&i>=to?1:0;
+       row.style.transform=shift?'translateY('+(shift*drag.pitch)+'px)':''
+     });
+     info.textContent=(to+1)+' / '+rows.length
+   }
+   function finish(e,drop){
+     if(!drag||e&&e.pointerId!==drag.id)return;
+     if(drop){drag.y=e.clientY;cancelAnimationFrame(raf);preview()}
+     cancelAnimationFrame(raf);raf=0;
+     const to=drag.to;
+     list.classList.remove('seqMoving');
+     drag.row.classList.remove('seqHeld');drag=null;
+     for(const {row} of rows)row.style.transform='';
+     if(drop&&to!==active)move(to);else update()
+   }
+   list.addEventListener('pointermove',e=>{
+     if(!drag||drag.id!==e.pointerId)return;
+     drag.y=e.clientY;if(!raf)raf=requestAnimationFrame(preview)
+   });
+   list.addEventListener('pointerup',e=>finish(e,true));
+   for(const ev of ['pointercancel','lostpointercapture'])list.addEventListener(ev,e=>finish(e,false));
+   sheet.addEventListener('close',()=>{finish(null,false);session=null;rows=[];list.replaceChildren()});
+   function commit(){
+     if(!session||drag||confirm.disabled)return;
+     const {key,full}=session;
+     const ids=rows.map(x=>x.code);
+     try{
+       const stored=JSON.parse(localStorage.getItem(storage55)||'{}')||{};
+       // Only the slots visible in this filter can exchange places.
+       const old=Array.isArray(stored[key])?stored[key]:[];
+       const all=[...new Set([...old,...full,...session.original])];
+       const visible=new Set(ids);
+       let n=0;
+       stored[key]=all.map(id=>visible.has(id)?ids[n++]:id);
+       localStorage.setItem(storage55,JSON.stringify(stored));order55=stored
+     }catch{note.textContent='Sıra kaydedilemedi. Tarayıcı depolama iznini kontrol et.';return}
+     const onCard=!dlg.open&&!$('localGallery').open;
+     const first=rows[0].code;
+     if(onCard&&view55)productCards69.picked.set(key,first);
+     sheet.close();refreshOrder55();
+     if(onCard){
+       const card=Array.from($('grid').children).find(a=>a.dataset.orderKey===key);
+       card?.querySelector('.seqOpen')?.focus({preventScroll:true})
+     }
+     mobile.tell('Fotoğraf sırası kaydedildi.')
+   }
+   return {index,context,open,attach}
+ })();
+ window.lgOrdering=ordering;
  function mountViewer(local){
    const d=$(local?'localGallery':'zoom'), img=$(local?'localPhoto':'big');
    const stage=local?d.querySelector('.stage'):$('canvasBox');
@@ -209,7 +383,9 @@
    const back=button('pvBack','prev','Önceki fotoğraf',()=>go(-1));
    const forward=button('pvNext','next','Sonraki fotoğraf',()=>go(1));
    rail.append(back,forward);
-   before.append(quit,cap,rail);
+   const sort=button('pvOrder',null,'Fotoğrafları sırala',()=>ordering.open(ordering.context(local)),'Sırala');
+   sort.setAttribute('aria-haspopup','dialog');
+   before.append(quit,cap,sort,rail);
    actions.setAttribute('role','group');actions.setAttribute('aria-label','Hızlı seçim');
    panel.id=local?'pvLocalDetails':'pvDetails';
    panel.setAttribute('role','region');panel.setAttribute('aria-label','Fotoğraf ayrıntıları');
@@ -265,6 +441,7 @@
      position.textContent=[code,number].filter(Boolean).join('  ·  ');
      back.disabled=prev.disabled;forward.disabled=next.disabled;
      const marking=!local&&(!$('drawHint').hidden||!$('editor').hidden);
+     sort.hidden=marking||!ordering.context(local);
      for(const {key,label,selector,b} of commands){
        const source=d.querySelector(selector);
        b.hidden=!source||source.hidden;

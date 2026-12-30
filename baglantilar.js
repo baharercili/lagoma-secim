@@ -58,6 +58,9 @@ const lgCollection=(()=>{
    section=i;
    const s=sets[i],record=s.r;
    const pics=s.seq.filter(x=>!x.empty69&&(x.ref69?(record.catalogStrip||!cardReview.removed(x)):!stats(x).blocked&&matches(x)));
+   const orderKey=!record.catalogStrip&&(record.set||record.v)?productCards69.key(record):null;
+   if(orderKey)sort55(pics,order55[orderKey],x=>x.code);
+   modal.orderList55=null;
    if(advanceFrom){
     const target=nextAfterVote(advanceFrom,fallback,pics);
     if(!target){modal.close();return}
@@ -76,6 +79,7 @@ const lgCollection=(()=>{
     const actions=$('localActions');actions.replaceChildren();if(!pics.length){photo.hidden=true;photo.removeAttribute('src');meta.textContent='Bu filtrede görsel yok.';return}
     currentIndex=(j+pics.length)%pics.length;
     const x=pics[currentIndex];
+    if(orderKey&&pics.length>1)modal.orderList55={key:orderKey,pics,code:x.code,record};
     // The audit keeps rejected originals visible as read-only archive items.
     const archived=record.catalogStrip&&cardReview.removed(x);
     if(record.catalogStrip)subtitle.textContent=x.title;
@@ -110,7 +114,7 @@ const lgCollection=(()=>{
   }
   modal.refreshSelection=()=>{if(modal.open)render(section,strip.querySelector('[aria-pressed=true] img')?.alt)};
   if(!modal.open){last=document.activeElement;modal.showModal()}
-  modal.onclose=()=>{photo.removeAttribute('src');strip.replaceChildren();last?.focus({preventScroll:true})};
+  modal.onclose=()=>{modal.orderList55=null;photo.removeAttribute('src');strip.replaceChildren();last?.focus({preventScroll:true})};
   modal.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();$(e.key==='ArrowLeft'?'localLeft':'localRight').click()}};
   $('localClose').onclick=()=>modal.close();
   render(part?Math.max(0,sets.findIndex(a=>a.r.v===part.v)):0,initial?.code)
