@@ -27,7 +27,8 @@ const wowButtons={};
 function stats(x){
  const all=choices(x.code);
  const keep=all.some(r=>r.choice==='k'),drop=all.some(r=>r.choice==='g');
- return {blocked:drop&&!keep,conflict:drop&&keep,wows:all.filter(r=>r.wow).length}
+ const styling=library&&!inspiration&&x.kind!=='ref';
+ return {blocked:drop&&(styling||!keep),conflict:drop&&keep,wows:all.filter(r=>r.wow).length}
 }
 function wowCaption(el,x){
  const active=!!mine(x.code).wow,{wows,blocked}=stats(x);
@@ -124,6 +125,8 @@ async function refresh(){
   if(changed||!synced){
    synced=true;
    draw();
+   if(changed)$('localGallery')?.refreshSelection?.();
+   if(dlg.open&&current&&stats(current).blocked&&!revisions.editing()&&$('note').value.trim()===mine(current.code).note&&!lib?.editing())dlg.close();
    if(dlg.open&&current){
     if(library)album.modal(current);
     pick($('pick'),current);showOthers();wowCaption($('wowZoom'),current);
@@ -383,7 +386,7 @@ function draw(){
  }
  if(library&&!wowPage&&!revisionPage)album.summary(lists[mode],lib.grouping);
  const singleFrames58=styleView&&flat58;
- const grouped=library&&!anglePage?album.group(lists[mode]):lists[mode].map(x=>[x]);
+ const grouped=library&&!anglePage&&lib.grouping!=='control'?album.group(lists[mode]):lists[mode].map(x=>[x]);
  if(styleView&&!['banners','covers'].includes(mode)){
   const cmp=new Intl.Collator('tr',{numeric:true,sensitivity:'base'});
   const rank=list=>Math.max(...list.map(x=>x.code.startsWith('L')?+x.code.slice(1):0));
@@ -400,6 +403,7 @@ function draw(){
  }
  if($('coverage69'))$('coverage69').hidden=true;
  if(styleView&&typeof productCards69!=='undefined'){album.removedControl69?.();productCards69.groups(grouped,f,shade,q,marked)}
+ if(styleView&&lib.grouping==='control')$('summary').textContent='Model ve renk kontrolü · '+album.count(lists[mode])+' fotoğraf';
  const limit=styleView&&!singleFrames58?grouped.length:shown;
  const asCards55=previewMode55(grouped,styleView);
  if(styleView&&!asCards55)for(const list of grouped)list.sort((a,b)=>(Number(coverPicker.selected(b))-Number(coverPicker.selected(a)))||(coverPicker.selected(a)&&coverPicker.selected(b)?Number(b.code==='L2199')-Number(a.code==='L2199'):0));
@@ -597,7 +601,7 @@ async function start(){
 
  if(wowPage){
   $('summary').textContent='Instagram, ana sayfa ve blog için en çok beğenilen kareler önce gelir.';
-  $('wowIntro').textContent='Beğenilen styling fotoğrafları burada görünür. Yalnızca Gitsin oyu olanlar görünmez.';
+  $('wowIntro').textContent='Beğenilen styling fotoğrafları burada görünür. Gitsin oyu alanlar gizlenir.';
  }
  if(library){lib.init();if(!inspiration&&!wowPage&&!revisionPage)lgCollection.start();if(!inspiration&&!wowPage&&!revisionPage&&typeof productCards69!=='undefined')productCards69.init()}
  for(const id of ['tools','modes','undo'])$(id).hidden=false;
