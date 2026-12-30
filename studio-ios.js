@@ -118,7 +118,7 @@
  const intro=$('wowIntro'), backup=intro.nextElementSibling;
  help.content.append(intro,backup,$('shareNotice'),$('cardHelp55'),$('hmView'));
  if(!$('app').classList.contains('missing')&&new URLSearchParams(location.search).get('sekme')!=='dekupe'){
-   help.content.prepend(el('p','','Fotoğrafı tek dokunuşla aç, sağa veya sola kaydırarak gez. Çift dokunarak beğen. Beğeniyi kaldırmak için kalbe dokun. Beğeni, Kalsın veya Gitsin kararını değiştirmez.'));
+   help.content.prepend(el('p','','Fotoğrafı tek dokunuşla aç, sağa veya sola kaydırarak gez. Telefonda tam ekrandayken Kalsın veya Gitsin’e dokununca sıradaki fotoğraf açılır. Çift dokunarak beğen. Beğeniyi kaldırmak için kalbe dokun. Beğeni, Kalsın veya Gitsin kararını değiştirmez.'));
  }
  if($('app').classList.contains('missing'))top.append(intro,backup);
  const controls=$('tools').firstElementChild;controls.className='wrap lgControls';

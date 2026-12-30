@@ -22,7 +22,7 @@ const cardReview=(()=>{
    b.setAttribute('aria-pressed',String(vote(x)===k));b.disabled=vote(x)===k;
    b.onclick=()=>{
     const code=ortak.track(x);if(!code)return;
-    if(ortak.live)save(code,k,'');
+    if(ortak.live){if(save(code,k,'')===false)return}
     else if(!set('asset',id(x),{...x,ref69:true,choice:k,time:Date.now()}))return;
     ortak.show();
     draw();next?.()

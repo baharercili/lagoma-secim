@@ -182,18 +182,34 @@ function save(code,choice,note,remember=true,wow=!!mine(code).wow,angle=!!mine(c
  const row={choice,note:encoded,wow,version:Math.max(Date.now(),before.version+1),dirty:!lgCollection.localCode(code),local:lgCollection.localCode(code)};
  records.set(code,row);persist(code,row);syncStatus();send()
 }
+// A vote can filter out a photo or reorder a whole group. Follow the pre-vote order.
+function nextAfterVote(before,index,remaining){
+ if(!remaining.length)return;
+ if(index<0)return remaining[0];
+ const byCode=new Map(remaining.map(x=>[x.code,x]));
+ for(let n=1;n<before.length;n++){
+  const code=before[(index+n)%before.length].code;
+  if(code!==before[index].code&&byCode.has(code))return byCode.get(code)
+ }
+ return remaining.find(x=>x.code!==before[index].code)
+}
 function choose(x,choice){
  if(dlg.open&&!revisions.canLeave())return;
  if(dlg.open&&library&&!lib.allowLeave())return;
  if(dlg.open)revisions.close();
- const i=view.indexOf(x),me=mine(x.code);
+ const advance=dlg.open&&dlg.classList.contains('pv')&&x===current;
+ const i=advance?view.findIndex(item=>item.code===x.code):view.indexOf(x),me=mine(x.code);
+ const before=advance?view:null;
  const note=dlg.open?$('note').value.trim():me.note;
  if(save(x.code,choice,note)===false)return;
  draw();
  if(dlg.open){
-  if(!view.length)dlg.close();
-  else zoom(view.includes(x)?x:view[Math.min(Math.max(i,0),view.length-1)],false,true)
+  const target=advance?nextAfterVote(before,i,view):
+   view.includes(x)?x:view[Math.min(Math.max(i,0),view.length-1)];
+  if(target)zoom(target,false,true);
+  else dlg.close()
  }
+ return true
 }
 function pick(el,x){
  el.replaceChildren();

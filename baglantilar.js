@@ -54,10 +54,15 @@ const lgCollection=(()=>{
   const button=(text,fn)=>{const a=document.createElement('button');a.type='button';a.textContent=text;a.onclick=fn;return a};
   const sets=[{r,seq},...(r.parts||[]).map(p=>({r:p,seq:p.album}))];
   let currentIndex=0,section=0;
-  function render(i,code,fallback=0){
+  function render(i,code,fallback=0,advanceFrom=null){
    section=i;
    const s=sets[i],record=s.r;
    const pics=s.seq.filter(x=>!x.empty69&&(x.ref69?(record.catalogStrip||!cardReview.removed(x)):!stats(x).blocked&&matches(x)));
+   if(advanceFrom){
+    const target=nextAfterVote(advanceFrom,fallback,pics);
+    if(!target){modal.close();return}
+    code=target.code
+   }
    title.textContent=record.name;
    subtitle.textContent=record.label;
    nav.replaceChildren();
@@ -78,11 +83,16 @@ const lgCollection=(()=>{
     const info=x.ref69?(x.studio?'Stüdyo':x.detail26?'Mağaza detayı':x.catalog69?'Takım dekupesi':'Dekupe'):x.isTeam?'Takım görünümü':'Tekil';
     meta.textContent=[(currentIndex+1)+' / '+pics.length,archived?'Gitsin · Arşiv':'',info,x.studio?'':x.code,x.ref69?'':x.desc,status(x)].filter(Boolean).join(' · ');
     const box=document.createElement('div');box.className='pick';actions.append(box);
+    const afterVote=()=>{
+     const advance=modal.classList.contains('pv');
+     render(i,x.code,pics.indexOf(x),advance?pics:null);
+     if(advance&&modal.open)modal.dispatchEvent(new CustomEvent('lg-photo'))
+    };
     if(archived){box.className='localState';box.textContent='Elenmiş görsel · Yalnızca arşivde görünür.'}
-    else if(x.ref69)cardReview.add(box,x,()=>render(i,x.code,currentIndex));
+    else if(x.ref69)cardReview.add(box,x,afterVote);
     else{
      pick(box,x);
-     for(const b of box.children){const act=b.onclick;b.onclick=()=>{const at=currentIndex;act();render(i,x.code,at)}}
+     for(const b of box.children){const act=b.onclick;b.onclick=()=>{if(act()===true)afterVote()}}
      box.append(likeControl(x,()=>render(i,x.code)));
      actions.append(album.siteActions(x));mobile.product(null,actions,x)
     }
