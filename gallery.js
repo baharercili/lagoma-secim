@@ -376,11 +376,14 @@ const album=(()=>{
  }
  const accepted=x=>{
   const rows=choices(x.code);
-  return rows.some(r=>r.choice==='k')||(lgCollection.protectedPhoto(x.code)&&!rows.some(r=>r.choice==='g'))
+  const rejected=rows.some(r=>r.choice==='g');
+  if(!inspiration&&x.kind!=='ref'&&rejected)return false;
+  return rows.some(r=>r.choice==='k')||(lgCollection.protectedPhoto(x.code)&&!rejected)
  };
  function visible(x){
   if(x.flowTry&&!accepted(x))return false;
   if(stats(x).blocked||lgCollection.excluded.has(x.code))return false;
+  if(!inspiration&&lgCollection.reviewOnly.has(x.code)!==(lib?.grouping==='control'))return false;
   if(anglePage)return choices(x.code).some(r=>r.angle);
   if(revisionPage)return revisions.get(x).requested;
   return inspiration||x.fromStyle||!x.fromPrompt||accepted(x)
@@ -415,7 +418,7 @@ const album=(()=>{
  }
  function filter(items,kind){
   if(kind==='teams'||kind==='solo')return items.filter(x=>(kind==='teams')===Boolean(x.isTeam||x.setKey||x.teamScene||x.teamPath));
-  if(!kind)return items;
+  if(!kind||kind==='control')return items;
   if(kind==='room')return group(items).filter(a=>a.length>1&&(a[0].room||a[0].soloGroup)).flat();
   const property=kind==='room'?'room':'copy';
   const multiple=new Set(group(items).filter(a=>a.length>1).map(a=>a[0][property]));
